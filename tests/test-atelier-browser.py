@@ -52,7 +52,7 @@ with sync_playwright() as p:
  click('#book-next');room('divination');expect(q.locator('#book-leaf')).to_have_text('演卦 · 二 / 五');expect(q.locator('#reading-wait')).to_be_visible();expect(q.locator('#result-shell')).to_be_hidden();click('.question-examples summary');click('[data-sample="0"]')
  expect(q.locator('#question')).to_have_value('一场合作卡住了，我该先谈清哪件事？');snap('02-cast')
  click('.manual-mode summary');q.locator('#manual-lines').fill('7 9 8 8 8 6');click('#apply-manual')
- room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('临');assert q.locator('#result-body').inner_text().find('娱乐')<0
+ room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('临');click('#deep-reading summary');assert q.locator('#result-body').inner_text().find('娱乐')<0
  click('[data-tab=classical]');expect(q.locator('#result-body')).to_contain_text('咸臨');assert q.locator('#result-body .ink-main').evaluate('n=>getComputedStyle(n).writingMode')=='vertical-rl'
  assert q.locator('#result-body .ink-moving').count()==2
  expect(q.locator('.ink-scroll')).to_contain_text('咸臨')
@@ -95,7 +95,7 @@ with sync_playwright() as p:
  click('[data-lab=bits]');click('[data-bit="0"]');expect(q.locator('#math-readout')).to_contain_text('汉明距离 1');assert q.locator('#math-canvas [data-cube-frame]').count()==1;snap('13-bits')
  click('[data-lab=simulation]');q.locator('#sim-size').select_option('100000');click('#run-sim');expect(q.locator('#sim-result')).to_contain_text('100,000')
  assert sum(int(q.locator('#sim-table tbody tr').nth(i).locator('td').nth(2).inner_text().replace(',','')) for i in range(4))==100000
- snap('08-simulation');click('.gallery-nav [data-room=methods]');room('methods');assert q.locator('#book-next').is_hidden();snap('09-sources')
+ snap('08-simulation');click('.gallery-nav [data-room=methods]');room('methods');assert q.locator('#book-next').is_hidden();snap('09-sources');click('[data-archive="0"]');expect(q.locator('#archive-modal')).to_be_visible();click('#archive-next');expect(q.locator('#archive-label')).to_contain_text('9');click('#archive-zoom');expect(q.locator('#archive-zoom')).to_have_text('缩小');q.keyboard.press('Escape')
  q.go_back();room('science');click('[data-lang=en]');expect(q.locator('#science h2')).to_have_text('From Forms to Numbers')
  assert q.locator('html').get_attribute('lang')=='en'
  click('[data-lang=zh]')

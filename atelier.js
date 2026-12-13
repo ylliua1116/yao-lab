@@ -66,7 +66,7 @@ function go(id,focus=true){
  if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
  route(id,focus);
 }
-window.YaoAtelier={go,beginCast:()=>{if(room==='reading')go('divination',false);}};
+window.YaoAtelier={go,readMath:()=>({current,previous,baseline:'111000'}),beginCast:()=>{if(room==='reading')go('divination',false);}};
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  const id=a.getAttribute('href').slice(1);if(!labels.includes(id))return;
@@ -117,7 +117,11 @@ function tick(t){
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else requestFrame();});
 function select(s,focusSelector){
  if(!data(s))return;
- selected=s;hover='';renderNeighbors();renderAtlas();
+ const from=selected;selected=s;hover='';renderNeighbors();renderAtlas();
+ if(room==='atlas'&&from!==s){const dims=G.transitions(from,s).dims.map(i=>i+1);
+  const msg=from+' → '+s+' · H = '+dims.length+' · '+T('第 '+dims.join('、')+' 爻不同','Different lines: '+dims.join(', '));
+  $('#neighbor-math').dataset.last=msg;$('#neighbor-math').textContent=msg;
+ }
  if(focusSelector)$(focusSelector)?.focus({preventScroll:true});
 }
 function renderAtlas(){
@@ -145,6 +149,7 @@ function renderNeighbors(){
  if(room!=='atlas')return;
  $('#map-selected-title').textContent=tag(selected);
  $('#map-selected-info').textContent=selected;
+ $('#neighbor-math').textContent=T('相差 1 位 · H = 1，点一个邻卦看实际哪一位翻转。','One differing bit · H = 1. Select a neighbor to see the changed coordinate.');
  paintNeighbors();
  const next=G.neighbors(selected);
  $('#neighbor-list').innerHTML=next.map((s,i)=>'<button type="button" data-neighbor="'+i+'" data-next="'+s+'"><span>'+T(lineNames[i],'Line '+(i+1))+'</span><strong>'+esc(tag(s))+'</strong></button>').join('');
@@ -158,8 +163,8 @@ $$('[data-geom]').forEach(b=>b.addEventListener('click',()=>{geom=b.dataset.geom
 $('#atlas-matrix').addEventListener('click',e=>{const b=e.target.closest('[data-matrix]');if(b)select(b.dataset.matrix,'[data-matrix="'+b.dataset.matrix+'"]');});
 $('#neighbor-list').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(b)select(b.dataset.next,'[data-neighbor="'+b.dataset.neighbor+'"]');});
 $('#neighbor-dial').addEventListener('click',e=>{const n=e.target.closest('[data-dial]');if(n)select(G.neighbors(selected)[Number(n.dataset.dial)]);});
-$('#neighbor-list').addEventListener('focusin',e=>{const b=e.target.closest('[data-next]');if(b&&geom==='projection'){hover=b.dataset.next;paintGraph();}});
-$('#neighbor-list').addEventListener('focusout',e=>{if(hover&&geom==='projection'){hover='';paintGraph();}});
+$('#neighbor-list').addEventListener('focusin',e=>{const b=e.target.closest('[data-next]');if(b){hover=b.dataset.next;$('#neighbor-math').textContent=selected+' → '+hover+' · '+T('第 '+(Number(b.dataset.neighbor)+1)+' 爻翻转','Flip line '+(Number(b.dataset.neighbor)+1));if(geom==='projection')paintGraph();}});
+$('#neighbor-list').addEventListener('focusout',e=>{if(hover){hover='';const line=$('#neighbor-math');if(line.dataset.last)line.textContent=line.dataset.last; if(geom==='projection')paintGraph();}});
 function interactiveScene(svg,w,h,rotate,onPause){
  const starts=new Map();let travelled=false, zoom=1, priorDistance=0;
  function apply(){const x=w/zoom,y=h/zoom;svg.setAttribute('viewBox',[(w-x)/2,(h-y)/2,x,y].join(' '));svg.dataset.zoom=zoom.toFixed(2);}
@@ -203,6 +208,7 @@ function interactiveScene(svg,w,h,rotate,onPause){
  apply();
 }
 const pitch=(a)=>Math.max(-1.35,Math.min(1.35,a));
+window.YaoAtelier.interactiveScene=interactiveScene;
 interactiveScene(hero,920,510,(x,y)=>{hy+=x;hp=pitch(hp+y);paintHero();},()=>{heroRunning=false;motionLabels();});
 atlas.addEventListener('pointerdown',()=>{if(atlasRunning){atlasRunning=false;motionLabels();}});
 interactiveScene(atlas,720,500,(x,y)=>{ay+=x;ap=pitch(ap+y);paintGraph();},()=>{atlasRunning=false;motionLabels();});
@@ -227,6 +233,7 @@ function renderBits(){
  $('#math-bits').innerHTML=[...current].map((v,i)=>'<button type="button" data-bit="'+i+'" aria-label="'+esc(T('翻转第 '+(i+1)+' 爻，当前 '+v,'Flip line '+(i+1)+', now '+v))+'">'+v+'<small>'+(i+1)+'</small></button>').join('');
  $('#math-readout').textContent=tag(previous)+' → '+tag(current)+' · '+T('汉明距离 ','Hamming distance ')+C.dist(previous,current);
  paintBits();
+ window.dispatchEvent(new Event('yao-math-updated'));
 }
 function paintBits(){ $('#math-canvas').innerHTML=G.graph(my,mp,current,previous,{mode:'all',names:s=>esc(shortName(s))}); }
 $('#math-bits').addEventListener('click',e=>{const b=e.target.closest('[data-bit]');if(!b)return;previous=current;current=G.flip(current,Number(b.dataset.bit));renderBits();$('[data-bit="'+b.dataset.bit+'"]')?.focus({preventScroll:true});});

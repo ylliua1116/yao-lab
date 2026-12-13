@@ -13,9 +13,10 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./yao-touch-icon.png?v=1">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="reading-studio.css?v=3">
-<link rel="stylesheet" href="atelier.css?v=6.1">
-<link rel="stylesheet" href="book.css?v=6.1">
-<link rel="stylesheet" href="jade.css?v=6.1">
+<link rel="stylesheet" href="atelier.css?v=7">
+<link rel="stylesheet" href="book.css?v=7">
+<link rel="stylesheet" href="jade.css?v=7">
+<link rel="stylesheet" href="studio7.css?v=7">
 </head>
 <body class="atelier bound-book">
 <a href="#gallery-main" class="skip">跳到当前展区</a>
@@ -42,27 +43,30 @@
   <header class="room-heading"><div><span class="gallery-kicker">演卦</span><h2>三钱成象，六爻见变</h2></div><p>六次掷币，自初爻至上爻。</p></header>
   <div id="cast-desk" class="cast-spread folio-desk">
      <div class="cast-panel" id="cast-input" tabindex="-1">
-       <p class="folio-label">起卦 · 六爻</p>
+       <div class="cast-form"><p class="folio-label">起卦 · 六爻</p>
        <label class="field-title" for="question">此刻，你想问什么？</label>
        <textarea id="question" rows="2" maxlength="160" placeholder="一场合作卡住了，我该先谈清哪件事？"></textarea>
-       <details class="question-examples"><summary>提问示例</summary><div class="sample-list"><button type="button" data-sample="0">一场合作卡住了，我该先谈清哪件事？</button><button type="button" data-sample="1">站在两个选择之间，我最看重的是什么？</button><button type="button" data-sample="2">要把话说开，我可以从哪里开口？</button></div></details>
-       <div class="topic-row"><span>问题主题</span><select id="topic" aria-label="问题主题"><option value="general">未选择</option><option value="study">学习 · 探索</option><option value="career">工作 · 合作</option><option value="relationship">感情 · 人际</option><option value="money">财务 · 规划</option><option value="life">生活 · 选择</option></select></div>
-       <div class="casting-orbit"><div class="coin coin-a" id="coin0">乾<small>3 / 2</small></div><div class="coin coin-b" id="coin1">坤<small>3 / 2</small></div><div class="coin coin-c" id="coin2">易<small>3 / 2</small></div></div>
+       <div class="cast-aux"><details class="question-examples"><summary>提问示例</summary><div class="sample-list"><button type="button" data-sample="0">一场合作卡住了，我该先谈清哪件事？</button><button type="button" data-sample="1">站在两个选择之间，我最看重的是什么？</button><button type="button" data-sample="2">要把话说开，我可以从哪里开口？</button></div></details>
+       <div class="topic-row"><span>问题主题</span><select id="topic" aria-label="问题主题"><option value="general">未选择</option><option value="study">学习 · 探索</option><option value="career">工作 · 合作</option><option value="relationship">感情 · 人际</option><option value="money">财务 · 规划</option><option value="life">生活 · 选择</option></select></div></div>
+       <div class="cast-actions"><button id="cast-all" class="pill black">一键生成六爻 <span>↗</span></button><button id="cast-one" class="pill border">逐爻掷币</button><button id="cast-reset" class="icon-btn" aria-label="重置" title="重置">↺</button></div>
+       <details class="manual-mode"><summary>我有实体铜钱 / 直接录入爻值 <span>＋</span></summary><div class="manual-content"><p>从初爻（最下）到上爻（最上）输入六个数字：6 老阴、7 少阳、8 少阴、9 老阳。</p><div class="manual-row"><input id="manual-lines" inputmode="numeric" maxlength="18" placeholder="例如 7 8 9 8 7 6" aria-label="六爻数字，从下往上"><button id="apply-manual">生成</button></div><div class="cast-note">正面记 3，反面记 2；结果在浏览器生成。</div></div></details>
+       </div><div class="cast-stage"><p class="folio-label">钱与爻</p>       <button type="button" class="casting-orbit" id="coin-tray" aria-label="掷三枚铜钱，生成下一爻"><span class="coin-cradle"><span class="coin coin-a" id="coin0">乾<small>3 / 2</small></span></span><span class="coin-cradle"><span class="coin coin-b" id="coin1">坤<small>3 / 2</small></span></span><span class="coin-cradle"><span class="coin coin-c" id="coin2">易<small>3 / 2</small></span></span></button>
        <div class="line-title"><span>六爻生成记录</span><b id="cast-progress">0 / 6</b></div>
        <div class="line-record" id="line-record" aria-live="polite"><div class="empty-lines">— 尚未起卦，爻象将从下往上生成 —</div></div>
-       <div class="cast-actions"><button id="cast-all" class="pill black">一键生成六爻 <span>↗</span></button><button id="cast-one" class="pill border">逐爻掷币</button><button id="cast-reset" class="icon-btn" aria-label="重置" title="重置">↺</button></div>
-       <details class="manual-mode"><summary>我有实体铜钱 / 直接录入爻值 <span>＋</span></summary><div class="manual-content"><p>从初爻（最下）到上爻（最上）输入六个数字：6 老阴、7 少阳、8 少阴、9 老阳。</p><div class="manual-row"><input id="manual-lines" inputmode="numeric" maxlength="18" placeholder="例如 7 8 9 8 7 6" aria-label="六爻数字，从下往上"><button id="apply-manual">生成</button></div></div></details>
-       <div class="cast-note">正面记 3，反面记 2；结果在浏览器生成。</div>
+       </div>
      </div>
 
     <div id="reading" class="folio-reading" tabindex="-1">
      <div class="folio-reading-header"><p class="folio-label">读卦 · 经文</p><div class="heading-actions"><a class="quiet-btn" href="#reading" id="read-own" hidden>恢复本次起卦 ↗</a><a class="quiet-btn" href="#insight" id="open-folio-notes">打开读卦札记 ↗</a></div></div>
      <div id="reading-wait" class="folio-wait"><span class="waiting-glyph" aria-hidden="true">䷊</span><h3>六爻既成，卦辞自见</h3><p>掷完或录入六爻，卦辞、动爻与变卦会在这里展开。</p><a class="action-plain" href="#reading">先读一卦示例 <span>→</span></a></div>
      <div class="result-shell" id="result-shell" hidden>
-     <div class="result-cover"><div class="result-cover-left"><span class="result-eyebrow">本次卦象</span><div class="result-heading"><span class="big-gua-icon" id="result-symbol">䷊</span><div><div class="small-caption" id="result-number">HEXAGRAM 11 · 示例</div><h3 id="result-name">泰</h3><div class="result-pair" id="result-pair">地天泰 · 示例展示</div></div></div><p class="result-summary" id="result-summary">完成一次起卦后，这里将根据实际本卦、动爻与变卦呈现有来源的文本与读卦札记。</p></div><div class="result-cover-right"><span>六爻 · 自下而上</span><div class="result-hexline" id="result-line-svg"></div><div class="binary-footer" id="result-binary">111000 <span>→</span> 111000</div></div></div>
+     <div class="result-cover"><div class="result-cover-left"><span class="result-eyebrow">本次卦象</span><div class="result-heading"><span class="big-gua-icon" id="result-symbol">䷊</span><div><div class="small-caption" id="result-number">HEXAGRAM 11 · 示例</div><h3 id="result-name">泰</h3><div class="result-pair" id="result-pair">地天泰 · 示例展示</div></div></div><p class="result-summary" id="result-summary">完成一次起卦后，这里将根据实际本卦、动爻与变卦呈现有来源的文本与读卦札记。</p><details class="cast-lines-detail"><summary>查看六条爻线</summary><div class="result-hexline" id="result-line-svg"></div></details></div><div class="result-cover-right"><div class="model-view transition-view"><svg id="result-motion" viewBox="0 0 320 172" role="img" tabindex="0" aria-label="本卦至变卦的互动立体路径"></svg><div class="transition-controls"><button type="button" class="quiet-btn" id="result-step-prev" aria-label="上一步">‹</button><span class="binary-footer" id="result-binary">111000 → 111000</span><button type="button" class="quiet-btn" id="result-step-next" aria-label="下一步">›</button><button type="button" class="quiet-btn" id="result-play">播放</button></div><div id="result-step-caption" class="action-note" aria-live="polite"></div></div></div></div>
+     <details id="deep-reading" class="deep-reading"><summary>深读此卦 <span>读卦札记 · 卦辞 · 变化轨迹 · 形式表达</span></summary>
      <div class="results-switch" role="tablist" aria-label="解读切换"><button class="tab active" role="tab" aria-selected="true" data-tab="interpret">读卦札记</button><button class="tab" role="tab" aria-selected="false" data-tab="classical">卦辞 · 爻辞</button><button class="tab" role="tab" aria-selected="false" data-tab="change">动爻 · 变卦</button><button class="tab" role="tab" aria-selected="false" data-tab="math">卦象结构</button></div>
      <div id="book-reading-tools" hidden><span id="scroll-hint"></span><button type="button" id="book-reading-mode" class="quiet-btn" aria-pressed="true">切换横读</button></div>
      <div id="result-body" class="result-body" aria-live="polite"></div>
+     <div class="diagram-explanation" id="deep-diagram"><svg id="deep-motion" viewBox="0 0 320 172" role="img" tabindex="0" aria-label="经文旁的互动路径或坐标图"></svg><div><strong id="deep-legend"></strong><p id="deep-caption"></p><button class="quiet-btn" type="button" id="deep-next">下一步 →</button></div></div>
+     </details>
      <div class="results-end"><span><a href="#methods">经文与版本 ↗</a></span><div><button id="copy-reading" class="link-button">复制本次解读 ↗</button><button id="download-reading" class="link-button">保存 JSON ↓</button></div></div>
    </div>
 
@@ -117,7 +121,7 @@
    </div>
    <aside class="neighbor-panel">
     <div class="neighbor-top"><div><span class="gallery-kicker">一爻六邻</span><h3 id="map-selected-title">11 · 泰</h3></div><span id="map-selected-info" class="mono">111000</span></div>
-    <p class="neighbor-help">每个点只翻一爻。可拖动旋转，点选卦象。</p>
+    <div class="neighbor-math action-note" id="neighbor-math"></div><p class="neighbor-help">每个点只翻一爻。可拖动旋转，点选卦象。</p>
     <svg id="neighbor-dial" viewBox="0 0 320 205" role="img" aria-label="本卦和六个单爻邻居"></svg>
     <div id="neighbor-list" class="neighbor-list" aria-label="六个单爻邻居"></div>
     <a class="quiet-btn" href="#reading" id="atlas-read">读此卦 ↗</a>
@@ -132,7 +136,7 @@
    <article class="model-cell"><span class="gallery-kicker">叁 / 概率</span><h3>三钱，四值。</h3><svg id="art-prob" viewBox="0 0 300 160" role="img" aria-label="六、七、八、九各值的理论概率分别为12.5%、37.5%、37.5%、12.5%"></svg><p>三个独立公平的铜钱，各记 2 或 3。和值的四种可能并不等频。</p><div class="formula">1 : 3 : 3 : 1</div></article>
   </div>
   <div id="lab-bits" class="lab-spread" hidden>
-   <div class="lab-control"><span class="gallery-kicker">状态实验</span><h3>挑一爻，走一步。</h3><p>左起第一位对应初爻。每次翻转一位，读出前后两卦和距离。</p><div id="math-bits" class="math-bits"></div><p id="math-readout" class="mono" aria-live="polite"></p><button type="button" id="math-reset" class="quiet-btn">恢复泰卦</button></div>
+   <div class="lab-control"><span class="gallery-kicker">状态实验</span><h3>挑一爻，走一步。</h3><p>左起第一位对应初爻。每次翻转一位，读出前后两卦和距离。</p><div id="math-bits" class="math-bits"></div><p id="math-readout" class="mono" aria-live="polite"></p><button type="button" id="math-reset" class="quiet-btn">恢复泰卦</button><div class="step-study"><svg id="study-motion" viewBox="0 0 320 172" role="img" tabindex="0" aria-label="改变爻位形成的局部立体"></svg><div id="study-caption" class="action-note" aria-live="polite"></div><button id="study-next" class="quiet-btn" type="button">播放最短路径 →</button></div></div>
    <div class="lab-plate math-plate"><span class="zoom-cluster" id="math-zoom"><button type="button" class="quiet-btn" data-zoom-for="math-canvas" data-zoom-step=".84" aria-label="缩小">−</button><button type="button" class="quiet-btn" data-zoom-for="math-canvas" data-zoom-step="reset" aria-label="恢复缩放">1:1</button><button type="button" class="quiet-btn" data-zoom-for="math-canvas" data-zoom-step="1.19" aria-label="放大">＋</button></span><svg id="math-canvas" viewBox="0 0 720 500" role="img" aria-label="六维投影，高亮最近一步"></svg></div>
   </div>
   <div id="lab-simulation" class="lab-spread" hidden>
@@ -143,16 +147,18 @@
  <section id="methods" class="gallery-room paper-room" hidden>
   <header class="room-heading"><div><span class="gallery-kicker">书目与制作</span><h2>经文与源流</h2></div><p>跟着原文、爻序和三枚铜钱往回读。</p></header>
   <div class="source-spread">
-   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><p>卦辞和爻辞据维基文库数字本转录。异文另记，方便把不同用字放在一起读。</p><p>当前用的是一套数字底本；第二底本的校勘留待后续。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">打开维基文库 ↗</a></article>
-   <article><span class="gallery-kicker">贰 / 图谱</span><h3>从初爻到上爻</h3><p>在图谱中，阴记作 0，阳记作 1。每一步翻一位，因此一卦有六个邻居。矩阵的行是上卦，列是下卦。</p><p>立体图只改变观看角度；要对照上下卦，可切换到矩阵。</p><a class="inline-link" href="#atlas">回到图谱 ↗</a></article>
-   <article><span class="gallery-kicker">叁 / 读法</span><h3>原文与札记</h3><p>读卦页收录卦辞、爻辞和本站札记。提问与起卦留在浏览器里；选择云端解读并同意后才发送本次内容。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看项目与制作记录 ↗</a></article>
+   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><button class="source-preview" type="button" data-archive="0"><img class="source-image" src="assets/archive/zhouyi-1.jpg" alt="1447 年司礼监刊本《周易》影印"><span>明刊真本 · 展读书影 ↗</span></button><p>卦辞和爻辞据维基文库数字本转录。异文另记，方便把不同用字放在一起读。</p><p>当前用的是一套数字底本；第二底本的校勘留待后续。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">打开维基文库 ↗</a></article>
+   <article><span class="gallery-kicker">贰 / 图谱</span><h3>从初爻到上爻</h3><div class="source-preview"><svg id="source-lens" viewBox="0 0 320 172" tabindex="0" role="img" aria-label="可拖动的图谱试读"></svg><span>拖动看六十四卦晶格</span></div><p>在图谱中，阴记作 0，阳记作 1。每一步翻一位，因此一卦有六个邻居。矩阵的行是上卦，列是下卦。</p><p>立体图只改变观看角度；要对照上下卦，可切换到矩阵。</p><a class="inline-link" href="#atlas">回到图谱 ↗</a></article>
+   <article><span class="gallery-kicker">叁 / 读法</span><h3>原文与札记</h3><button class="source-preview" type="button" data-archive="2"><img class="source-image" src="assets/archive/zhouyi-25.jpg" alt="明刊《周易》内页原文与夹注"><span>看经文与夹注的版面 ↗</span></button><p>读卦页收录卦辞、爻辞和本站札记。提问与起卦留在浏览器里；选择云端解读并同意后才发送本次内容。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看项目与制作记录 ↗</a></article>
   </div>
   <footer class="gallery-credit">© 2026 Yuli Liu · <a href="LICENSE">源码授权</a> · <a href="LICENSE_CLASSICS.md">经文授权</a></footer>
  </section>
 </main>
+<dialog id="archive-modal"><div class="archive-tools"><button id="archive-prev" class="quiet-btn" type="button">前一页</button><button id="archive-next" class="quiet-btn" type="button">后一页</button><button id="archive-zoom" class="quiet-btn" type="button">放大</button><span id="archive-label" aria-live="polite"></span><form method="dialog" id="archive-close"><button class="quiet-btn">关闭</button></form></div><div id="archive-plate" tabindex="0"><img id="archive-picture" alt="明正统十二年司礼监刊本《周易》内页"></div><p class="archive-credit">国立中央图书馆藏 · <a href="https://commons.wikimedia.org/wiki/File:NCL-00028_%E5%91%A8%E6%98%93.pdf" target="_blank" rel="noopener noreferrer">维基共享资源（公版扫描） ↗</a></p></dialog>
 <footer class="gallery-foot book-foot"><a href="#top" id="book-prev" aria-label="上一叶">← 上一叶</a><span id="book-leaf" aria-live="polite">卷首 · 一 / 五</span><a href="#divination" id="book-next" aria-label="下一叶">下一叶 →</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="i18n.js?v=6.1"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js?v=6.1"></script><script src="app.js?v=6.1"></script><script src="insight.js?v=6.1"></script><script src="cloud-ai.js?v=3"></script><script src="atelier-geometry.js?v=6.1"></script><script src="atelier.js?v=6.1"></script>
-<script src="book.js?v=6.1"></script>
+<script src="i18n.js?v=7"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js?v=7"></script><script src="app.js?v=7"></script><script src="insight.js?v=7"></script><script src="cloud-ai.js?v=3"></script><script src="atelier-geometry.js?v=7"></script><script src="atelier.js?v=7"></script>
+<script src="book.js?v=7"></script>
+<script src="studio7.js?v=7"></script>
 </body>
 </html>

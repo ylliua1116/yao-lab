@@ -83,12 +83,12 @@ function hero(yaw,pitch,time=0){
   const u=(time*.21+i/3)%1,x=379+155*u,y=cy+Math.sin(u*2*Math.PI)*13+4;
   return '<circle data-flow-dot="'+i+'" cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(i===0?3.7:2.4)+'" opacity="'+fmt(Math.sin(u*Math.PI)*.9+.08)+'"/>';
  }).join('');
- return '<defs><radialGradient id="jade-volume" cx="37%" cy="28%" r="72%"><stop stop-color="#cdebe1" stop-opacity=".25"/><stop offset=".45" stop-color="#69a894" stop-opacity=".13"/><stop offset=".82" stop-color="#225042" stop-opacity=".09"/><stop offset="1" stop-color="#87c2af" stop-opacity=".20"/></radialGradient><radialGradient id="silk"><stop offset="0" stop-color="#87b29b" stop-opacity=".18"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
+ return '<defs><radialGradient id="jade-volume" cx="37%" cy="28%" r="72%"><stop stop-color="#d1eee0" stop-opacity=".30"/><stop offset=".45" stop-color="#69a894" stop-opacity=".13"/><stop offset=".82" stop-color="#225042" stop-opacity=".09"/><stop offset="1" stop-color="#87c2af" stop-opacity=".20"/></radialGradient><radialGradient id="silk"><stop offset="0" stop-color="#87b29b" stop-opacity=".18"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
  '<ellipse cx="458" cy="251" rx="420" ry="210" fill="url(#silk)"/>'+
  '<path d="M374 256 C434 224 484 289 537 258" fill="none" stroke="#789180" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>'+
  '<g fill="none" stroke-linecap="round">'+band(jb,'#519981',2.9,.30)+band(gb,'#c9a360',2.5,.41)+
  '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#jade-volume)" stroke="none"/>'+
- band(far,'#88ad9f',.7,.19)+band(near,'#9acfc0',.91,.69)+band(equator,'#b7d9c6',1.2,.83)+
+ band(far,'#76aa9c',.66,.12)+band(near,'#a5d9c8',.95,.79)+band(equator,'#b7d9c6',1.2,.83)+
  '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#a0c9b8" stroke-width="1.3" opacity=".69"/>'+
  band(cubef,'#80a490',.65,.16)+band(cuben,'#78af9b',.90,.34)+band(edgeb,'#88baa6',1.08,.34)+band(edgef,'#8cd0b7',1.45,.88)+
  band(jf,'#1c5446',5.3,.91)+band(jf,'url(#jade-ink)',3.4,.99)+band(jf,'#a7e5cb',.65,.63)+band(gf,'#58482e',5.3,.96)+band(gf,'url(#gold-ink)',3.55,1)+band(gf,'#f9d79a',.62,.76)+band(gradations,'#e4bd7a',.65,.76)+'</g><g fill="#e98162">'+flow+'</g>';
@@ -125,9 +125,9 @@ function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',lab
    (interactive?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(hi?11:8)+'" fill="transparent" class="node-hit"/>':'')+
    (hi&&!small?'<text class="node-text" x="'+fmt(x+14)+'" y="'+fmt(y-9)+'" fill="'+ink+'">'+names(s)+'</text>':'')):'')+'</g>';
  };
- return '<g fill="none" stroke-linecap="round">'+'<path data-cube-frame="true" d="'+frame.join('')+'" stroke="#80bdaa" stroke-width="'+(small?1.2:1.35)+'" opacity=".72"/>'+line(ghost,'#88b7aa',.75,.23,'rear')+
- line(ambient,'#a0cabc',.92,.43,'front')+line(middle,'#8cbcae',small?.7:1,.38,'context')+
- line(spokes,'#75ceab',small?1.18:1.53,.86,'neighbors')+line(route,'#f5c87c',small?1.9:2.3,1,'active')+'</g>'+
+ return '<g fill="none" stroke-linecap="round">'+'<path data-cube-frame="true" d="'+frame.join('')+'" stroke="#c7ab74" stroke-width="'+(small?1.58:1.76)+'" opacity=".72"/>'+line(ghost,'#88b7aa',.75,.23,'rear')+
+ line(ambient,'#a0cabc',1.15,.43,'front')+line(middle,'#8cbcae',small?.7:1,.38,'context')+
+ line(spokes,'#75ceab',small?1.18:1.53,.86,'neighbors')+line(route,'#ffcf80',small?2.25:2.9,1,'active')+'</g>'+
  (nodes?ordered.filter(s=>!active(s)).map(point).join('')+ordered.filter(active).map(point).join(''):'');
 }
 function cardBits(yaw){
@@ -163,6 +163,32 @@ function localDial(yaw,pitch,current,makeLabel){
  '<circle cx="160" cy="103" r="18" fill="#edc382"/><text class="dial-center" x="160" y="104" text-anchor="middle" dominant-baseline="middle">'+current+'</text>'+
  points.map(o=>'<g class="dial-node" data-dial="'+o.i+'"><circle cx="'+fmt(o.x)+'" cy="'+fmt(o.y)+'" r="'+fmt(o.r)+'" fill="#244b41" stroke="'+c(o)+'"/><text x="'+fmt(o.x)+'" y="'+fmt(o.y)+'" text-anchor="middle" dominant-baseline="middle">'+(o.i+1)+'</text><title>'+makeLabel(o.i)+'</title></g>').join('');
 }
+function transitions(a,b){
+ const dims=[...a].flatMap((v,i)=>v===b[i]?[]:[i]);
+ const route=[a];for(const i of dims)route.push(flip(route.at(-1),i));
+ const group=Array.from({length:1<<dims.length},(_,n)=>dims.reduce((s,i,j)=>(n&(1<<j))?flip(s,i):s,a));
+ const localEdges=group.flatMap((s,n)=>dims.flatMap((_,j)=>(n&(1<<j))?[]:[[s,group[n|(1<<j)]]]));
+ return {a,b,dims,route,group,localEdges};
+}
+function routeLens(a,b,yaw,pitch,step){
+ const tr=transitions(a,b),dim=tr.dims.length;
+ const axes=[[1,0,0],[0,1,0],[0,0,1],[.61,.52,.42],[-.48,.65,.44],[.46,-.48,.67]];
+ const scale=dim<=1?86:dim===2?72:dim===3?55:39;
+ const pos=Object.fromEntries(tr.group.map((s,k)=>{
+  const v=[0,0,0];for(let i=0;i<dim;i++)axes[i].forEach((x,j)=>v[j]+=x*(k&(1<<i)?.67:-.67));
+  return [s,project(v,yaw,pitch,scale,160,84)];
+ }));
+ const chosen=Math.max(0,Math.min(step,dim)), live=tr.route[chosen];
+ const edges=tr.localEdges.map(([s,t])=>path(pos[s],pos[t])).join('');
+ let gold='';for(let i=1;i<=dim;i++)gold+='<path data-route-step="'+i+'" d="'+path(pos[tr.route[i-1]],pos[tr.route[i]])+'" stroke="'+(i<=chosen?'#ffda8f':'#b18a55')+'" stroke-width="'+(i===chosen?3.5:2.2)+'" stroke-dasharray="'+(i>chosen?'3 3':'none')+'"/>';
+ let face='';
+ if(dim===2){const p=[0,1,3,2].map(k=>pt(pos[tr.group[k]])).join(' ');face='<polygon points="'+p+'" fill="#95cbb0" opacity=".15"/>';}
+ const marks=tr.group.map(s=>{
+  const [x,y,z]=pos[s],activity=s===live,end=s===b;
+  return '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(activity?6.1:end?4.8:dim<4?3.4:1.8)+'" fill="'+(activity?'#ffde9e':end?'#a9e9ca':'#7aa896')+'" opacity="'+(activity?1:z<0?.62:.91)+'"/>';
+ }).join('');
+ return face+'<g fill="none" stroke-linecap="round"><path d="'+edges+'" stroke="#83c0aa" stroke-width="'+(dim<4?1.75:.83)+'" opacity="'+(dim<4?.85:.44)+'"/>'+gold+'</g>'+marks;
+}
 const theory=Object.freeze([1/8,3/8,3/8,1/8]);
 const sample=(n,fill)=>{
  if(![1000,10000,100000].includes(n))throw RangeError('Unsupported sample size');
@@ -172,5 +198,5 @@ const sample=(n,fill)=>{
   for(const x of chunk)out[(x&1)+((x>>1)&1)+((x>>2)&1)]++;count+=chunk.length;}
  return out;
 };
-globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,localDial,cardBits,cardProb,theory,sample};
+globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,transitions,routeLens,localDial,cardBits,cardProb,theory,sample};
 })();

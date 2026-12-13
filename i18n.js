@@ -240,6 +240,15 @@ const en={
 "缩小":"Zoom out","放大":"Zoom in","恢复缩放":"Reset zoom",
 "本次卦象":"Current hexagram",
 "铜钱掷得越多，比例会怎样？":"What happens as we throw more coins?",
+"钱与爻":"Coins & lines","掷三枚铜钱，生成下一爻":"Toss three coins for the next line",
+"查看六条爻线":"Show the six lines","深读此卦":"Explore this reading","读卦札记 · 卦辞 · 变化轨迹 · 形式表达":"Notes · Source text · Path · Coordinates",
+"本卦至变卦的互动立体路径":"Interactive path from the primary to the changed hexagram",
+"经文旁的互动路径或坐标图":"Interactive path and coordinates",
+"改变爻位形成的局部立体":"The geometry of the changed coordinates",
+"上一步":"Previous step","下一步":"Next step","明刊真本 · 展读书影 ↗":"Open a Ming-era scan ↗",
+"看经文与夹注的版面 ↗":"See the text and marginal notes ↗","拖动看六十四卦晶格":"Drag the 64-hexagram lattice",
+"前一页":"Previous page","后一页":"Next page","关闭":"Close",
+"国立中央图书馆藏 ·":"National Central Library ·","维基共享资源（公版扫描） ↗":"Wikimedia Commons (public-domain scan) ↗",
 };
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

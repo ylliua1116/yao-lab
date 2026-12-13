@@ -39,7 +39,7 @@ const state = {lines:[],auto:false,previewNum:11,hoverNum:null,tab:'interpret',c
 const CAST_WINDOW_MS=5*60*1000;
 const castHistory=new Map(); // In-memory in this tab, never uploaded.
 const castQuestionKey=()=>($('#question')?.value||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();
-function castTimeNote(message){let el=$('#cast-time-note');if(!el){el=document.createElement('div');el.id='cast-time-note';el.className='cast-time-note';$('#cast-all').parentElement.insertAdjacentElement('afterend',el);}el.textContent=message|| (EN()?'Same question is stable for five minutes; a new cast is possible after expiry.':'同一问题 5 分钟内复用起卦记录；过期后再次点击会重新随机起卦。');}
+function castTimeNote(message){let el=$('#cast-time-note');if(!el){el=document.createElement('div');el.id='cast-time-note';el.className='cast-time-note';$('.manual-content').append(el);}el.textContent=message|| (EN()?'Same question is stable for five minutes; a new cast is possible after expiry.':'同一问题 5 分钟内复用起卦记录；过期后再次点击会重新随机起卦。');}
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

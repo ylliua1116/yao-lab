@@ -7,7 +7,7 @@ const leaf=['一','二','三','四','五'];
 const english=()=>window.YaoI18n.english();
 const start=$('#book-prev'),end=$('#book-next'),folio=$('#book-leaf'),main=$('#gallery-main');
 const shell=$('#result-shell'), tools=$('#book-reading-tools'), mode=$('#book-reading-mode');
-let vertical=true;try{vertical=localStorage.getItem('yao-verse-flow')!=='horizontal';}catch{}
+let rolled=false;let vertical=true;try{vertical=localStorage.getItem('yao-verse-flow')!=='horizontal';}catch{}
 function showFolio(){
  const i=Math.max(0,index.indexOf(main.dataset.folio));
  const E=english();
@@ -44,7 +44,15 @@ function reading(){
  const seal=document.createElement('span');seal.className='ink-seal';seal.textContent='爻間';seal.setAttribute('aria-hidden','true');sheet.append(seal);
  const footer=document.createElement('figcaption');
  const source=body.querySelector('.source-note');if(source)footer.append(...[...source.childNodes].map(n=>n.cloneNode(true)));
- scroll.append(sheet,footer);body.append(scroll);
+ const roll=document.createElement('button');roll.type='button';roll.className='ink-roll';roll.setAttribute('aria-controls','yao-ink-sheet');sheet.id='yao-ink-sheet';sheet.tabIndex=0;
+ const fold=()=>{scroll.classList.toggle('rolled',rolled);roll.textContent=rolled?'展卷 ↴':'收卷 ⌃';roll.setAttribute('aria-expanded',String(!rolled));};
+ roll.onclick=()=>{rolled=!rolled;fold();};fold();
+ let drag=null;
+ sheet.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,start:sheet.scrollLeft};});
+ sheet.addEventListener('pointermove',e=>{if(drag&&e.buttons===1&&Math.abs(e.clientX-drag.x)>3){sheet.setPointerCapture(e.pointerId);sheet.scrollLeft=drag.start+drag.x-e.clientX;}});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,()=>drag=null);
+ scroll.append(roll,sheet,footer);body.append(scroll);
+
 }
 mode.addEventListener('click',()=>{
  vertical=!vertical;
