@@ -14,7 +14,7 @@ const glyphs=['☰','☱','☲','☳','☴','☵','☶','☷'];
 const lineNames=['初爻','二爻','三爻','四爻','五爻','上爻'];
 const rooms=$$('.gallery-room'), main=$('#gallery-main');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let room='', heroRunning=!reduce.matches, atlasRunning=false, geom='projection', lab='models';
+let room='', heroRunning=!reduce.matches, atlasRunning=!reduce.matches, geom='projection', lab='models';
 let selected=C.getCurrent().primary.bits, castKey='', hover='', previous='111000', current=previous, counts=null;
 let graphMode='all',modelRunning=!reduce.matches,modelAngles=[.66,.48,.55], modelPitch=.30,heroTime=.45;
 let ay=.52, ap=.28, hy=-.11, hp=.19, ny=.66,np=.47,my=.52,mp=.38;
@@ -204,6 +204,7 @@ function interactiveScene(svg,w,h,rotate,onPause){
 }
 const pitch=(a)=>Math.max(-1.35,Math.min(1.35,a));
 interactiveScene(hero,920,510,(x,y)=>{hy+=x;hp=pitch(hp+y);paintHero();},()=>{heroRunning=false;motionLabels();});
+atlas.addEventListener('pointerdown',()=>{if(atlasRunning){atlasRunning=false;motionLabels();}});
 interactiveScene(atlas,720,500,(x,y)=>{ay+=x;ap=pitch(ap+y);paintGraph();},()=>{atlasRunning=false;motionLabels();});
 interactiveScene($('#neighbor-dial'),320,205,(x,y)=>{ny+=x;np=pitch(np+y);paintNeighbors();});
 interactiveScene($('#math-canvas'),720,500,(x,y)=>{my+=x;mp=pitch(mp+y);paintBits();});

@@ -238,6 +238,8 @@ const en={
 "拖动旋转 · 滚轮缩放":"Drag to rotate · Scroll to zoom",
 "每个点只翻一爻。可拖动旋转，点选卦象。":"Each point flips one line. Drag to rotate; select a point.",
 "缩小":"Zoom out","放大":"Zoom in","恢复缩放":"Reset zoom",
+"本次卦象":"Current hexagram",
+"铜钱掷得越多，比例会怎样？":"What happens as we throw more coins?",
 };
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

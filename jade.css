@@ -137,3 +137,71 @@ body.bound-book{color-scheme:dark;background:var(--jade-night)}
  .ink-column,.ink-title,.ink-seal{direction:ltr}
 }
 @media(max-width:760px){.ink-sheet{flex-direction:row}}
+
+/* Short desktop viewport contract: the routine result and chart+table share one leaf. */
+@media(min-width:761px){
+ .bound-book :is(#divination,#science){padding-block:clamp(11px,1.7vh,23px)}
+ .bound-book :is(#divination,#science) .room-heading{margin-bottom:9px;padding-bottom:7px}
+ .bound-book :is(#divination,#science) .room-heading h2{font-size:clamp(30px,5.6vh,53px);line-height:1.04}
+ .bound-book .cast-panel{padding:12px clamp(13px,1.45vw,22px)}
+ .bound-book .cast-panel .folio-label{margin-bottom:6px}
+ .bound-book .cast-panel .field-title{font-size:15px;margin:0 0 4px}
+ .bound-book .cast-panel textarea{height:48px;min-height:40px;max-height:115px;line-height:1.35}
+ .bound-book .cast-panel .question-examples{margin:1px 0;font-size:12px}
+ .bound-book .cast-panel .question-examples summary{min-height:21px;padding-top:1px}
+ .bound-book .cast-panel .topic-row{padding-block:4px}
+ .bound-book .cast-panel .topic-row select{font-size:13px;padding:2px 9px;min-height:26px}
+ .bound-book .cast-panel .casting-orbit{height:45px;margin:3px 0 2px}
+ .bound-book .cast-panel .coin{width:36px;height:36px;font-size:15px}
+ .bound-book .cast-panel .coin small{margin:1px 0 0;font-size:8px}
+ .bound-book .cast-panel .coin-b{transform:translateY(-3px)}
+ .bound-book .cast-panel .line-title{padding:2px 0}
+ .bound-book .cast-panel .line-record{padding:3px 0;gap:1px}
+ .bound-book .cast-panel .line-record .yao-row{min-height:12px;font-size:10px}
+ .bound-book .cast-panel .cast-actions{margin-top:5px}
+ .bound-book .cast-panel .cast-actions :is(.pill,.icon-btn){min-height:32px;padding:5px 12px}
+ .bound-book .cast-panel .cast-actions .icon-btn{width:33px;height:33px;padding:0}
+ .bound-book .cast-panel :is(.cast-time-note,.cast-note){margin:3px 0;line-height:1.25;font-size:10px}
+ .bound-book .cast-panel .manual-mode{padding-top:3px;margin:3px 0}
+ .bound-book .cast-panel .manual-content p{margin:3px 0}
+ .bound-book .cast-panel .manual-row{margin-top:3px}
+ .bound-book .cast-panel .manual-row input{padding:5px}
+ .bound-book .folio-reading-header{min-height:27px;margin-bottom:4px;padding-bottom:3px}
+ .bound-book .folio-reading-header .quiet-btn{min-height:29px;padding:3px 9px}
+ .bound-book .result-cover .result-cover-left,.bound-book .result-cover .result-cover-right{padding-block:8px}
+ .bound-book .result-cover .result-eyebrow{display:none}
+ .bound-book .result-heading{margin:2px 0 4px}
+ .bound-book #result-name{font-size:31px}
+ .bound-book .result-summary,.bound-book .result-pair{line-height:1.3}
+ .bound-book .result-body{padding:9px 10px}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-grid{gap:9px;grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr)}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block{padding:10px 13px}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block h4{font-size:clamp(20px,2vw,31px);margin:3px 0 5px}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block p{margin:4px 0;line-height:1.45}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block .verse{padding:6px 9px;margin:5px 0;line-height:1.35}
+ .bound-book .results-end{padding:6px 11px;gap:5px}
+ .bound-book .simulation-plate{padding:9px 12px}
+ .bound-book #sim-chart{max-height:clamp(158px,41vh,375px);width:100%;height:auto}
+ .bound-book #sim-table :is(td,th){padding:4px 6px;line-height:1.3}
+ .bound-book #lab-simulation .lab-control{padding-top:12px}
+ .bound-book #lab-simulation .lab-control h3{font:400 clamp(26px,3.15vw,45px)/1.10 var(--book-brush);margin:9px 0 10px;text-wrap:balance}
+ .bound-book #run-sim{color:#f3e5c9;background:#3f705b;border-color:#719681}
+}
+@media(min-width:761px) and (max-height:715px){
+ .bound-book #divination .room-heading{margin-bottom:6px;padding-bottom:5px}
+ .bound-book #divination .room-heading h2{font-size:clamp(27px,4.8vh,35px)}
+ .bound-book .cast-panel{padding-block:8px}
+ .bound-book .cast-panel .field-title{line-height:1.28}
+ .bound-book .cast-panel textarea{height:41px}
+ .bound-book .cast-panel .casting-orbit{height:39px}
+ .bound-book .cast-panel .coin{width:31px;height:31px;font-size:14px}
+ .bound-book .cast-panel .cast-actions :is(.pill,.icon-btn){min-height:30px}
+ .bound-book .cast-panel .topic-row select{min-height:25px}
+ .bound-book .result-cover .result-cover-left,.bound-book .result-cover .result-cover-right{padding-block:5px}
+ .bound-book .result-cover .result-cover-right{gap:3px}
+ .bound-book #result-line-svg{gap:3px}
+ .bound-book #result-line-svg :is(.yao-row,.yao-line){height:4px;min-height:4px}
+ .bound-book .result-body{padding-block:6px}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block{padding-block:6px}
+ .bound-book .result-shell[data-reading-tab=interpret] .result-block h4{margin-block:2px 4px}
+}

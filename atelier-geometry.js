@@ -38,43 +38,60 @@ const project=(p,yaw,pitch,s,cx,cy)=>{
  return [cx+a*s,cy-b*s,z];
 };
 function wire(points,yaw,pitch,scale,cx,cy){
- let front='',back='';
- for(let i=1;i<points.length;i++){
-  const a=project(points[i-1],yaw,pitch,scale,cx,cy),b=project(points[i],yaw,pitch,scale,cx,cy);
-  if(a[2]+b[2]>=0)front+=path(a,b);else back+=path(a,b);
+ const p=points.map(v=>project(v,yaw,pitch,scale,cx,cy)), runs=['',''], last=[null,null];
+ const push=(side,a,b)=>{
+  runs[side]+=(last[side]===a?'':'M'+pt(a))+'L'+pt(b);
+  last[side]=b;last[1-side]=null;
+ };
+ for(let i=1;i<p.length;i++){
+  const a=p[i-1],b=p[i],fa=a[2]>=0,fb=b[2]>=0;
+  if(fa===fb){push(fa?0:1,a,b);continue;}
+  const t=a[2]/(a[2]-b[2]),cut=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,0];
+  push(fa?0:1,a,cut);push(fb?0:1,cut,b);
  }
- return [front,back];
+ return runs;
 }
 function hero(yaw,pitch,time=0){
- const cx=243,rx=688,cy=252,R=138;
- let near='',far='',cubef='',cuben='',edgef='',edgeb='';
+ const cx=243,rx=688,cy=252,R=141;
+ let near='',far='',equator='',cubef='',cuben='',edgef='',edgeb='';
  for(const [i,poly] of sphere.entries()){
-  if(i<11&&i%2===0)continue;
+  if(i<11&&i!==5&&i%2===0)continue;
   if(i>=11&&(i-11)%2!==0)continue;
-  const [a,b]=wire(poly,yaw,pitch,R,cx,cy);near+=a;far+=b;
+  const [a,b]=wire(poly,yaw,pitch,R,cx,cy);
+  if(i===5)equator+=a;else near+=a;
+  far+=b;
  }
  for(const l of lattice){
   const [a,b]=l.points.map(p=>project(p,yaw+.29,pitch+.21,104,rx,cy));
   if(l.outer){if(a[2]+b[2]>0)edgef+=path(a,b);else edgeb+=path(a,b);}
   else if(a[2]+b[2]>0)cuben+=path(a,b);else cubef+=path(a,b);
  }
- const c= Math.cos(.86+time*.36), d=Math.sin(.86+time*.36);
- const jade=circle(1.28,112,(a,r)=>[r*Math.cos(a),r*.38*Math.sin(a),r*.925*Math.sin(a)]);
- const gold=circle(1.19,112,(a,r)=>[r*Math.cos(a)*c-r*Math.sin(a)*d*.48,r*Math.cos(a)*d+r*Math.sin(a)*c*.48,r*Math.sin(a)*.877]);
+ const c= Math.cos(.86+time*.17), d=Math.sin(.86+time*.17);
+ const jade=circle(1.28,168,(a,r)=>[r*Math.cos(a),r*.38*Math.sin(a),r*.925*Math.sin(a)]);
+ const bronze=(a,r)=>[r*Math.cos(a)*c-r*Math.sin(a)*d*.48,r*Math.cos(a)*d+r*Math.sin(a)*c*.48,r*Math.sin(a)*.877];
+ const gold=circle(1.19,168,bronze);
+ let gradations='';
+ for(let i=0;i<72;i++){
+  const a=i*Math.PI/36, p=project(bronze(a,1.20),yaw+.11,pitch-.1,R,cx,cy);
+  if(p[2]<.12)continue;
+  const q=project(bronze(a,i%6===0?1.247:1.225),yaw+.11,pitch-.1,R,cx,cy);
+  gradations+=path(p,q);
+ }
  const [jf,jb]=wire(jade,yaw-.14,pitch,R,cx,cy),[gf,gb]=wire(gold,yaw+.11,pitch-.1,R,cx,cy);
  const band=(d,stroke,width,alpha)=>'<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" opacity="'+alpha+'"/>';
  const flow=Array.from({length:3},(_,i)=>{
   const u=(time*.21+i/3)%1,x=379+155*u,y=cy+Math.sin(u*2*Math.PI)*13+4;
   return '<circle data-flow-dot="'+i+'" cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(i===0?3.7:2.4)+'" opacity="'+fmt(Math.sin(u*Math.PI)*.9+.08)+'"/>';
  }).join('');
- return '<defs><radialGradient id="silk"><stop offset="0" stop-color="#adc2ab" stop-opacity=".27"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
+ return '<defs><radialGradient id="jade-volume" cx="37%" cy="28%" r="72%"><stop stop-color="#cdebe1" stop-opacity=".25"/><stop offset=".45" stop-color="#69a894" stop-opacity=".13"/><stop offset=".82" stop-color="#225042" stop-opacity=".09"/><stop offset="1" stop-color="#87c2af" stop-opacity=".20"/></radialGradient><radialGradient id="silk"><stop offset="0" stop-color="#87b29b" stop-opacity=".18"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
  '<ellipse cx="458" cy="251" rx="420" ry="210" fill="url(#silk)"/>'+
  '<path d="M374 256 C434 224 484 289 537 258" fill="none" stroke="#789180" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>'+
- '<g fill="none" stroke-linecap="round">'+band(jb,'#5f9f8d',4,.26)+band(gb,'#bd963e',4.5,.36)+
- band(far,'#78a795',.85,.16)+band(near,'#77b7a3',1.17,.58)+
+ '<g fill="none" stroke-linecap="round">'+band(jb,'#519981',2.9,.30)+band(gb,'#c9a360',2.5,.41)+
+ '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#jade-volume)" stroke="none"/>'+
+ band(far,'#88ad9f',.7,.19)+band(near,'#9acfc0',.91,.69)+band(equator,'#b7d9c6',1.2,.83)+
  '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#a0c9b8" stroke-width="1.3" opacity=".69"/>'+
  band(cubef,'#80a490',.65,.16)+band(cuben,'#78af9b',.90,.34)+band(edgeb,'#88baa6',1.08,.34)+band(edgef,'#8cd0b7',1.45,.88)+
- band(jf,'url(#jade-ink)',4.5,.97)+band(gf,'url(#gold-ink)',4,.98)+'</g><g fill="#e98162">'+flow+'</g>';
+ band(jf,'#1c5446',5.3,.91)+band(jf,'url(#jade-ink)',3.4,.99)+band(jf,'#a7e5cb',.65,.63)+band(gf,'#58482e',5.3,.96)+band(gf,'url(#gold-ink)',3.55,1)+band(gf,'#f9d79a',.62,.76)+band(gradations,'#e4bd7a',.65,.76)+'</g><g fill="#e98162">'+flow+'</g>';
 }
 function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false,mode='focus'}={}){
  const sc=Math.min(w,h)*(small?.214:.220);
