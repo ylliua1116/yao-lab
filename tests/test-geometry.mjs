@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+await import('../atelier-geometry.js');
+const G=globalThis.YaoGeometry;
+assert.equal(G.states.length,64);
+assert.equal(G.edges.length,192);
+const degree=Object.fromEntries(G.states.map(s=>[s,0]));
+for(const [a,b,i] of G.edges){assert.equal(G.flip(a,i),b);degree[a]++;degree[b]++;}
+assert.ok(Object.values(degree).every(n=>n===6));
+for(const s of G.states)assert.equal(new Set(G.neighbors(s)).size,6);
+assert.equal(new Set(G.states.map(s=>String(G.vector(s)))).size,64);
+for(let i=0;i<3;i++)for(let j=0;j<3;j++)assert.ok(Math.abs(G.basis[i].reduce((a,x,k)=>a+x*G.basis[j][k],0)-(i===j?1:0))<1e-12);
+const point=[2,1,-.4];for(const a of [-1,0,.7])assert.ok(Math.abs(Math.hypot(...G.rotate(point,a,.4))-Math.hypot(...point))<1e-12);
+let k=0;assert.deepEqual(G.sample(1000,buf=>{for(let i=0;i<buf.length;i++)buf[i]=(k++)%8;}),[125,375,375,125]);
+k=0;assert.deepEqual(G.sample(100000,buf=>{for(let i=0;i<buf.length;i++)buf[i]=(k++)%8;}),[12500,37500,37500,12500]);
+assert.throws(()=>G.sample(50,()=>{}),RangeError);
+assert.equal(G.graph(.5,.2,'111000','110000',{interactive:true}).match(/data-bits=/g).length,64);
+assert.equal(G.hero(.3,.2).includes('Figure'),false);
+console.log('PASS 64 unique states, 192 one-bit edges, six neighbors per state, orthonormal projection, rigid rotation, and exact coin enumeration.');
+globalThis.window=globalThis;
+await import('../atelier-notes.js');
+assert.equal(YaoFolioNotes.length,65);
+assert.ok(YaoFolioNotes.slice(1).every(n=>n.length===3&&n.every(Boolean)));
+assert.ok(YaoFolioNotes[8][0].startsWith('比'));
+console.log('PASS one authored note for each King Wen number.');

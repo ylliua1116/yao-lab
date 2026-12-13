@@ -41,35 +41,20 @@ function report(d){const c=d.cur,r=readings[c.primary.num],r2=readings[c.transfo
  ];
  return {d,cur:c,primary:r,transformed:r2,paragraphs};}
 function renderLocal(force){if(force!==true&&window.YaoCloudUI?.hasCurrentResult?.())return;try{renderLocalBody();}finally{window.dispatchEvent(new Event('yao-reading-update'));}}
-function renderLocalBody(){if(window.YaoI18n?.english())return renderEnglishLocal();const d=data(),el=$('#insight-output');
- // Avoid claiming a focused answer when user supplied too little context for even a rule classification.
- const uncertain=d.q.length<8||(/^(会|能|行|好|可以|不可以|吉|凶)[？?！!。]*$/.test(d.q));
- if(d.q && uncertain){latest='问题信息不足，请补充具体情境、你在意的结果，以及目前掌握的事实。';el.innerHTML='<div class="insight-empty"><strong>这个问题还需要一点背景。</strong><p>请说明你想判断的具体事情、目前遇到的困难，以及你最想知道什么；规则模式不会假装读懂一句过短或含糊的提问。</p></div>';return;}
-if(!d.q){el.innerHTML='<div class="insight-empty">请输入一个具体问题；本地规则会根据问题主题、卦象和动爻生成完整娱乐解读。</div>';return;}
- if(!d.cur||d.cur.preview){el.innerHTML='<div class="insight-empty">问题已记录。请先六次起卦（或手动输入 6/7/8/9），然后生成针对性解读。</div>';return;}
- const x=report(d);latest=`YAO LAB · 离线娱乐解卦\n问题：${d.q}\n本卦：${d.cur.primary.name}；动爻：${d.cur.moving.join('、')||'无'}；之卦：${d.cur.transformed.name}\n`+x.paragraphs.map(p=>`${p.title}\n${p.body}`).join('\n\n')+'\n本次仅供文化学习，不是预测。';
- el.innerHTML=`<div class="insight-results"><div class="insight-head"><span class="micro-label">OFFLINE RULE ENGINE / WITHOUT ANY API</span><span class="chip-soft">${esc(d.profile.name)} · ${esc(d.intent)}</span></div><h3>关于「${esc(d.q)}」</h3><p class="quote-question">${esc(d.cur.primary.name)} → ${esc(d.cur.transformed.name)} · ${d.cur.moving.length} 处动爻 / 主题：${esc(x.primary.theme)}</p><div class="insight-report-grid">${x.paragraphs.map((p,i)=>`<article class="insight-report-part"><span class="micro-label">${esc(p.label)}</span><h4>${esc(p.title)}</h4><p>${esc(p.body).replace(/\n/g,'<br>')}</p></article>`).join('')}</div><div class="insight-audit"><span>关于“针对性”的真实边界</span><p>此模式会识别常见主题与提问意图，组合 64 个本卦主题、6 个爻位语义和之卦信息；并非真正理解任何复杂情境。针对性建议属于现代文化类比，不能预测未来。</p></div></div>`;
- window.YaoLocalReport=x;}
-function renderEnglishLocal(){
- const q=$('#question').value.trim(),cur=window.YaoLabCore?.getCurrent?.(),el=$('#insight-output'),E=window.YaoEnReading;
- const escEn=window.YaoI18n.escapeText;
- if(!q){el.innerHTML='<div class="insight-empty">Enter a question to begin your reading.</div>';return;}
- if(q.length<8){el.innerHTML='<div class="insight-empty"><strong>Could you add a little context?</strong><p>Tell us what is happening and what you would like to understand.</p></div>';return;}
- if(!cur||cur.preview){el.innerHTML='<div class="insight-empty">Your question is saved. Cast six lines (or enter line values) to begin.</div>';return;}
- const topic=$('#topic').value;
- const study=/exam|study|school|college|application|graduate|research|test/i.test(q),rel=/relationship|partner|friend|dating|love/i.test(q),job=/job|work|career|boss|company|interview/i.test(q),money=/money|investment|budget|finance|debt/i.test(q);
- const domain=topic!=='general'?topic:study?'study':rel?'relationship':job?'career':money?'money':'general';
- const r=E.r(cur.primary.num),r2=E.r(cur.transformed.num),n=E.hex(cur.primary.num),tn=E.hex(cur.transformed.num);
- const move=cur.moving.length?cur.moving.map(i=>`Line ${i}: ${E.pos[i-1][1]}`).join(' '):'No changing lines were cast.';
- const context=$('#ai-context')?.value.trim()||'',goal=$('#ai-goal')?.value.trim()||'';
- const cards=[
- ['01 / YOUR QUESTION','What you asked',`“${q}” ${context?'Context: '+context+'.':''} ${goal?'Goal: '+goal+'.':''}`],
- ['02 / THE PRIMARY HEXAGRAM',n,`${r.state} ${r.action}`],
- ['03 / THE CHANGING LINES',cur.moving.length?`${cur.moving.length} changing line(s) → ${tn}`:'No changing lines',`${move} ${cur.moving.length?'The transformed hexagram suggests another theme: '+r2.theme+'.':''}`],
- ['04 / IN PRACTICE','A grounded next step',`${E.topic[domain]} ${r.action}`]
- ];
- latest=`YAO LAB · OFFLINE CULTURAL READING\nQuestion: ${q}\n${cards.map(c=>c[1]+'\n'+c[2]).join('\n\n')}\nFor reflection, not prediction.`;
- el.innerHTML=`<div class="insight-results"><div class="insight-head"><span class="micro-label">OFFLINE · CULTURAL READING</span><span class="chip-soft">${escEn(E.r(cur.primary.num).name)}</span></div><h3>Reading your question</h3><p class="quote-question">${escEn(n)} → ${escEn(tn)} · ${cur.moving.length} changing line(s)</p><div class="insight-report-grid">${cards.map(c=>`<article class="insight-report-part"><span class="micro-label">${escEn(c[0])}</span><h4>${escEn(c[1])}</h4><p>${escEn(c[2])}</p></article>`).join('')}</div><div class="insight-audit"><span>About this reading</span><p>Offline suggestions follow symbolic rules. For a nuanced discussion of your actual situation, choose AI Deep Reading.</p></div></div>`;
+function renderLocalBody(){
+ const d=data(),c=d.cur,el=$('#insight-output'),en=window.YaoI18n?.english(),E=window.YaoEnReading;
+ if(!c||c.preview||!d.q){
+  latest='';el.innerHTML='<div class="insight-empty">'+(en?'Write a question and cast six lines to open this notebook.':'写好所问的一件事，排成六爻，便可翻开这页札记。')+'</div>';return;
+ }
+ const name=h=>en?E.hex(h.num):h.name;
+ const r=h=>en?E.r(h.num):readings[h.num];
+ const entry=window.YaoClassicsData?.[c.primary.num]||window.YaoEPUBCandidates?.[c.primary.num];
+ const note=!en&&window.YaoFolioNotes?.[c.primary.num];
+ const chapters=[[en?'The primary hexagram':'本卦',note?note[0]:name(c.primary)+' · '+r(c.primary).theme,note?note[1]:r(c.primary).state],
+  [en?'Changing lines':'动爻',c.moving.length?(en?'Lines ':'第 ')+c.moving.join(en?', ':'、')+(en?'':' 爻'):(en?'Six still lines':'六爻皆静'),c.moving.length?c.moving.map(i=>entry?.yao?.[i-1]).filter(Boolean).join('\n'):(en?'Return to the primary text.':'可把本卦卦辞再读一遍。')],
+  [en?'Back to your question':'回到所问',c.moving.length?(name(c.primary)+' → '+name(c.transformed)):name(c.primary),note?note[2]:r(c.primary).action]];
+ latest=(en?'Reading notes':'读卦札记')+'\n'+d.q+'\n\n'+chapters.map(p=>p.slice(1).join('\n')).join('\n\n');
+ el.innerHTML='<div class="insight-results"><span class="micro-label">'+(en?'Offline notes':'离线札记')+'</span><h3>'+esc(d.q)+'</h3><div class="insight-report-grid">'+chapters.map(p=>'<article class="insight-report-part"><span class="micro-label">'+esc(p[0])+'</span><h4>'+esc(p[1])+'</h4><p>'+esc(p[2]).replace(/\n/g,'<br>')+'</p></article>').join('')+'</div></div>';
 }
 async function ensureLib(){if(webllm)return webllm;$('#model-status').textContent='正在加载开源 WebLLM 运行时（仅首次需要联网）…';webllm=await import('https://esm.run/@mlc-ai/web-llm');return webllm;}
 async function getModels(lib){const list=(lib.prebuiltAppConfig?.model_list||[]).filter(m=>/Qwen/i.test(m.model_id)&&/(0\.5B|0\.6B|1\.5B|1\.7B|0\.5b|0\.6b)/i.test(m.model_id));

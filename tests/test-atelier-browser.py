@@ -1,0 +1,72 @@
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+import json,re,os
+path=Path(os.environ.get('YAOSCREEN','browser-previews')).resolve();path.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ.get('YAOBROWSER'),args=['--no-sandbox','--disable-gpu'])
+ c=b.new_context(viewport={'width':1440,'height':900},reduced_motion='reduce',device_scale_factor=1)
+ q=c.new_page();errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
+ q.on('dialog',lambda d:d.accept())
+ calls=[]
+ c.route('https://challenges.cloudflare.com/turnstile/v0/api.js**',lambda r:r.fulfill(content_type='application/javascript',body="""let idx=0, w=new Map();window.turnstile={render:(_a,o)=>{w.set(++idx,o);return idx;}, execute:i=>{queueMicrotask(()=>w.get(i)?.callback('fixture-'+i));},remove:i=>w.delete(i)};"""))
+ def api(r):
+  if r.request.method=='OPTIONS':r.fulfill(status=204,headers={'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type'});return
+  calls.append(r.request.post_data_json)
+  r.fulfill(status=200,headers={'access-control-allow-origin':'*'},json={'answer':'【本卦】\n这是本地验收示例。\n【动爻】\n本次有第二爻与上爻变动。\n【变卦】\n回到眼前的一件事。\n【综合与建议】\n谈清分工。','provider':'cloudflare'})
+ c.route('https://yao-lab-ai.ylliua1116.workers.dev/api/divine',api)
+ q.goto(os.environ.get('YAOURL','http://127.0.0.1:9097/yao-lab/'),wait_until='domcontentloaded');q.wait_for_function('!!window.YaoAtelier')
+ def snap(name):q.screenshot(path=str(path/(name+'.png')),animations='disabled')
+ def room(s):expect(q.locator('#'+s)).to_be_visible();assert q.locator('.gallery-room:visible').count()==1
+ def click(s):q.locator(s).click(force=True,timeout=3000)
+ def folio():
+  q.wait_for_function('document.documentElement.scrollHeight===innerHeight',timeout=3000)
+  q.wait_for_function('document.documentElement.scrollWidth===innerWidth',timeout=3000)
+ room('top');folio();expect(q.locator('h1')).to_have_text('观象知变');assert q.locator('.gallery-nav a').count()==5
+ assert 'Figure' not in q.locator('#top').inner_text()
+ assert q.locator('link[rel=icon]').count()==2
+ assert q.request.get(q.url.split('#')[0].rstrip('/')+'/yao-icon.svg').ok
+ snap('01-intro')
+ click('.gallery-nav [data-room=divination]');room('divination');expect(q.locator('#reading-wait')).to_be_visible();expect(q.locator('#result-shell')).to_be_hidden();click('.question-examples summary');click('[data-sample="0"]')
+ expect(q.locator('#question')).to_have_value('一场合作卡住了，我该先谈清哪件事？');snap('02-cast')
+ click('.manual-mode summary');q.locator('#manual-lines').fill('7 9 8 8 8 6');click('#apply-manual')
+ room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('临');assert q.locator('#result-body').inner_text().find('娱乐')<0
+ click('[data-tab=classical]');expect(q.locator('#result-body')).to_contain_text('咸臨');snap('03-reading')
+ click('.gallery-nav [data-room=atlas]');room('atlas');expect(q.locator('#map-selected-title')).to_contain_text('临')
+ assert q.locator('#atlas-canvas [data-bits]').count()==64
+ assert q.locator('[data-next]').count()==6
+ snap('04-atlas')
+ click('[data-geom=matrix]');assert q.locator('[data-matrix]').count()==64;assert q.locator('.is-neighbor').count()==6
+ snap('05-matrix')
+ click('[data-matrix="111111"]');expect(q.locator('#map-selected-title')).to_contain_text('乾')
+ click('#neighbor-list [data-neighbor="0"]');expect(q.locator('#map-selected-info')).to_have_text('011111')
+ click('#atlas-read');room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).not_to_have_text('临');click('#read-own');expect(q.locator('#result-name')).to_have_text('临')
+ click('#open-folio-notes');room('divination');expect(q.locator('#insight')).to_be_visible();expect(q.locator('#cast-desk')).to_be_hidden();snap('06-insight')
+ click('#run-cloud-ai');expect(q.locator('#ai-status')).to_contain_text('解读完成')
+ expect(q.locator('#insight-output')).to_contain_text('本地验收示例')
+ assert calls[0]['changing']==[2,6] and calls[0]['primary']=='临' and calls[0]['changed']=='颐'
+ click('.gallery-nav [data-room=science]');room('science');snap('07-models')
+ click('[data-lab=bits]');click('[data-bit="0"]');expect(q.locator('#math-readout')).to_contain_text('汉明距离 1')
+ click('[data-lab=simulation]');q.locator('#sim-size').select_option('100000');click('#run-sim');expect(q.locator('#sim-result')).to_contain_text('100,000')
+ assert sum(int(q.locator('#sim-table tbody tr').nth(i).locator('td').nth(2).inner_text().replace(',','')) for i in range(4))==100000
+ snap('08-simulation');click('.gallery-nav [data-room=methods]');room('methods');snap('09-sources')
+ q.go_back();room('science');click('[data-lang=en]');expect(q.locator('#science h2')).to_have_text('From Forms to Numbers')
+ assert q.locator('html').get_attribute('lang')=='en'
+ click('[data-lang=zh]')
+ q.set_viewport_size({'width':390,'height':844});click('.gallery-nav [data-room=top]');folio();snap('10-mobile-intro')
+ click('.gallery-nav [data-room=atlas]');room('atlas');folio();snap('11-mobile-atlas')
+ click('.gallery-nav [data-room=science]');room('science');folio();assert q.locator('#sim-table tbody tr').count()==4
+ click('.gallery-nav [data-room=divination]');click('#cast-reset');expect(q.locator('#reading-wait')).to_be_visible()
+ for i in range(6):click('#cast-one')
+ expect(q.locator('#cast-progress')).to_have_text('6 / 6')
+ expect(q.locator('#result-shell')).to_be_visible()
+ q.wait_for_url('**/#reading')
+ assert q.locator('#divination').evaluate('n=>n.scrollTop')>50
+ snap('12-mobile-reading')
+ click('#cast-reset');expect(q.locator('#reading-wait')).to_be_visible()
+ click('#cast-all');expect(q.locator('#cast-progress')).to_have_text('6 / 6',timeout=5000)
+ expect(q.locator('#result-shell')).to_be_visible()
+ q.wait_for_url('**/#reading')
+ folio()
+ assert not errors,errors
+ print('PASS subpath assets, exclusive rooms, browser Back, Chinese/English, exact cast, text, 64 states/6 neighbors, restores original cast, AI fixture, bit flip, 100k simulation, desktop/mobile no document overflow.')
+ b.close()
