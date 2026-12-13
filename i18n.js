@@ -87,6 +87,18 @@ const en={
 '例如：判断下周应该先补哪门课':'e.g. Decide which subject to prioritize next week',
 '例如：还有 8 周考试':'e.g. Eight weeks until my exam',
 '切换第':'Toggle bit ',
+"AI 读卦":"AI Reading",
+"带着问题，读一卦。":"Bring a question to the I Ching.",
+"从本卦、动爻与之卦出发，把经文里的启发和现实中能核对的事分开。":"Start with the primary hexagram, changing lines and transformation. Separate classical reflection from what you can verify in practice.",
+"补充背景（可选）":"Add context (optional)",
+"停止等待":"Stop waiting",
+"离线、本机 AI 与复制选项":"Offline, on-device AI & copy options",
+"复制解读提示词 ↗":"Copy reading prompt ↗",
+"阅读笺 / READING NOTES":"READING NOTES",
+"云端模式须同意提交本次问题与卦象。请勿填写敏感信息。":"Cloud reading sends the question and hexagram with your permission. Avoid sensitive information.",
+"文化反思，不作预测":"Cultural reflection, not prediction",
+"查看卦辞与爻辞 ↗":"Read the classical texts ↗",
+"复制本次分析 ↗":"Copy this reading ↗",
 };
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

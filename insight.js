@@ -40,7 +40,8 @@ function report(d){const c=d.cur,r=readings[c.primary.num],r2=readings[c.transfo
   {label:'05 / 不把卦象当证据',title:'实际需要核对什么',body:`请核对：${d.profile.evidence}。观察指标：${d.profile.signal}。只有这些真实信息，才适合支持现实判断。`}
  ];
  return {d,cur:c,primary:r,transformed:r2,paragraphs};}
-function renderLocal(){if(window.YaoI18n?.english())return renderEnglishLocal();const d=data(),el=$('#insight-output');
+function renderLocal(force){if(force!==true&&window.YaoCloudUI?.hasCurrentResult?.())return;try{renderLocalBody();}finally{window.dispatchEvent(new Event('yao-reading-update'));}}
+function renderLocalBody(){if(window.YaoI18n?.english())return renderEnglishLocal();const d=data(),el=$('#insight-output');
  // Avoid claiming a focused answer when user supplied too little context for even a rule classification.
  const uncertain=d.q.length<8||(/^(会|能|行|好|可以|不可以|吉|凶)[？?！!。]*$/.test(d.q));
  if(d.q && uncertain){latest='问题信息不足，请补充具体情境、你在意的结果，以及目前掌握的事实。';el.innerHTML='<div class="insight-empty"><strong>这个问题还需要一点背景。</strong><p>请说明你想判断的具体事情、目前遇到的困难，以及你最想知道什么；规则模式不会假装读懂一句过短或含糊的提问。</p></div>';return;}
@@ -115,7 +116,7 @@ $('#run-local').addEventListener('click',renderLocal);$('#model-load').addEventL
 $('#insight-copy').addEventListener('click',async()=>{if(!latest)renderLocal();try{await navigator.clipboard.writeText(latest);status('分析已复制到剪贴板。');}catch{status('无法访问剪贴板，请手动复制页面内容。')}});
 const sup=document.getElementById('model-support');sup.textContent=window.YaoI18n?.english()?(window.isSecureContext&&navigator.gpu?'WebGPU detected · compatibility checked during load':!window.isSecureContext?'On-device AI needs HTTPS or localhost':'WebGPU not available · offline reading still works'):window.isSecureContext&&navigator.gpu?'检测到 WebGPU，实际内存和模型兼容性仍需加载验证':!window.isSecureContext?'当前不是安全上下文：本地 AI 需要 HTTPS 或 localhost':'未检测到 WebGPU：无需 AI 也能完整离线解卦';
 if(!window.isSecureContext||!navigator.gpu){$('#model-load').disabled=true;$('#model-load').textContent='设备不支持本机 AI';}
-window.YaoInsight={localInsight:renderLocal,generateAI,isOnDeviceReady:()=>!!engine,topics,report};
+window.YaoInsight={localInsight:renderLocal,generateAI,isOnDeviceReady:()=>!!engine,setLatest:text=>{latest=text;},topics,report};
 })();
 
 window.addEventListener('yao-language-change',()=>{window.YaoInsight?.localInsight?.();});

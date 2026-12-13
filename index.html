@@ -2,21 +2,25 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#f0ede4">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e1817">
 <title>爻间 · YAO LAB | I Ching & Living Geometry</title>
 <meta name="author" content="Yuli Liu">
 <meta name="copyright" content="© 2026 Yuli Liu">
 <meta name="dcterms.rights" content="Original software: PolyForm Shield 1.0.0; classical texts: separate Wikisource CC BY-SA 3.0 terms">
 <meta name="description" content="问一卦，也读懂一套系统。可追溯的《周易》原典入口、现代文化解读、64态二进制图谱、六维超立方体与三钱法概率实验。">
+<link rel="icon" type="image/png" sizes="32x32" href="./yao-icon-32.png?v=1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./yao-icon.svg?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="./yao-touch-icon.png?v=1">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="hex-lab.css">
 <link rel="stylesheet" href="hex-orbit.css" />
+<link rel="stylesheet" href="reading-studio.css?v=3">
 </head>
 <body>
 <div class="page-grain" aria-hidden="true"></div>
 <header class="site-header wrap">
   <a class="brand" href="#top" aria-label="爻间首页"><span class="logo" aria-hidden="true"><svg class="logo-glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.25" y="2.25" width="59.5" height="59.5" rx="11" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="4.2" stroke-linecap="square"><path d="M17 17H47M17 24.7H47M17 32.4H47"/><path d="M17 40.1H28.4M35.6 40.1H47M17 47.8H28.4M35.6 47.8H47"/></g><circle cx="32" cy="55" r="2" fill="#C28B5C"/></svg></span><span class="brand-copy"><b>爻间</b><small>YAO <em>/</em> LAB</small></span></a>
-  <nav aria-label="主导航"><a href="#divination">起卦实验</a><a href="#reading">经典解读</a><a href="#atlas">六十四态</a><a href="#methods">方法透明</a></nav>
+  <nav aria-label="主导航"><a href="#divination">起卦实验</a><a href="#reading">经典解读</a><a href="#insight">AI 读卦</a><a href="#atlas">六十四态</a><a href="#methods">方法透明</a></nav>
   <div class="header-tools"><div class="language-switch" role="group" aria-label="Language / 语言"><button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button><button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button></div><span class="header-index"><i></i> SOURCE AVAILABLE</span></div>
 </header>
 <main id="top">
@@ -70,23 +74,38 @@
  </section>
  <section id="insight" class="section wrap insight-section">
    <div class="section-title"><div><div class="section-tag">03 / THE HYBRID READING ENGINE</div><h2>从卦象出发，<i>聊聊你的问题。</i></h2></div><div class="section-desc">按需解读 · 云端与本地</div></div>
-   <div class="insight-shell"><div class="insight-toolbar"><div><span class="micro-label">PRIVACY FIRST / FREE TIER FIRST</span><h3>想深入一点？让 AI 来读你的问题。</h3><p>云端优先，本机模型可选。只有点击深度解读，才会发送问题。</p></div><div class="insight-action"><button id="run-cloud-ai" class="pill black" type="button">云端 AI 深度解读 ↗</button><button id="run-local" class="pill border">生成离线解读 ↗</button><button id="copy-for-ai" class="pill border" type="button" title="复制经过校验的卦象结构与情境提问，在自己的 AI 对话应用中粘贴">复制到免费 AI ↗</button><button id="ask-ai" class="pill black" disabled>启动本机 AI ↗</button></div></div>
-      <div class="deep-ai-context" id="deep-ai-context">
-        <div class="micro-label">AI DEEP READING / 可选背景补充</div>
-        <p>多一点背景，解读更贴近你的情况。</p>
-        <div class="deep-ai-inputs">
-          <label>当前情况 / 遇到的困难<textarea id="ai-context" rows="2" maxlength="500" placeholder="例如：已连续复习三个月，英语分数稳定，但专业课近三次模拟下降……"></textarea></label>
-          <label>希望实现的目标<input id="ai-goal" maxlength="160" placeholder="例如：判断下周应该先补哪门课"></label>
-          <label>时间节点<input id="ai-timeframe" maxlength="160" placeholder="例如：还有 8 周考试"></label>
-        </div>
-        <div class="cloud-verify-row"><div id="turnstile-box" aria-live="polite"></div><p class="cloud-verify-help">验证只在点击深度解读后启动。</p></div>
-      </div>
-      <p class="cloud-privacy-note">云端解读需上传本次问题及卦象；首次使用会询问你的同意。</p>
-      <div class="local-model-toolbar"><div class="local-model-tag"><span class="local-led"></span><div><b>浏览器本地语言模型</b><small id="model-support">正在检测 WebGPU 支持情况…</small></div></div><div class="model-chooser"><label for="local-model-select">模型选择</label><select id="local-model-select" aria-label="本地模型"><option value="auto">自动选择适配的轻量模型</option></select><button id="model-load" class="map-button">下载并加载本地模型 ↗</button></div></div>
-      <div class="model-progress"><div class="model-progress-line"><i id="model-progress-fill"></i></div><p id="model-status" role="status">本机 AI 无需 API；首次使用需下载模型。</p></div>
+   <div class="insight-shell reading-studio">
+    <div class="studio-grid">
+     <div class="studio-workbench">
+      <div class="studio-kicker"><span>爻</span> YAO LAB / READING STUDIO</div>
+      <h3>带着问题，读一卦。</h3>
+      <p class="studio-intro">从本卦、动爻与之卦出发，把经文里的启发和现实中能核对的事分开。</p>
+      <a class="studio-context-link" href="#divination" id="studio-context">先写问题并完成六爻 ↗</a>
+      <details class="deep-ai-context" id="deep-ai-context">
+       <summary>补充背景（可选）</summary>
+       <div class="deep-ai-inputs">
+        <label>当前情况 / 遇到的困难<textarea id="ai-context" rows="2" maxlength="500" placeholder="例如：已连续复习三个月，英语分数稳定，但专业课近三次模拟下降……"></textarea></label>
+        <label>希望实现的目标<input id="ai-goal" maxlength="160" placeholder="例如：判断下周应该先补哪门课"></label>
+        <label>时间节点<input id="ai-timeframe" maxlength="160" placeholder="例如：还有 8 周考试"></label>
+       </div>
+      </details>
+      <div class="insight-action"><button id="run-cloud-ai" class="pill black" type="button">云端 AI 深度解读 ↗</button><button id="cancel-cloud-ai" class="pill border" type="button" hidden>停止等待</button></div>
+      <div class="studio-status" data-state="idle"><span class="studio-status-dot" aria-hidden="true"></span><span id="ai-status" role="status">可以先阅读离线解读。</span></div>
+      <div id="turnstile-box" aria-live="polite"></div>
+      <p class="cloud-privacy-note">云端模式须同意提交本次问题与卦象。请勿填写敏感信息。</p>
+      <details class="studio-alternatives">
+       <summary>离线、本机 AI 与复制选项</summary>
+       <div class="insight-action"><button id="run-local" class="pill border" type="button">生成离线解读 ↗</button><button id="copy-for-ai" class="pill border" type="button">复制解读提示词 ↗</button><button id="ask-ai" class="pill border" type="button" disabled>启动本机 AI ↗</button></div>
+       <div class="local-model-toolbar"><div class="local-model-tag"><span class="local-led"></span><div><b>浏览器本地语言模型</b><small id="model-support">正在检测 WebGPU 支持情况…</small></div></div><div class="model-chooser"><label for="local-model-select">模型选择</label><select id="local-model-select" aria-label="本地模型"><option value="auto">自动选择适配的轻量模型</option></select><button id="model-load" class="map-button">下载并加载本地模型 ↗</button></div></div>
+       <div class="model-progress"><div class="model-progress-line"><i id="model-progress-fill"></i></div><p id="model-status" role="status">本机 AI 无需 API；首次使用需下载模型。</p></div>
+      </details>
+     </div>
+     <div class="studio-reader">
+      <div class="studio-reader-head"><span>阅读笺 / READING NOTES</span><button id="insight-copy" class="link-button" type="button">复制本次分析 ↗</button></div>
       <div id="insight-output" class="insight-output" aria-live="polite"><div class="insight-empty">写下问题并完成起卦后，这里会生成一份无需联网的结构化解卦报告。</div></div>
-      <details class="model-privacy"><summary>离线与隐私说明 +</summary><p>起卦与离线解读在浏览器进行。点击云端解读后，问题会发送给模型服务；本机 AI 则在设备端运行。请勿填写密码、证件号码等敏感信息。</p></details>
-      <div class="insight-footer"><span id="ai-status" role="status">READY / 本地规则已就绪 · 语言模型尚未加载</span><button id="insight-copy" class="link-button">复制本次分析 ↗</button></div>
+      <div class="studio-reader-foot"><span>文化反思，不作预测</span><a href="#reading">查看卦辞与爻辞 ↗</a></div>
+     </div>
+    </div>
    </div>
  </section>
  <section class="section wrap deep-science">
@@ -101,5 +120,5 @@
 </main>
 <footer><div class="wrap footer-wrap"><div><span class="footer-logo">爻间 <small>/ YAO LAB</small></span><p>文化 × 数学 × 交互</p></div><div class="footer-credit"><p>DESIGNED & DEVELOPED BY <a href="https://github.com/ylliua1116" target="_blank" rel="noopener noreferrer">Yuli Liu ↗</a></p><p>© 2026 Yuli Liu · <a href="https://github.com/ylliua1116" target="_blank" rel="noopener noreferrer">@ylliua1116</a> · <a href="LICENSE" rel="license">PolyForm Shield（源码）</a> · <a href="LICENSE_CLASSICS.md" target="_blank" rel="noopener noreferrer">Wikisource BY-SA 3.0（经文来源）</a></p></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="i18n.js"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="viz.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="app.js"></script><script src="hex-lab.js"></script><script src="hex-orbit.js"></script><script src="insight.js"></script><script src="mini-viz.js"></script><script src="cloud-ai.js"></script>
+<script src="i18n.js?v=3"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="viz.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="app.js"></script><script src="hex-lab.js"></script><script src="hex-orbit.js"></script><script src="insight.js?v=3"></script><script src="mini-viz.js"></script><script src="cloud-ai.js?v=3"></script>
 </body></html>

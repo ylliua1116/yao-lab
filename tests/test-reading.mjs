@@ -29,7 +29,7 @@ globalThis.fetch=async(url,opts)=>{
 const input={locale:'zh',question:'与对方的争议有没有可能平稳解决？',context:'双方有合作争议，目前已整理证据',goal:'平稳解决问题',timeframe:'近期',primary:'临',changed:'颐',changing:[2,6],bits:'110000',changedBits:'100001',turnstileToken:'test'};
 const req=(body, origin=mockEnv.ALLOWED_ORIGIN)=>new Request(base+'/api/divine',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
 const health=await (await worker.fetch(new Request(base+'/health'),mockEnv)).json();
-assert.equal(health.classicalCorpusReady,true);assert.equal(health.readingPromptVersion,2);
+assert.equal(health.classicalCorpusReady,true);assert.equal(health.readingPromptVersion,3);
 let r=await worker.fetch(req(input),mockEnv); assert.equal(r.status,200,await r.text());
 const decoded=JSON.parse(aiCalls.at(-1).body.messages[1].content);
 assert.equal(decoded.classicalReading.primary.guaci,'臨：元亨。利貞。至于八月有凶。');
@@ -55,3 +55,36 @@ r=await worker.fetch(req({...input,changedBits:'111111'}),mockEnv);assert.equal(
 r=await worker.fetch(req(input,'https://evil.example'),mockEnv);assert.equal(r.status,403);
 globalThis.fetch=originalFetch;
 console.log('PASS 64-hex corpus, exact moving-line provenance, language, origin, graph validation, and simulated Groq fallback');
+
+// Scoped provider failures never grant access; client gets a correlatable request ID.
+const good=new Response(JSON.stringify({success:true,hostname:'ylliua1116.github.io',action:'divine'}));
+let verified=false, generations=0;
+globalThis.fetch=async(url)=>{
+ if(String(url).includes('/siteverify'))return verified?good.clone():new Response(JSON.stringify({success:false}));
+ throw Error('No backup in this test');
+};
+const noBackup={...mockEnv,GROQ_API_KEY:undefined,AI:{run:async(model,options)=>{
+ generations++;
+ assert.equal(model,'@cf/qwen/qwen3.8-27b');
+ assert.equal(options.chat_template_kwargs.enable_thinking,false);
+ throw Object.assign(Error('provider retirement fixture'),{status:410,code:5028});
+}}};
+assert.equal((await worker.fetch(req(input),noBackup)).status,403);
+assert.equal(generations,0);
+verified=true;
+r=await worker.fetch(req(input),noBackup);
+assert.equal(r.status,503);
+const diagnostic=await r.json();
+assert.equal(diagnostic.primaryCode,'PRIMARY_MODEL_UNAVAILABLE');
+assert.match(diagnostic.requestId,/^[\da-f-]{12}$/);
+assert.ok(diagnostic.elapsedMs>=0);
+const timeoutEnv={...noBackup,AI:{run:()=>new Promise(()=>{})}};
+const nativeTimeout=globalThis.setTimeout;
+try {
+ // Time-compressed test of the actual model deadline branch.
+ globalThis.setTimeout=(fn,ms,...args)=>nativeTimeout(fn,ms===24000?12:ms,...args);
+ const t=await worker.fetch(req(input),timeoutEnv);
+ assert.equal(t.status,503);
+ assert.equal((await t.json()).primaryCode,'PRIMARY_TIMEOUT');
+} finally {globalThis.setTimeout=nativeTimeout;globalThis.fetch=originalFetch;}
+console.log('PASS fail-closed validation, model migration, 410 diagnostics, and hard wait budget');

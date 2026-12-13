@@ -1,0 +1,59 @@
+/* Copyright (c) 2026 Yuli Liu — YAO LAB. See LICENSE and NOTICE. */
+:root{--studio-cream:#f4edda;--studio-ink:#202e26;--studio-jade:#9dc5a9;--studio-brass:#d8b77e}
+.site-header nav a[href="#insight"]{color:var(--studio-brass)}
+.hero h1{text-wrap:balance}.hero-sub{text-wrap:pretty}.hero-actions .primary{background:#e7ca94;color:#1e241d;border-color:#e7ca94}
+.reading-studio{background:#141f1a;border:1px solid #465c4e;border-radius:22px;overflow:hidden;box-shadow:0 28px 85px #050a08a0}
+.studio-grid{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr)}
+.studio-workbench{min-width:0;padding:clamp(21px,3.4vw,49px);background:radial-gradient(ellipse at 7% 0%,#294135 0,transparent 78%),#14231d}
+.studio-kicker{display:flex;align-items:center;gap:11px;color:var(--studio-brass);font:11px var(--mono);letter-spacing:.11em}
+.studio-kicker>span{font:18px var(--serif);display:grid;place-items:center;width:36px;height:36px;border:1px solid #a98451;color:#f1c998;border-radius:5px;background:#3b3022}
+.studio-workbench h3{font:600 clamp(29px,3.3vw,50px)/1.16 var(--serif);margin:22px 0 14px;color:#f8eed7;text-wrap:balance}
+.studio-intro{color:#c3d0c1;line-height:1.65;margin:0 0 21px;max-width:33ch}
+.studio-context-link{color:#f3ddaf;display:block;white-space:normal;overflow-wrap:anywhere;border-top:1px solid #485c4d;border-bottom:1px solid #485c4d;padding:12px 0;min-height:44px;font-size:13px}
+.studio-workbench .deep-ai-context{margin:18px 0;padding:0;border:1px solid #506557;border-radius:10px;background:#101b16}
+.studio-workbench .deep-ai-context summary,.studio-alternatives summary{padding:12px 14px;cursor:pointer;min-height:44px;color:#e2e9dc;font-size:13px}
+.studio-workbench .deep-ai-inputs{display:grid;grid-template-columns:1fr;gap:11px;margin:0;padding:4px 13px 14px}
+.studio-workbench .deep-ai-inputs input,.studio-workbench .deep-ai-inputs textarea{width:100%;color:#f8eed7;background:#122019;border-color:#61766a;font-size:16px}
+.studio-workbench .insight-action{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.studio-workbench .insight-action [hidden]{display:none}
+.studio-workbench .insight-action button{min-height:44px}
+#run-cloud-ai{background:var(--studio-brass);color:#22281e;border-color:var(--studio-brass);font-weight:700;white-space:normal}
+#run-cloud-ai:not(:disabled):hover{background:#f6dba5}
+#run-cloud-ai:disabled{opacity:.62}
+.studio-status{display:flex;gap:9px;align-items:baseline;font-size:13px;color:#d3ded0;margin-top:15px;line-height:1.5;overflow-wrap:anywhere}
+.studio-status-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#a1b3a6}
+.studio-status[data-state=busy] .studio-status-dot{background:#f1cd88;animation:studio-pulse 1.7s ease-in-out infinite}
+.studio-status[data-state=error] .studio-status-dot{background:#f3a694}
+.studio-status[data-state=done] .studio-status-dot{background:#a9e3b6}
+@keyframes studio-pulse{50%{opacity:.38}}
+.studio-workbench .cloud-privacy-note{color:#bdc9bc;margin:12px 0;font-size:12px;line-height:1.6}
+#turnstile-box{padding-top:8px;min-width:0}
+#turnstile-box:empty{padding:0}
+.studio-alternatives{border-top:1px solid #506557;margin-top:18px;overflow-wrap:anywhere}
+.studio-alternatives>summary{padding-left:0}
+.studio-alternatives .local-model-toolbar,.studio-alternatives .model-chooser{display:flex;align-items:flex-start;flex-direction:column;gap:9px;margin:12px 0;min-width:0}
+.studio-alternatives select{max-width:100%}
+.studio-reader{min-width:0;background:var(--studio-cream);color:var(--studio-ink);padding:clamp(20px,3.4vw,47px);display:flex;flex-direction:column}
+.studio-reader-head,.studio-reader-foot{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;color:#45584a;font:11px var(--mono);letter-spacing:.04em}
+.studio-reader-head{border-bottom:1px solid #b9b6a4;padding-bottom:7px}
+.studio-reader-head button,.studio-reader-foot a{color:#335945;min-height:42px}
+.studio-reader-foot a{display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.studio-reader-foot{margin-top:auto;border-top:1px solid #b9b6a4;padding-top:8px}
+.studio-reader .insight-output{background:transparent;padding:22px 0;border:0;margin:0;min-height:245px;overflow-wrap:anywhere}
+.studio-reader .insight-empty{background:transparent;color:#506153;border-color:#b9b6a4;padding:22px;font-size:15px}
+.studio-reader .insight-results,.studio-reader .cloud-ai-result{background:transparent;color:var(--studio-ink);border:0;padding:0}
+.studio-reader .insight-results :is(h3,h4,p),.studio-reader .cloud-ai-result h3{color:var(--studio-ink)}
+.studio-reader .insight-results .micro-label{color:#49604f}
+.studio-reader .insight-results .insight-report-part,.studio-reader .insight-results .insight-audit,.studio-reader .insight-results .quote-question{background:#e9e4d2;color:#354b3e;border-color:#b5b9a5}
+.studio-reader .insight-results .insight-audit span,.studio-reader .insight-results .chip-soft{background:#dae3d4;color:#284d39;border-color:#acbaab}
+.studio-reader .local-ai-stream{color:#253f33;background:#e4e7d9;border-color:#b3bead}
+.studio-output-meta{font:11px var(--mono);color:#36614b;letter-spacing:.07em;display:flex;flex-wrap:wrap;gap:7px}
+.studio-reader .cloud-ai-result>h3{font:600 clamp(26px,3vw,39px)/1.2 var(--serif);margin:11px 0 13px}
+.cloud-ai-result .studio-result-chapter{border-top:1px solid #bfc2af;padding:12px 0}
+.studio-result-chapter h4{font:700 16px var(--serif);margin:0 0 4px;color:#275442}
+.studio-result-chapter p{white-space:pre-wrap;line-height:1.72;margin:6px 0}
+.studio-reader .cloud-fallback-note{background:#f3e2c6;border:1px solid #cfb28a;color:#62471e;border-radius:7px;padding:11px 12px;margin:0 0 15px;font-size:13px}
+.reading-studio :is(a,button,summary,input,textarea,select):focus-visible{outline:2px solid #dcab60;outline-offset:3px}
+.studio-reader :is(a,button):focus-visible{outline-color:#407259}
+@media(max-width:825px){.studio-grid{grid-template-columns:1fr}.studio-reader .insight-output{min-height:160px}}
+@media(max-width:470px){.reading-studio{border-radius:14px}.studio-workbench,.studio-reader{padding:16px}.studio-workbench .insight-action button{padding-left:13px;padding-right:13px}.studio-reader .insight-results .insight-report-grid{grid-template-columns:1fr}}
