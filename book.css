@@ -1,0 +1,117 @@
+/* Copyright (c) 2026 Yuli Liu — YAO LAB. See LICENSE and NOTICE. */
+@font-face{font-family:"Yao Brush";src:url("assets/fonts/yao-brush.ttf?v=5") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+.bound-book{
+ --book-desk:#ded9cc;--book-paper:#f4efe1;--book-rim:#c7b99e;--book-ink:#2c3d33;
+ --book-red:#9b4836;--book-cloth:#263b35;--book-brush:"Yao Brush",var(--scroll-kai);
+}
+body.bound-book{background:radial-gradient(ellipse at 45% 9%,#ebe6da,var(--book-desk) 82%)}
+.bound-book .gallery-header{background:#ece6da;border-color:#c5bcaa;padding-inline:clamp(15px,4vw,67px)}
+.bound-book .gallery-nav{gap:clamp(8px,2.2vw,32px)}
+.bound-book .gallery-nav a{margin-top:12px;padding:9px clamp(9px,1.1vw,18px);line-height:1.55;border:1px solid #c8bdab;border-radius:3px 3px 0 0;background:#e3dbca;color:#3c5044}
+.bound-book .gallery-nav a[aria-current=page]{background:var(--book-paper);color:var(--book-red);border-bottom-color:var(--book-paper)}
+.bound-book .gallery-nav a[aria-current=page]::after{height:2px;bottom:auto;top:0;left:7px;right:7px;background:var(--book-red)}
+.bound-book .gallery-main{
+ margin:clamp(9px,1.5vw,23px) clamp(19px,4.4vw,72px) 4px;border:1px solid var(--book-rim);border-radius:4px 5px 3px 4px;
+ box-shadow:0 2px 0 #f7f0e0,0 4px 0 #bcae95,0 6px 0 #f7f0e0,0 7px 0 #bcae95,0 14px 38px #54452c29;
+ background:var(--book-paper);
+}
+.bound-book .gallery-room{
+ padding:clamp(18px,3.1vw,48px);
+ color:var(--book-ink);
+ background:
+ repeating-linear-gradient(0deg,#86674305 0,#86674305 1px,transparent 1px,transparent 5px),
+ radial-gradient(ellipse at 48% 36%,#fbf7e9,#ede5d1 110%);
+}
+.bound-book .gallery-room:not(#top) .room-heading{padding:0 0 15px;border-bottom:3px double #bcae91}
+.bound-book .gallery-room .room-heading h2{font-family:var(--book-brush);font-weight:400;letter-spacing:.02em}
+.bound-book #top{
+ padding:0;scrollbar-gutter:auto;
+ grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);
+ gap:0;align-items:stretch;
+}
+.bound-book .book-cover{
+ position:relative;isolation:isolate;
+ padding:clamp(25px,3.9vw,74px) clamp(19px,3.6vw,59px) clamp(25px,4vw,68px) clamp(38px,5vw,84px);
+ align-content:center;min-height:100%;
+ border-right:1px solid #142d27;
+ background:
+ linear-gradient(90deg,#122720b8 0,#87926b61 9px,#11271e6b 14px,transparent 25px,transparent 95%,#142e257a),
+ repeating-linear-gradient(90deg,#d4ddbc0b 0,#d4ddbc0b 1px,transparent 1px,transparent 4px),
+ repeating-linear-gradient(0deg,#17291d11 0,#17291d11 1px,transparent 1px,transparent 3px),
+ radial-gradient(ellipse at 46% 24%,#465c4c,var(--book-cloth) 78%);
+ color:#f4edda;
+}
+.book-cover::before{content:"";position:absolute;inset:13px 14px 13px 22px;border:1px solid #9b9b747f;pointer-events:none;z-index:-1}
+.book-binding{position:absolute;inset:17% auto 17% 0;display:flex;flex-direction:column;justify-content:space-between;width:26px;pointer-events:none}
+.book-binding i{height:2px;background:#d0bb8d;box-shadow:0 1px 1px #1a261d;position:relative}
+.book-binding i::after{content:"";position:absolute;right:-2px;top:-2px;border:1px solid #d6c497;background:#3d4a30;border-radius:50%;width:4px;height:4px}
+.book-imprint{display:flex;align-items:center;gap:12px;color:#f3e4bf;letter-spacing:.20em;font:17px/1.2 var(--scroll-kai);margin-bottom:clamp(12px,3vh,36px)}
+.book-seal{display:grid;place-items:center;border:3px double #f0cda2;transform:rotate(-5deg);width:34px;height:34px;background:#984937;color:#fff0ce;font:25px/1 var(--book-brush)}
+.bound-book .cover-subject{color:#e0c99a;font:15px/1.3 var(--scroll-kai);letter-spacing:.16em}
+.bound-book .book-cover h1{font-family:var(--book-brush);font-size:clamp(53px,7.3vw,120px);color:#f7eed7;line-height:.96;letter-spacing:.01em;margin:12px 0 20px}
+.bound-book .book-cover h1 span{color:#f3dfa9;display:block}
+html[lang=en] .bound-book .book-cover h1{font-family:Georgia,var(--folio-serif);font-size:clamp(36px,4.3vw,74px);line-height:.98}
+.bound-book .book-cover p,.bound-book .book-cover .home-numbers dd{color:#e6ddc6}
+.bound-book .book-cover p{font-family:var(--scroll-kai);font-size:clamp(16px,1.4vw,22px);line-height:1.6;margin-bottom:13px}
+.bound-book .book-cover .action-main{background:#e8d3a7;color:#263b35;border-color:#e8d3a7}
+.bound-book .book-cover .action-plain{color:#f2e3ba}
+.bound-book .home-numbers{border-color:#9d9d7e7d;margin-top:20px}
+.bound-book .home-numbers dt{color:#eed4a1}
+.bound-book .home-stage{
+ width:auto;align-self:center;margin:22px clamp(15px,3.3vw,49px);outline:1px solid #c9bc9e;outline-offset:5px;border-color:#b6aa8e;
+ border-radius:0;background:radial-gradient(ellipse at 50% 35%,#e1e6d2,#f6f1e2 72%);
+}
+.bound-book .home-stage svg{max-height:60vh;margin-top:6px}
+.book-frontispiece-note{margin:0;padding:0 104px 13px 16px;font:14px/1.45 var(--scroll-kai);color:#586854;min-height:31px}
+.bound-book .room-heading .gallery-kicker,.bound-book .folio-plate-index{color:#7f513d}
+.bound-book .folio-reading-header{border-bottom:3px double #baac90}
+.bound-book #book-reading-tools{text-align:end;padding:8px 14px 0;background:#fcfaf4}
+.bound-book .book-vertical .result-body blockquote.verse{
+ writing-mode:vertical-rl;text-orientation:mixed;
+ inline-size:clamp(7.25rem,18vh,10rem);min-block-size:2.5rem;max-block-size:100%;
+ overflow:auto;margin:10px 0 14px auto;padding:8px 10px;color:#2c3d33;border-left:0;border-inline-start:0;border-block-start:2px solid #9b4836;
+ background:repeating-linear-gradient(90deg,#eee7d2 0,#eee7d2 26px,#dacfb7 27px);
+ line-height:1.65;font:400 18px/1.65 var(--scroll-kai);
+}
+.bound-book .book-vertical .verse .verse-label{margin:0 0 0 8px}
+.bound-book .book-vertical .classics-list{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:end;align-items:flex-start;gap:4px}
+.bound-book .book-vertical .classics-list .line-classic{
+ writing-mode:vertical-rl;display:flex;flex-direction:column;inline-size:8rem;block-size:auto;min-block-size:41px;max-block-size:100%;
+ overflow:auto;gap:5px;margin:0;padding:9px 6px;align-items:flex-start;background:#f5efdf;border:1px solid #d6c9af;border-radius:0;
+}
+.bound-book .book-vertical .classics-list .line-classic.active{border-block-start:2px solid #9b4836;background:#f3e8d0}
+.bound-book .book-vertical .classics-list .line-classic p{margin:0;font-size:15px;font-family:var(--scroll-kai)}
+.bound-book .book-foot{
+ display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;min-height:45px;
+ margin-top:4px;background:transparent;border:0;color:#475b4c;letter-spacing:.07em;
+}
+.book-foot span{grid-column:2;text-align:center;white-space:nowrap}
+.book-foot a{display:flex;align-items:center;width:max-content;min-height:35px;color:#754535;font:17px/1 var(--scroll-kai)}
+.book-foot a:last-child{grid-column:3;justify-self:end}
+.book-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .bound-book .gallery-nav a{margin-top:0}
+ .bound-book .book-cover h1{font-size:clamp(49px,9vw,88px)}
+}
+@media(max-width:680px){
+ .bound-book #top{grid-template-columns:1fr;align-content:start}
+ .bound-book .gallery-main{margin:8px 12px 3px}
+ .bound-book .gallery-room{padding:14px}
+ .bound-book .gallery-nav{gap:4px}
+ .bound-book .gallery-nav a{padding:6px 7px}
+ html[lang=en] .bound-book .gallery-nav a{font-size:12px;padding-inline:5px}
+ .bound-book .book-cover{padding:29px 23px 23px 39px;border-right:0;border-bottom:1px solid #24372f;min-height:auto}
+ .bound-book .book-cover p{margin:0 0 5px}
+ .bound-book .book-cover h1{margin:11px 0;white-space:nowrap}
+ .bound-book .book-cover h1 span{display:inline;margin-left:.12em}
+ html[lang=en] .bound-book .book-cover h1{white-space:normal}
+ .bound-book .book-cover .book-imprint{margin-bottom:13px}
+ .bound-book .book-cover .home-numbers{margin-top:11px}
+ .bound-book .home-stage{margin:17px 14px 12px}
+ .bound-book .home-motion{float:none;position:absolute;right:4px;bottom:0}
+ .bound-book .book-foot{min-height:36px;padding-block:1px}
+ .bound-book .book-foot a{font-size:15px}
+ .bound-book .book-vertical .classics-list .line-classic{inline-size:7.4rem}
+}
+body.bound-book{grid-template-rows:auto minmax(0,1fr) auto}
+.bound-book .book-vertical .classics-list{justify-content:flex-start}

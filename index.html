@@ -13,26 +13,29 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./yao-touch-icon.png?v=1">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="reading-studio.css?v=3">
-<link rel="stylesheet" href="atelier.css?v=4.1">
+<link rel="stylesheet" href="atelier.css?v=5">
+<link rel="stylesheet" href="book.css?v=5">
 </head>
-<body class="atelier">
+<body class="atelier bound-book">
 <a href="#gallery-main" class="skip">跳到当前展区</a>
 <header class="gallery-header"><a class="brand" href="#top" aria-label="爻间首页"><span class="logo" aria-hidden="true"><svg class="logo-glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.25" y="2.25" width="59.5" height="59.5" rx="11" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="4.2" stroke-linecap="square"><path d="M17 17H47M17 24.7H47M17 32.4H47"/><path d="M17 40.1H28.4M35.6 40.1H47M17 47.8H28.4M35.6 47.8H47"/></g><circle cx="32" cy="55" r="2" fill="#C28B5C"/></svg></span><span class="brand-copy"><b>爻间</b><small>YAO <em>/</em> LAB</small></span></a>
-<nav class="gallery-nav" aria-label="展厅">
- <a href="#top" data-room="top">序</a><a href="#divination" data-room="divination">演卦</a><a href="#atlas" data-room="atlas">图谱</a><a href="#science" data-room="science">考数</a><a href="#methods" data-room="methods">书目</a>
+<nav class="gallery-nav" aria-label="卷目">
+ <a href="#top" data-room="top">卷首</a><a href="#divination" data-room="divination">演卦</a><a href="#atlas" data-room="atlas">图谱</a><a href="#science" data-room="science">考数</a><a href="#methods" data-room="methods">书目</a>
 </nav>
 <div class="language-switch" role="group" aria-label="Language / 语言"><button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button><button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button></div>
 </header>
 <main id="gallery-main" class="gallery-main" tabindex="-1">
  <section id="top" class="gallery-room gallery-home">
-  <div class="home-copy">
-   <div class="gallery-kicker"><span></span> 《周易》· 变化图谱</div>
+  <div class="home-copy book-cover">
+   <div class="book-binding" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <div class="book-imprint"><span class="book-seal" aria-hidden="true">爻</span><span>爻间藏本</span></div>
+   <div class="gallery-kicker cover-subject">《周易》· 卦象与变</div>
    <h1>观象<span>知变</span></h1>
    <p>从一爻的变化出发，读《周易》，也读六十四卦之间的关系。</p>
-   <div class="gallery-actions"><a class="action-main" href="#divination">起一卦 <span>↗</span></a><a class="action-plain" href="#atlas">打开六十四卦图谱 <span>→</span></a></div>
+   <div class="gallery-actions"><a class="action-main" href="#divination">开卷演卦 <span>→</span></a><a class="action-plain" href="#atlas">打开六十四卦图谱 <span>→</span></a></div>
    <dl class="home-numbers"><div><dt>64</dt><dd>卦象</dd></div><div><dt>192</dt><dd>单爻连边</dd></div><div><dt>6</dt><dd>每卦的邻居</dd></div></dl>
   </div>
-  <div class="home-stage"><div class="folio-plate-index"><span>象与形</span><span aria-hidden="true">☰　☷</span></div><svg id="hero-viz" viewBox="0 0 920 510" role="img" aria-label="同一视角下的经纬球与三维晶格"></svg><button type="button" class="quiet-btn home-motion" id="hero-motion" aria-pressed="false">转动形体</button></div>
+  <div class="home-stage"><div class="folio-plate-index"><span>卷首 · 象与形</span><span aria-hidden="true">☰　☷</span></div><svg id="hero-viz" viewBox="0 0 920 510" role="img" aria-label="同一视角下的经纬球与三维晶格"></svg><p class="book-frontispiece-note">图：金、玉双环与晶格</p><button type="button" class="quiet-btn home-motion" id="hero-motion" aria-pressed="false">转动形体</button></div>
  </section>
  <section id="divination" class="gallery-room paper-room folio-room" hidden>
   <header class="room-heading"><div><span class="gallery-kicker">演卦</span><h2>三钱成象，六爻见变</h2></div><p>六次掷币，自初爻至上爻。</p></header>
@@ -57,6 +60,7 @@
      <div class="result-shell" id="result-shell" hidden>
      <div class="result-cover"><div class="result-cover-left"><span class="result-eyebrow">CURRENT READING / 本次卦象</span><div class="result-heading"><span class="big-gua-icon" id="result-symbol">䷊</span><div><div class="small-caption" id="result-number">HEXAGRAM 11 · 示例</div><h3 id="result-name">泰</h3><div class="result-pair" id="result-pair">地天泰 · 示例展示</div></div></div><p class="result-summary" id="result-summary">完成一次起卦后，这里将根据实际本卦、动爻与变卦呈现有来源的文本与读卦札记。</p></div><div class="result-cover-right"><span>六爻 · 自下而上</span><div class="result-hexline" id="result-line-svg"></div><div class="binary-footer" id="result-binary">111000 <span>→</span> 111000</div></div></div>
      <div class="results-switch" role="tablist" aria-label="解读切换"><button class="tab active" role="tab" aria-selected="true" data-tab="interpret">读卦札记</button><button class="tab" role="tab" aria-selected="false" data-tab="classical">卦辞 · 爻辞</button><button class="tab" role="tab" aria-selected="false" data-tab="change">动爻 · 变卦</button><button class="tab" role="tab" aria-selected="false" data-tab="math">卦象结构</button></div>
+     <div id="book-reading-tools" hidden><button type="button" id="book-reading-mode" class="quiet-btn" aria-pressed="true">切换横读</button></div>
      <div id="result-body" class="result-body" aria-live="polite"></div>
      <div class="results-end"><span><a href="#methods">经文与版本 ↗</a></span><div><button id="copy-reading" class="link-button">复制本次解读 ↗</button><button id="download-reading" class="link-button">保存 JSON ↓</button></div></div>
    </div>
@@ -105,7 +109,7 @@
   <header class="room-heading"><div><span class="gallery-kicker">图谱 / Q₆</span><h2>一爻既易，卦象随迁</h2></div><p>每换一爻，便走向一卦。</p></header>
   <div class="atlas-grid">
    <div class="atlas-plate">
-    <div class="atlas-tools"><div class="seg" role="group" aria-label="图谱视图"><button type="button" data-geom="projection" aria-pressed="true">六维投影</button><button type="button" data-geom="matrix" aria-pressed="false">上下卦矩阵</button></div><div class="atlas-tools-right"><button type="button" id="atlas-pause" class="quiet-btn" aria-pressed="false">转动</button><button type="button" id="atlas-focus" class="quiet-btn">回到本卦</button></div></div>
+    <div class="atlas-tools"><div class="seg" role="group" aria-label="图谱视图"><button type="button" data-geom="projection" aria-pressed="true">六维投影</button><button type="button" data-geom="matrix" aria-pressed="false">上下卦矩阵</button></div><div class="atlas-tools-right"><button type="button" id="atlas-pause" class="quiet-btn" aria-pressed="false">转动</button><button type="button" id="atlas-layers" class="quiet-btn" aria-pressed="false">展开全图</button><button type="button" id="atlas-focus" class="quiet-btn">回到本卦</button></div></div>
     <svg id="atlas-canvas" viewBox="0 0 720 500" role="img" aria-label="六维超立方体正交投影，拖动可旋转"></svg>
     <div id="atlas-matrix" class="atlas-matrix" hidden aria-label="上下卦矩阵，行是上卦，列是下卦"></div>
     <div class="atlas-caption" id="atlas-caption">64 个顶点 · 192 条单爻连边 · 拖动旋转，点选卦象</div>
@@ -120,7 +124,7 @@
   </div>
  </section>
  <section id="science" class="gallery-room paper-room" hidden>
-  <header class="room-heading"><div><span class="gallery-kicker">考数</span><h2>由象入数</h2></div><div class="seg" role="group" aria-label="实验视图"><button type="button" data-lab="models" aria-pressed="true">三个模型</button><button type="button" data-lab="bits" aria-pressed="false">单爻试验</button><button type="button" data-lab="simulation" aria-pressed="false">三钱模拟</button></div></header>
+  <header class="room-heading"><div><span class="gallery-kicker">考数</span><h2>由象入数</h2></div><div class="heading-actions model-tools"><button id="models-motion" class="quiet-btn" type="button" aria-pressed="false">转动三图</button><div class="seg" role="group" aria-label="实验视图"><button type="button" data-lab="models" aria-pressed="true">三个模型</button><button type="button" data-lab="bits" aria-pressed="false">单爻试验</button><button type="button" data-lab="simulation" aria-pressed="false">三钱模拟</button></div></div></header>
   <div id="lab-models" class="model-trio">
    <article class="model-cell"><span class="gallery-kicker">壹 / 状态</span><h3>六爻，六位。</h3><svg id="art-bits" viewBox="0 0 300 160" role="img" aria-label="泰卦的阴阳爻与六位二进制对应，自下而上编号"></svg><p>每爻有阴、阳两种状态。自下而上读六位，得到 64 种卦象。</p><div class="formula">2<sup>6</sup> = 64</div></article>
    <article class="model-cell"><span class="gallery-kicker">贰 / 连边</span><h3>一爻，一步。</h3><svg id="art-graph" viewBox="0 0 300 160" role="img" aria-label="六维超立方体的投影"></svg><p>只差一爻的两卦相连。两卦相差几爻，最短就走几步。</p><div class="formula">64 × 6 ÷ 2 = 192</div></article>
@@ -145,8 +149,9 @@
   <footer class="gallery-credit">© 2026 Yuli Liu · <a href="LICENSE">源码授权</a> · <a href="LICENSE_CLASSICS.md">经文授权</a></footer>
  </section>
 </main>
-<div class="gallery-foot"><span>爻间 · YAO LAB</span><span>《周易》与变化图谱</span></div>
+<footer class="gallery-foot book-foot"><a href="#top" id="book-prev" aria-label="上一叶">← 上一叶</a><span id="book-leaf" aria-live="polite">卷首 · 一 / 五</span><a href="#divination" id="book-next" aria-label="下一叶">下一叶 →</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="i18n.js?v=4.1"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js?v=4.1"></script><script src="app.js?v=4.1"></script><script src="insight.js?v=4.1"></script><script src="cloud-ai.js?v=3"></script><script src="atelier-geometry.js?v=4.1"></script><script src="atelier.js?v=4.1"></script>
+<script src="i18n.js?v=5"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js?v=5"></script><script src="app.js?v=5"></script><script src="insight.js?v=5"></script><script src="cloud-ai.js?v=3"></script><script src="atelier-geometry.js?v=5"></script><script src="atelier.js?v=5"></script>
+<script src="book.js?v=5"></script>
 </body>
 </html>

@@ -226,6 +226,15 @@ const en={
 "一爻既易，卦象随迁":"A different line, a different hexagram",
 "由象入数":"From Forms to Numbers",
 "经文与源流":"Texts and Sources",
+"卷目":"Contents",
+"卷首":"Frontispiece",
+"爻间藏本":"YAO LAB · THE FOLIO",
+"《周易》· 卦象与变":"I CHING · FORM AND CHANGE",
+"开卷演卦":"Open the book",
+"卷首 · 象与形":"Frontispiece · Form and structure",
+"图：金、玉双环与晶格":"The two orbits and the lattice",
+"上一叶":"Previous leaf",
+"下一叶":"Next leaf",
 };
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

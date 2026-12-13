@@ -16,6 +16,7 @@ const rooms=$$('.gallery-room'), main=$('#gallery-main');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let room='', heroRunning=!reduce.matches, atlasRunning=false, geom='projection', lab='models';
 let selected=C.getCurrent().primary.bits, castKey='', hover='', previous='111000', current=previous, counts=null;
+let graphMode='focus',modelRunning=!reduce.matches,modelAngles=[.66,.48,.55], modelPitch=.30,heroTime=.45;
 let ay=.52, ap=.28, hy=-.11, hp=.19, dragging=null, suppressClick=false;
 const hero=$('#hero-viz'), atlas=$('#atlas-canvas'), chart=$('#sim-chart');
 const labels=['top','divination','reading','insight','atlas','science','methods'];
@@ -47,6 +48,7 @@ function route(id,focus=false){
  if(room===id){if(focus&&folioRoutes.has(id))folioFocus(id,true);return;}
  room=id;
  const page=folioRoutes.has(id)?'divination':id;
+ main.dataset.folio=page;
  for(const r of rooms){r.hidden=r.id!==page;if(!r.hidden)r.scrollTop=0;}
  main.scrollTop=0;
  updateFolio();
@@ -57,6 +59,7 @@ function route(id,focus=false){
  if(folioRoutes.has(id))folioFocus(id,focus);
  else if(focus)main.focus({preventScroll:true});
  if(focus)$('#toast').classList.remove('on');
+ window.dispatchEvent(new CustomEvent('yao-folio-change',{detail:{page}}));
  requestFrame();
 }
 function go(id,focus=true){
@@ -78,22 +81,36 @@ $$('[data-sample]').forEach(b=>b.addEventListener('click',()=>{
 $('#cast-one').addEventListener('click',()=>{if(!C.getCurrent().preview)go('reading');});
 function motionLabels(){
  const b=$('#hero-motion');b.setAttribute('aria-pressed',String(heroRunning));b.textContent=heroRunning?T('暂停转动','Pause motion'):T('转动形体','Rotate forms');
+ const m=$('#models-motion');m.setAttribute('aria-pressed',String(modelRunning));m.textContent=modelRunning?T('暂停转动','Pause models'):T('转动三图','Rotate models');
  const a=$('#atlas-pause');a.hidden=geom!=='projection';a.setAttribute('aria-pressed',String(atlasRunning));a.textContent=atlasRunning?T('暂停','Pause'):T('转动','Rotate');
 }
-if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(reduce.matches){heroRunning=false;atlasRunning=false;motionLabels();}});
+if(reduce.addEventListener)reduce.addEventListener('change',()=>{if(reduce.matches){heroRunning=false;atlasRunning=false;modelRunning=false;motionLabels();}});
 $('#hero-motion').addEventListener('click',()=>{heroRunning=!heroRunning;motionLabels();requestFrame();});
 $('#atlas-pause').addEventListener('click',()=>{atlasRunning=!atlasRunning;motionLabels();requestFrame();});
 $('#atlas-focus').addEventListener('click',()=>{C.restoreCast();select(C.getCurrent().primary.bits);ay=.52;ap=.28;renderAtlas();});
-function paintHero(){hero.innerHTML=G.hero(hy,hp);}
+function paintHero(){hero.innerHTML=G.hero(hy,hp,heroTime);}
+$('#models-motion').addEventListener('click',()=>{modelRunning=!modelRunning;motionLabels();requestFrame();});
+for(const [i,art] of ['art-bits','art-graph','art-prob'].map(id=>document.getElementById(id)).entries()){
+ let grab=null;
+ art.addEventListener('pointerdown',e=>{if(e.button!==0)return;grab=[e.clientX,e.clientY];art.setPointerCapture(e.pointerId);});
+ art.addEventListener('pointermove',e=>{
+  if(!grab)return;const [x,y]=grab;if(Math.abs(x-e.clientX)+Math.abs(y-e.clientY)<2)return;
+  modelRunning=false;motionLabels();modelAngles[i]+=(e.clientX-x)*.015;
+  if(i===1)modelPitch=Math.max(-1.35,Math.min(1.35,modelPitch+(e.clientY-y)*.014));
+  grab=[e.clientX,e.clientY];renderModels();
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])art.addEventListener(event,()=>grab=null);
+}
 let frame=0,last=0;
 function requestFrame(){
- if(!frame&&!document.hidden&&((room==='top'&&heroRunning)||(room==='atlas'&&atlasRunning&&geom==='projection')))frame=requestAnimationFrame(tick);
+ if(!frame&&!document.hidden&&((room==='top'&&heroRunning)||(room==='atlas'&&atlasRunning&&geom==='projection')||(room==='science'&&lab==='models'&&modelRunning)))frame=requestAnimationFrame(tick);
 }
 function tick(t){
  frame=0;
  if(t-last>=45){const dt=last?Math.min(t-last,75):0;last=t;
-  if(room==='top'&&heroRunning){hy+=dt*.000085;paintHero();}
+  if(room==='top'&&heroRunning){hy+=dt*.00013;heroTime+=dt*.001;paintHero();}
   if(room==='atlas'&&atlasRunning&&geom==='projection'){ay+=dt*.00012;paintGraph();}
+  if(room==='science'&&lab==='models'&&modelRunning){modelAngles=modelAngles.map((a,i)=>a+dt*(.00063-i*.000065));renderModels();}
  }
  requestFrame();
 }
@@ -106,14 +123,15 @@ function select(s,focusSelector){
 function renderAtlas(){
  if(room!=='atlas')return;
  atlas.hidden=geom!=='projection';$('#atlas-matrix').hidden=geom!=='matrix';
- $('#atlas-caption').textContent=geom==='projection'?T('64 个顶点 · 192 条单爻连边 · 拖动旋转，点选卦象','64 vertices · 192 single-line edges · Drag to rotate; select a state'):T('上卦为行，下卦为列。金底是当前卦，细框是它的六邻。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
+ $('#atlas-caption').textContent=geom==='projection'?(graphMode==='focus'?T('六条实线连向六邻；淡线标出下一步。拖动可以转动视角。','Solid lines show the six neighbors; faint lines trace the next step. Drag to rotate.'):T('64 个顶点 · 192 条单爻连边 · 拖动旋转，点选卦象','64 vertices · 192 single-line edges · Drag to rotate; select a state')):T('上卦为行，下卦为列。朱底是当前卦，细框是它的六邻。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
  for(const b of $$('[data-geom]'))b.setAttribute('aria-pressed',String(b.dataset.geom===geom));
+ const layers=$('#atlas-layers');layers.hidden=geom!=='projection';layers.setAttribute('aria-pressed',String(graphMode==='all'));layers.textContent=graphMode==='all'?T('只看六邻','Show six neighbors'):T('展开全图','Show all edges');
  motionLabels();
  if(geom==='projection')paintGraph();else paintMatrix();
 }
 function paintGraph(){
  const cast=C.getCurrent(),peer=hover||(!cast.preview&&cast.primary.bits===selected?cast.transformed.bits:'');
- atlas.innerHTML=G.graph(ay,ap,selected,peer,{interactive:true,names:s=>esc(shortName(s)),label:s=>esc(tag(s)+' · '+s)});
+ atlas.innerHTML=G.graph(ay,ap,selected,peer,{mode:graphMode,interactive:true,names:s=>esc(shortName(s)),label:s=>esc(tag(s)+' · '+s)});
 }
 function paintMatrix(){
  const next=new Set(G.neighbors(selected)), root=$('#atlas-matrix');
@@ -133,6 +151,7 @@ function renderNeighbors(){
  positions.map(([x,y],i)=>'<g data-dial="'+i+'" class="dial-node"><circle cx="'+x+'" cy="'+y+'" r="18" fill="#edf0e6" stroke="#719386"/><text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle">'+(i+1)+'</text><title>'+esc(tag(next[i]))+'</title></g>').join('');
  $('#neighbor-list').innerHTML=next.map((s,i)=>'<button type="button" data-neighbor="'+i+'" data-next="'+s+'"><span>'+T(lineNames[i],'Line '+(i+1))+'</span><strong>'+esc(tag(s))+'</strong></button>').join('');
 }
+$('#atlas-layers').addEventListener('click',()=>{graphMode=graphMode==='all'?'focus':'all';renderAtlas();});
 $$('[data-geom]').forEach(b=>b.addEventListener('click',()=>{geom=b.dataset.geom;renderAtlas();requestFrame();}));
 $('#atlas-matrix').addEventListener('click',e=>{const b=e.target.closest('[data-matrix]');if(b)select(b.dataset.matrix,'[data-matrix="'+b.dataset.matrix+'"]');});
 $('#neighbor-list').addEventListener('click',e=>{const b=e.target.closest('[data-next]');if(b)select(b.dataset.next,'[data-neighbor="'+b.dataset.neighbor+'"]');});
@@ -152,18 +171,16 @@ atlas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;return;
 function renderLab(){
  for(const b of $$('[data-lab]'))b.setAttribute('aria-pressed',String(b.dataset.lab===lab));
  for(const id of ['models','bits','simulation'])$('#lab-'+id).hidden=id!==lab;
- if(lab==='models')renderModels();
+ $('#models-motion').hidden=lab!=='models';
+ if(lab==='models'){renderModels();requestFrame();}
  if(lab==='bits')renderBits();
  if(lab==='simulation')renderSim();
 }
 $$('[data-lab]').forEach(b=>b.addEventListener('click',()=>{lab=b.dataset.lab;renderLab();}));
 function renderModels(){
- const y=Array.from({length:6},(_,j)=>130-j*20);
- $('#art-bits').innerHTML=y.map((q,i)=>'<text x="45" y="'+(q+4)+'" class="axis-type">'+(i+1)+'</text><path d="'+(i<3?'M68 '+q+'H157':'M68 '+q+'H105M120 '+q+'H157')+'" stroke="'+(i<3?'#4e7462':'#9c6255')+'" stroke-width="5" stroke-linecap="round"/><text x="205" y="'+(q+5)+'" class="bit-type">'+(i<3?'1':'0')+'</text>').join('');
- $('#art-graph').innerHTML=G.graph(.48,.30,'111000','110000',{w:300,h:160,small:true});
- $('#art-prob').innerHTML=G.theory.map((v,i)=>{
-  const x=34+i*65,h=v*240;return '<rect x="'+x+'" y="'+(127-h)+'" width="37" height="'+h+'" rx="2" fill="'+(i===0||i===3?'#a56c5f':'#557c6b')+'"/><text x="'+(x+18.5)+'" y="'+(120-h)+'" class="model-number" text-anchor="middle">'+(v*100).toFixed(1)+'%</text><text x="'+(x+18.5)+'" y="148" class="axis-type" text-anchor="middle">'+(i+6)+'</text>';
- }).join('')+'<path d="M17 127H282" stroke="#8c9b90"/>';
+ $('#art-bits').innerHTML=G.cardBits(.84*Math.sin(modelAngles[0]));
+ $('#art-graph').innerHTML=G.graph(modelAngles[1],modelPitch,'111000','110000',{w:300,h:160,small:true});
+ $('#art-prob').innerHTML=G.cardProb(modelAngles[2]);
 }
 function renderBits(){
  $('#math-bits').innerHTML=[...current].map((v,i)=>'<button type="button" data-bit="'+i+'" aria-label="'+esc(T('翻转第 '+(i+1)+' 爻，当前 '+v,'Flip line '+(i+1)+', now '+v))+'">'+v+'<small>'+(i+1)+'</small></button>').join('');

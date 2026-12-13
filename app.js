@@ -109,6 +109,7 @@ function render(){const cur=getCurrent(),{primary:h,transformed:t,moving,preview
  $('#result-binary').textContent=h.bits===t.bits?h.bits:h.bits+' → '+t.bits;
  const renderers={interpret:renderInterpret,classical:renderClassical,change:renderChange,math:renderMath};
  $('#result-body').innerHTML=renderers[state.tab](cur,q,info);
+ $('#result-shell').dataset.readingTab=state.tab;
  window.dispatchEvent(new CustomEvent('yao-cast-updated',{detail:cur}));window.YaoInsight?.localInsight();
 }
 function renderInterpret(cur,q,r){

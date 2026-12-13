@@ -324,3 +324,32 @@ body.atelier{color-scheme:light}
 .atelier #cast-one{background:var(--scroll-leaf)!important;border-color:#96aa9c!important;color:var(--scroll-ink)!important}
 .atelier .cast-panel .yao-line :is(.yao-bar,.yao-break span){background:var(--scroll-jade)!important}
 .atelier .cast-panel .moving .yao-line :is(.yao-bar,.yao-break span){background:var(--scroll-seal)!important}
+
+/* Ink, jade, and gilt: reserve warm metallic color for the two orbits. */
+@font-face{font-family:"Yao WenKai";src:url("assets/fonts/yao-wenkai.ttf?v=4.2") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{--scroll-kai:"Yao WenKai","Kaiti SC",KaiTi,var(--folio-serif)}
+.atelier .home-copy h1,.atelier .room-heading h2,.atelier .model-cell h3,.atelier .folio-wait h3,.atelier .studio-workbench h3,.atelier .source-spread h3,.atelier .result-cover h3,.atelier .result-block h4,.atelier .result-block .verse,.atelier .result-block .line-classic p{
+ font-family:var(--scroll-kai);font-weight:400;font-synthesis:none
+}
+.atelier .home-copy h1{letter-spacing:.012em;line-height:1.04;margin-bottom:.21em}
+.atelier .room-heading h2{letter-spacing:.035em;line-height:1.13}
+.atelier .gallery-nav a,.atelier .folio-label{font-family:var(--scroll-kai);font-weight:400}
+.atelier .gallery-nav a{font-size:16px}
+.home-stage{
+ outline-color:#cbd3c7;
+ background:radial-gradient(ellipse at 52% 48%,#dce7dba8,transparent 72%),linear-gradient(150deg,#fbf9f0,#f1f0e6);
+}
+.atlas-plate{
+ background:radial-gradient(ellipse at 47% 43%,#dce8dc63,transparent 62%),linear-gradient(165deg,#faf8ee,#f4f4ec);
+}
+.neighbor-panel,.lab-plate{background:#f7f6ed}
+.atlas-node:hover circle:not(.node-hit){stroke:#934b3d}
+.model-cell svg,.model-cell #art-graph{
+ background:radial-gradient(ellipse at 51% 48%,#d2e2d492,transparent 72%),#f0f1e9;
+ border:1px solid #d2dbce;border-radius:3px;cursor:grab;touch-action:pan-y;
+}
+.model-cell svg:active{cursor:grabbing}
+.model-cell .axis-type,.model-cell .bit-type,.model-cell .model-number{fill:#3a574d}
+.model-tools{align-items:center}
+.graph-key{color:var(--scroll-muted);font:12px var(--folio-sans);min-height:20px}
+@media(max-width:620px){.atelier .gallery-nav a{font-size:14px}}

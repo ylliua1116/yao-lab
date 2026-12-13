@@ -40,45 +40,100 @@ const project=(p,yaw,pitch,s,cx,cy)=>{
  const [a,b,z]=rotate(p,yaw,pitch);
  return [cx+a*s,cy-b*s,z];
 };
-function hero(yaw,pitch){
- const cx=253,rx=674,cy=252;
- let near='',far='',cubef='',cuben='',outline='';
- for(const poly of sphere)for(let i=1;i<poly.length;i++){
-  const a=project(poly[i-1],yaw,pitch,155,cx,cy),b=project(poly[i],yaw,pitch,155,cx,cy);
-  if(a[2]+b[2]>0)near+=path(a,b);else far+=path(a,b);
+function wire(points,yaw,pitch,scale,cx,cy){
+ let front='',back='';
+ for(let i=1;i<points.length;i++){
+  const a=project(points[i-1],yaw,pitch,scale,cx,cy),b=project(points[i],yaw,pitch,scale,cx,cy);
+  if(a[2]+b[2]>=0)front+=path(a,b);else back+=path(a,b);
+ }
+ return [front,back];
+}
+function hero(yaw,pitch,time=0){
+ const cx=243,rx=688,cy=252,R=138;
+ let near='',far='',cubef='',cuben='',edgef='',edgeb='';
+ for(const [i,poly] of sphere.entries()){
+  if(i<11&&i%2===0)continue;
+  if(i>=11&&(i-11)%2!==0)continue;
+  const [a,b]=wire(poly,yaw,pitch,R,cx,cy);near+=a;far+=b;
  }
  for(const l of lattice){
-  const [a,b]=l.points.map(p=>project(p,yaw+.28,pitch+.10,112,rx,cy));
-  if(l.outer)outline+=path(a,b);else if(a[2]+b[2]>0)cuben+=path(a,b);else cubef+=path(a,b);
+  const [a,b]=l.points.map(p=>project(p,yaw+.29,pitch+.21,104,rx,cy));
+  if(l.outer){if(a[2]+b[2]>0)edgef+=path(a,b);else edgeb+=path(a,b);}
+  else if(a[2]+b[2]>0)cuben+=path(a,b);else cubef+=path(a,b);
  }
- const bridge=Array.from({length:7},(_,i)=>{const x=407+16*i;return '<path d="M '+x+' '+(cy-19-i*.4)+' v '+(38+i*.8)+'"/>';}).join('');
- return '<defs><radialGradient id="hero-halo"><stop offset="0" stop-color="#7a9b86" stop-opacity=".24"/><stop offset="1" stop-color="#eff0e7" stop-opacity="0"/></radialGradient></defs>'+
- '<ellipse cx="472" cy="253" rx="432" ry="218" fill="url(#hero-halo)"/>'+
- '<g fill="none" stroke="#70877a" stroke-width=".75" opacity=".36"><path d="M390 204C441 232 470 232 529 203 M390 220C444 241 478 240 534 218 M387 252H536 M390 285C444 264 478 265 534 287 M390 301C441 273 470 273 529 302"/>'+bridge+'</g>'+
- '<g fill="none"><path d="'+far+'" stroke="#526e60" stroke-width=".74" opacity=".31"/><path d="'+near+'" stroke="#4d7061" stroke-width="1.12" opacity=".78"/><circle cx="'+cx+'" cy="'+cy+'" r="155" stroke="#34574b" stroke-width="1.55" opacity=".92"/>'+
- '<path d="'+cubef+'" stroke="#5b7b68" stroke-width=".76" opacity=".42"/><path d="'+cuben+'" stroke="#527b69" stroke-width="1.05" opacity=".66"/><path d="'+outline+'" stroke="#365c4c" stroke-width="1.6" opacity=".95"/></g>'+
- '<g fill="#a35a48"><circle cx="454" cy="252" r="2.8"/><circle cx="472" cy="252" r="2.2"/><circle cx="490" cy="252" r="2.8"/></g>';
+ const c= Math.cos(.86+time*.36), d=Math.sin(.86+time*.36);
+ const jade=circle(1.28,112,(a,r)=>[r*Math.cos(a),r*.38*Math.sin(a),r*.925*Math.sin(a)]);
+ const gold=circle(1.19,112,(a,r)=>[r*Math.cos(a)*c-r*Math.sin(a)*d*.48,r*Math.cos(a)*d+r*Math.sin(a)*c*.48,r*Math.sin(a)*.877]);
+ const [jf,jb]=wire(jade,yaw-.14,pitch,R,cx,cy),[gf,gb]=wire(gold,yaw+.11,pitch-.1,R,cx,cy);
+ const band=(d,stroke,width,alpha)=>'<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+width+'" opacity="'+alpha+'"/>';
+ const flow=Array.from({length:3},(_,i)=>{
+  const u=(time*.21+i/3)%1,x=379+155*u,y=cy+Math.sin(u*2*Math.PI)*13+4;
+  return '<circle data-flow-dot="'+i+'" cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(i===0?3.7:2.4)+'" opacity="'+fmt(Math.sin(u*Math.PI)*.9+.08)+'"/>';
+ }).join('');
+ return '<defs><radialGradient id="silk"><stop offset="0" stop-color="#adc2ab" stop-opacity=".27"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#256a56"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
+ '<ellipse cx="458" cy="251" rx="420" ry="210" fill="url(#silk)"/>'+
+ '<path d="M374 256 C434 224 484 289 537 258" fill="none" stroke="#789180" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>'+
+ '<g fill="none" stroke-linecap="round">'+band(jb,'#5f9f8d',4,.26)+band(gb,'#bd963e',4.5,.36)+
+ band(far,'#597d6d',.85,.16)+band(near,'#557663',1.17,.58)+
+ '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#385c4e" stroke-width="1.3" opacity=".69"/>'+
+ band(cubef,'#7d9d89',.65,.16)+band(cuben,'#5c8b73',.90,.34)+band(edgeb,'#6e9380',1.08,.34)+band(edgef,'#3d6a54',1.45,.88)+
+ band(jf,'url(#jade-ink)',4.5,.97)+band(gf,'url(#gold-ink)',4,.98)+'</g><g fill="#a55343">'+flow+'</g>';
 }
-function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false}={}){
- const sc=Math.min(w,h)*(small?.16:.195);
+function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false,mode='focus'}={}){
+ const sc=Math.min(w,h)*(small?.172:.196);
  const p=Object.fromEntries(states.map(s=>[s,project(vectors[s],yaw,pitch,sc,w/2,h/2)]));
- let back='',front='',active='';
+ const local=new Set([selected,...(selected?neighbors(selected):[])]);
+ const distance=s=>[...s].reduce((n,v,i)=>n+(v!==selected?.[i]),0);
+ const focus=s=>local.has(s);
+ const active=s=>s===selected||s===peer;
+ let ghost='',ambient='',middle='',spokes='',route='';
  for(const [a,b] of edges){
   const d=path(p[a],p[b]);
-  if((a===selected&&b===peer)||(b===selected&&a===peer))active+=d;
-  else if(p[a][2]+p[b][2]>0)front+=d;else back+=d;
+  if ((a===selected&&b===peer)||(b===selected&&a===peer))route+=d;
+  else if(a===selected||b===selected)spokes+=d;
+  else if ((focus(a)&&distance(b)===2)||(focus(b)&&distance(a)===2))middle+=d;
+  else if(mode==='all'){if(p[a][2]+p[b][2]>0)ambient+=d;else ghost+=d;}
  }
+ const line=(d,c,w,o,k)=>'<path data-layer="'+k+'" d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>';
  const ordered=[...states].sort((a,b)=>p[a][2]-p[b][2]);
- const rings=nodes?ordered.map(s=>{
-  const [x,y,z]=p[s],chosen=s===selected,near=s===peer,hi=chosen||near;
-  const color=chosen?'#9b4334':near?'#265e4a':z>0?'#5f7e70':'#829686';
-  const r=hi?(small?3.6:6):small?1.5:2.3;
-  return '<g'+(interactive?' class="atlas-node" data-bits="'+s+'"':'')+'>'+(interactive?'<title>'+label(s)+'</title>':'')+
-   '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+color+'"/>'+
-   (interactive?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(hi?10:7)+'" fill="transparent" class="node-hit"/>':'')+
-   (hi&&!small?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="10" fill="none" stroke="'+color+'" opacity=".55"/><text class="node-text" x="'+fmt(x+14)+'" y="'+fmt(y-10)+'" fill="'+color+'">'+names(s)+'</text>':'')+'</g>';
- }).join(''):'';
- return '<g fill="none"><path d="'+back+'" stroke="#779084" stroke-width="'+(small?.64:.86)+'" opacity=".39"/><path d="'+front+'" stroke="#547b69" stroke-width="'+(small?.85:1.18)+'" opacity=".68"/><path d="'+active+'" stroke="#9b4334" stroke-width="2.25"/></g>'+rings;
+ const point=s=>{
+  const [x,y,z]=p[s],chosen=s===selected,near=s===peer,hi=active(s),one=focus(s);
+  const show=hi||one||mode==='all'; const ink=chosen?'#a14939':near?'#266953':one?'#497a66':z>0?'#678c7c':'#859c90';
+  const r=hi?(small?4.1:6.6):one?(small?2.45:4.1):1.9;
+  return '<g'+(interactive?' class="atlas-node" data-bits="'+s+'"'+(!show?' style="display:none"':''):'')+'>'+
+    (show?((interactive?'<title>'+label(s)+'</title>':'')+(hi?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(r+4)+'" fill="#f9f8f0" stroke="'+ink+'" stroke-opacity=".46"/>':'')+
+   '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+ink+'" opacity="'+(hi||one?1:z>0?.50:.28)+'"/>'+
+   (interactive?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(hi?11:8)+'" fill="transparent" class="node-hit"/>':'')+
+   (hi&&!small?'<text class="node-text" x="'+fmt(x+14)+'" y="'+fmt(y-9)+'" fill="'+ink+'">'+names(s)+'</text>':'')):'')+'</g>';
+ };
+ return '<g fill="none" stroke-linecap="round">'+line(ghost,'#869c90',.65,.16,'rear')+
+ line(ambient,'#719487',.8,.29,'front')+line(middle,'#739786',small?.65:.9,.24,'context')+
+ line(spokes,'#4d836e',small?1.18:1.53,.86,'neighbors')+line(route,'#a14939',small?1.9:2.3,1,'active')+'</g>'+
+ (nodes?ordered.filter(s=>!active(s)).map(point).join('')+ordered.filter(active).map(point).join(''):'');
+}
+function cardBits(yaw){
+ const c=Math.cos(yaw),k=Math.sin(yaw),x=(a,z=0)=>150+(a-150)*c+z*k;
+ let shape='';
+ for(let i=0;i<6;i++){
+  const y=128-i*19,bit=i<3,parts=bit?[[104,196]]:[[104,142],[158,196]];
+  shape+='<text x="51" y="'+(y+4)+'" class="axis-type">'+(i+1)+'</text><text x="220" y="'+(y+5)+'" class="bit-type">'+Number(bit)+'</text>';
+  for(const [a,b] of parts){
+   const p=[x(a),y],q=[x(b),y],r=[x(b,10),y-3],s=[x(a,10),y-3];
+   shape+='<path d="M'+pt(p)+'L'+pt(q)+'L'+pt(r)+'L'+pt(s)+'Z" fill="'+(bit?'#9ab7a6':'#d4aa9b')+'"/><path d="'+path(p,q)+'" stroke="'+(bit?'#40735d':'#9f5d4f')+'" stroke-width="5.6" stroke-linecap="round"/>';
+  }
+ }
+ return shape;
+}
+function cardProb(yaw){
+ const dx=10*Math.sin(yaw),dy=3+Math.abs(dx)*.42;
+ return '<path d="M17 127H283" stroke="#8c9b90"/>'+theory.map((v,i)=>{
+  const x=36+i*65,y=127-v*233,w=31,right=x+w,face=i===0||i===3?'#a46a5a':'#53836c',light=i===0||i===3?'#c58f7d':'#86ad97',dark=i===0||i===3?'#805448':'#3d6654';
+  const edge=dx>=0?right:x;
+  return '<path d="M'+edge+' '+y+'l'+dx+' '+(-dy)+'V'+(127-dy)+'l'+(-dx)+' '+dy+'Z" fill="'+dark+'"/>'+
+   '<path d="M'+x+' '+y+'l'+dx+' '+(-dy)+'h'+w+'l'+(-dx)+' '+dy+'Z" fill="'+light+'"/>'+
+   '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(127-y)+'" fill="'+face+'"/>'+
+   '<text x="'+(x+w/2)+'" y="'+(y-13)+'" class="model-number" text-anchor="middle">'+(v*100).toFixed(1)+'%</text><text x="'+(x+w/2)+'" y="148" class="axis-type" text-anchor="middle">'+(i+6)+'</text>';
+ }).join('');
 }
 const theory=Object.freeze([1/8,3/8,3/8,1/8]);
 const sample=(n,fill)=>{
@@ -89,5 +144,5 @@ const sample=(n,fill)=>{
   for(const x of chunk)out[(x&1)+((x>>1)&1)+((x>>2)&1)]++;count+=chunk.length;}
  return out;
 };
-globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,theory,sample};
+globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,cardBits,cardProb,theory,sample};
 })();
