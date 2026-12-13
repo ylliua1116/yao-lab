@@ -23,7 +23,7 @@ with sync_playwright() as p:
  def folio():
   q.wait_for_function('document.documentElement.scrollHeight===innerHeight',timeout=3000)
   q.wait_for_function('document.documentElement.scrollWidth===innerWidth',timeout=3000)
- room('top');folio();expect(q.locator('h1')).to_have_text('观象知变');assert q.locator('.gallery-nav a').count()==5
+ room('top');folio();expect(q.locator('h1')).to_have_text('觀象知變');assert q.locator('.gallery-nav a').count()==5
  expect(q.locator('#book-leaf')).to_have_text('卷首 · 一 / 五')
  assert q.locator('#book-prev').is_hidden()
  assert q.request.get(q.url.split('#')[0].rstrip('/')+'/assets/fonts/yao-brush.ttf').ok
@@ -32,7 +32,7 @@ with sync_playwright() as p:
  assert q.request.get(q.url.split('#')[0].rstrip('/')+'/yao-icon.svg').ok
  q.evaluate('document.fonts.ready')
  assert q.request.get(q.url.split('#')[0].rstrip('/')+'/assets/fonts/yao-wenkai.ttf').ok
- assert q.evaluate("document.fonts.check('32px Yao WenKai','觀象知變')")
+ assert q.evaluate("document.fonts.check('32px Yao Ink','觀象知變')")
  def track(s):return q.locator(s).evaluate('n=>n.innerHTML')
  assert q.locator('[data-flow-dot]').count()==3
  x=q.locator('[data-flow-dot="0"]').get_attribute('cx');click('#hero-motion')

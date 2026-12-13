@@ -251,6 +251,20 @@ const en={
 "国立中央图书馆藏 ·":"National Central Library ·","维基共享资源（公版扫描） ↗":"Wikimedia Commons (public-domain scan) ↗",
 };
 Object.assign(en,{
+ '觀象':"Read the Forms",'知變':' and Changes',
+ '三錢成象，六爻見變':'Three coins, six lines','一爻既易，卦象隨遷':'One Line Turns, Another Hexagram Appears',
+
+ '从一爻的变化出发':'Begin with a single changing line','读《周易》':'Read the I Ching','也读六十四卦之间的关系。':'And trace the links among all 64 hexagrams.',
+ '觀六十四卦':'Explore the 64 hexagrams','看一爻怎樣改變路徑':'See how a line changes the path','問象箋':'Notes on the Oracle','AI 深讀 ↗':'AI Reading ↗',
+ '錢與爻':'Coins and lines','展讀問象箋 ↗':'Open the AI reading ↗','從本卦到變卦':'From primary to changed hexagram','看路徑為何最短 ↗':'Why is this path shortest? ↗',
+ '點一爻，觀一卦。每條邊只變一位。':'Choose a line to visit a neighbor. Each edge flips one bit.',
+ '距離與路徑':'Distance & Paths','卦與卦的距離':'Distances between hexagrams','相差幾爻，便走幾步。':'Count the steps between hexagrams',
+ '每一步只翻一爻。相差 k 爻時，最短走 k 步，翻動順序有 k! 種。':'Each step flips one line. If k lines differ, the shortest path has k steps and k! possible orders.',
+ '每一步只翻一爻。相差':'Each step flips one line. When','爻時，最短走':'lines differ, the minimum is','步，翻動順序有':'steps, with','種。':'possible orders.',
+ '從該層挑一卦':'Choose a hexagram in this shell','翻爻次序':'Flip order','由初爻向上':'Bottom to top','由上爻向下':'Top to bottom',
+ '每層有 C(6,k) 卦，七層合計 64 卦。':'Shell k has C(6,k) hexagrams. All seven shells contain 64.',
+ '按漢明距離挑選卦':'Choose a Hamming distance','按漢明距離高亮的六維超立方體與單爻路徑':'Six-cube with a highlighted Hamming shell and shortest path',
+
  '问象笺':'Notes on the Oracle','AI 深读 ↗':'AI Reading ↗','研读本卦 ↗':'Read this cast ↗',
  '问象笺 · AI 深读':'Notes on the Oracle · AI Reading','爻间 · 一卦一笺':'Yao Lab · Notes on the Oracle',
  '本机 AI ↗':'On-device AI ↗','八态 · 三枚铜钱':'Eight States · Three Coins','按三钱和值筛选':'Filter by the sum of three coins',

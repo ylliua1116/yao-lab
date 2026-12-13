@@ -20,7 +20,7 @@ let neighborRunning=!reduce.matches,mathRunning=!reduce.matches;
 let graphMode='all',modelRunning=!reduce.matches,modelAngles=[.66,.48,.55], modelPitch=.30,heroTime=.45;
 let ay=.52, ap=.28, hy=-.11, hp=.19, ny=.66,np=.47,my=.52,mp=.38;
 const hero=$('#hero-viz'), atlas=$('#atlas-canvas'), chart=$('#sim-chart');
-const labels=['top','divination','reading','insight','atlas','science','methods'];
+const labels=['top','divination','reading','insight','atlas','science','distances','methods'];
 const aliases={lab:'science',about:'methods',home:'top'};
 const folioRoutes=new Set(['divination','reading','insight']);
 const sampleCopy=[
@@ -39,23 +39,24 @@ function updateFolio(c=C.getCurrent()){
 function folioFocus(id, focus){
  const active=$('#divination');
  const target=id==='insight'?$('#insight'):id==='reading'?$('#reading'):$('#cast-input');
- if(focus)target.focus({preventScroll:true});
+ if(focus){const focal=getComputedStyle(target).display==='contents'?(id==='reading'?$('#result-name'):$('.cast-form')):target;focal?.setAttribute('tabindex',focal.matches('textarea')?'0':'-1');focal?.focus({preventScroll:true});}
  const stacked=matchMedia('(max-width:760px)').matches;
  if(id==='reading'&&stacked)target.scrollIntoView({block:'start'});
  else active.scrollTop=0;
 }
 function route(id,focus=false){
  const raw=id?.replace(/^#/,'')||'top';id=aliases[raw]||raw;if(!labels.includes(id))id='top';
- if(room===id){if(focus&&folioRoutes.has(id))folioFocus(id,true);return;}
+ if(room===id){if(id==='distances'&&lab!=='distance'){lab='distance';renderLab();window.dispatchEvent(new CustomEvent('yao-folio-change',{detail:{page:'science'}}));}if(focus&&folioRoutes.has(id))folioFocus(id,true);return;}
  room=id;
- const page=folioRoutes.has(id)?'divination':id;
+ const page=folioRoutes.has(id)?'divination':id==='distances'?'science':id;
+ if(id==='distances')lab='distance';
  main.dataset.folio=page;
  for(const r of rooms){r.hidden=r.id!==page;if(!r.hidden)r.scrollTop=0;}
  main.scrollTop=0;
  updateFolio();
  for(const a of $$('.gallery-nav a')){const same=a.dataset.room===page;if(same)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
  if(id==='atlas'){renderAtlas();renderNeighbors();}
- if(id==='science')renderLab();
+ if(page==='science')renderLab();
  if(id==='top')paintHero();
  if(folioRoutes.has(id))folioFocus(id,focus);
  else if(focus)main.focus({preventScroll:true});
@@ -165,7 +166,7 @@ function renderNeighbors(){
 }
 function paintNeighbors(){
  const next=G.neighbors(selected);
- $('#neighbor-dial').innerHTML=G.localDial(ny,np,esc(shortName(selected)),i=>esc(tag(next[i])));
+ $('#neighbor-dial').innerHTML=G.localDial(ny,np,esc(shortName(selected)),i=>esc(tag(next[i])),selected);
 }
 $('#atlas-layers').addEventListener('click',()=>{graphMode=graphMode==='all'?'focus':'all';renderAtlas();});
 $$('[data-geom]').forEach(b=>b.addEventListener('click',()=>{geom=b.dataset.geom;renderAtlas();requestFrame();}));
@@ -220,12 +221,12 @@ const pitch=(a)=>Math.max(-1.35,Math.min(1.35,a));
 window.YaoAtelier.interactiveScene=interactiveScene;
 interactiveScene(hero,920,510,(x,y)=>{hy+=x;hp=pitch(hp+y);paintHero();});
 interactiveScene(atlas,720,500,(x,y)=>{ay+=x;ap=pitch(ap+y);paintGraph();});
-interactiveScene($('#neighbor-dial'),320,205,(x,y)=>{ny+=x;np=pitch(np+y);paintNeighbors();});
+interactiveScene($('#neighbor-dial'),320,240,(x,y)=>{ny+=x;np=pitch(np+y);paintNeighbors();});
 interactiveScene($('#math-canvas'),720,500,(x,y)=>{my+=x;mp=pitch(mp+y);paintBits();});
 atlas.addEventListener('click',e=>{const n=e.target.closest('[data-bits]');if(n)select(n.dataset.bits);});
 function renderLab(){
  for(const b of $$('[data-lab]'))b.setAttribute('aria-pressed',String(b.dataset.lab===lab));
- for(const id of ['models','bits','simulation'])$('#lab-'+id).hidden=id!==lab;
+ for(const id of ['models','bits','simulation','distance'])$('#lab-'+id).hidden=id!==lab;
  $('#models-motion').hidden=lab!=='models';
  if(lab==='models'){renderModels();requestFrame();}
  if(lab==='bits')renderBits();

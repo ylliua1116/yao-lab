@@ -104,17 +104,18 @@ function hero(yaw,pitch,time=0){
  band(cubef,'#80a490',.65,.16)+band(cuben,'#78af9b',.90,.34)+band(edgeb,'#88baa6',1.08,.34)+band(edgef,'#8cd0b7',1.45,.88)+
  band(jf,'#1c5446',5.3,.91)+band(jf,'url(#jade-ink)',3.4,.99)+band(jf,'#a7e5cb',.65,.63)+band(gf,'#58482e',5.3,.96)+band(gf,'url(#gold-ink)',3.55,1)+band(gf,'#f9d79a',.62,.76)+band(gradations,'#e4bd7a',.65,.76)+'</g><g fill="#e98162">'+flow+'</g>';
 }
-function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false,mode='focus'}={}){
+function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false,mode='focus',shell=-1,markedRoute=[]}={}){
  const sc=Math.min(w,h)*(small?.214:.220);
  const p=Object.fromEntries(states.map(s=>[s,project(vectors[s],yaw,pitch,sc,w/2,h/2)]));
  const local=new Set([selected,...(selected?neighbors(selected):[])]);
  const distance=s=>[...s].reduce((n,v,i)=>n+(v!==selected?.[i]),0);
  const focus=s=>local.has(s);
  const active=s=>s===selected||s===peer;
+ const highlights=new Set(markedRoute.slice(1).map((v,i)=>[v,markedRoute[i]].sort().join('/')));
  let ghost='',ambient='',middle='',spokes='',route='';
  for(const [a,b] of edges){
   const d=path(p[a],p[b]);
-  if ((a===selected&&b===peer)||(b===selected&&a===peer))route+=d;
+  if (highlights.has([a,b].sort().join('/'))||(a===selected&&b===peer)||(b===selected&&a===peer))route+=d;
   else if(a===selected||b===selected)spokes+=d;
   else if ((focus(a)&&distance(b)===2)||(focus(b)&&distance(a)===2))middle+=d;
   else if(mode==='all'){if(p[a][2]+p[b][2]>0)ambient+=d;else ghost+=d;}
@@ -128,11 +129,12 @@ function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',lab
  const ordered=[...states].sort((a,b)=>p[a][2]-p[b][2]);
  const point=s=>{
   const [x,y,z]=p[s],chosen=s===selected,near=s===peer,hi=active(s),one=focus(s);
-  const show=hi||one||mode==='all'; const ink=chosen?'#f1bd73':near?'#9de5c4':one?'#80cbb0':z>0?'#83ae9f':'#6f968a';
-  const r=hi?(small?4.1:6.6):one?(small?2.45:4.1):1.9;
-  return '<g'+(interactive?' class="atlas-node" data-bits="'+s+'"'+(!show?' style="display:none"':''):'')+'>'+
+  const lit=shell>=0&&distance(s)===shell;
+  const show=hi||one||mode==='all'; const ink=chosen?'#f1bd73':near?'#9de5c4':lit?'#dfbd79':one?'#80cbb0':z>0?'#83ae9f':'#6f968a';
+  const r=hi?(small?4.1:6.6):lit?4.4:one?(small?2.45:4.1):1.9;
+  return '<g'+(lit?' data-shell-point="'+s+'"':'')+(interactive?' class="atlas-node" data-bits="'+s+'"'+(!show?' style="display:none"':''):'')+'>'+
     (show?((interactive?'<title>'+label(s)+'</title>':'')+(hi?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(r+4)+'" fill="#193833" stroke="'+ink+'" stroke-opacity=".46"/>':'')+
-   '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+ink+'" opacity="'+(hi||one?1:z>0?.50:.28)+'"/>'+
+   '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+ink+'" opacity="'+(hi||one||lit?1:z>0?.50:.28)+'"/>'+
    (interactive?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(hi?11:8)+'" fill="transparent" class="node-hit"/>':'')+
    (hi&&!small?'<text class="node-text" x="'+fmt(x+14)+'" y="'+fmt(y-9)+'" fill="'+ink+'">'+names(s)+'</text>':'')):'')+'</g>';
  };
@@ -165,13 +167,13 @@ function cardProb(yaw){
    '<text x="'+(x+w/2)+'" y="'+(y-13)+'" class="model-number" text-anchor="middle">'+(v*100).toFixed(1)+'%</text><text x="'+(x+w/2)+'" y="148" class="axis-type" text-anchor="middle">'+(i+6)+'</text>';
  }).join('');
 }
-function localDial(yaw,pitch,current,makeLabel){
- const layout=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]];
- const center=[160,103], points=layout.map((v,i)=>{const [x,y,z]=project(v,yaw,pitch,76,...center);
+function localDial(yaw,pitch,current,makeLabel,origin='111000'){
+ const home=vectors[origin],layout=neighbors(origin).map(s=>vectors[s].map((v,i)=>(v-home[i])/(4*unit)));
+ const center=[160,120], points=layout.map((v,i)=>{const [x,y,z]=project(v,yaw,pitch,101,...center);
   return {i,x,y,z,r:14+z*3};}).sort((a,b)=>a.z-b.z);
  const c=(a)=>a.z<0?'#709e91':'#9ad8be';
- return '<g fill="none">'+points.map(o=>'<path d="'+path(center,[o.x,o.y])+'" stroke="'+c(o)+'" opacity="'+(o.z<0?.55:.97)+'" stroke-width="'+(o.z<0?1:1.8)+'"/>').join('')+'</g>'+
- '<circle cx="160" cy="103" r="18" fill="#edc382"/><text class="dial-center" x="160" y="104" text-anchor="middle" dominant-baseline="middle">'+current+'</text>'+
+ return '<g fill="none">'+points.map(o=>'<path d="'+path(center,[o.x,o.y])+'" stroke="'+c(o)+'" opacity="'+(o.z<0?.43:.98)+'" stroke-width="'+(o.z<0?1:1.85)+'"/>').join('')+'</g>'+
+ '<circle cx="160" cy="120" r="18" fill="#edc382"/><text class="dial-center" x="160" y="121" text-anchor="middle" dominant-baseline="middle">'+current+'</text>'+
  points.map(o=>'<g class="dial-node" data-dial="'+o.i+'"><circle cx="'+fmt(o.x)+'" cy="'+fmt(o.y)+'" r="'+fmt(o.r)+'" fill="#244b41" stroke="'+c(o)+'"/><text x="'+fmt(o.x)+'" y="'+fmt(o.y)+'" text-anchor="middle" dominant-baseline="middle">'+(o.i+1)+'</text><title>'+makeLabel(o.i)+'</title></g>').join('');
 }
 function transitions(a,b){
@@ -200,6 +202,16 @@ function routeLens(a,b,yaw,pitch,step){
  }).join('');
  return face+'<g fill="none" stroke-linecap="round"><path d="'+edges+'" stroke="#83c0aa" stroke-width="'+(dim<4?1.75:.83)+'" opacity="'+(dim<4?.85:.44)+'"/>'+gold+'</g>'+marks;
 }
+const pop=s=>[...s].reduce((n,v)=>n+(v==='1'),0);
+const xor=(a,b)=>[...a].map((v,i)=>v===b[i]?'0':'1').join('');
+const shells=a=>Array.from({length:7},(_,k)=>states.filter(b=>pop(xor(a,b))===k));
+const factorial=n=>n<2?1:n*factorial(n-1);
+function orderedRoute(a,b,reverse=false){
+ const dims=transitions(a,b).dims;
+ if(reverse)dims.reverse();
+ const route=[a];for(const i of dims)route.push(flip(route.at(-1),i));
+ return route;
+}
 const theory=Object.freeze([1/8,3/8,3/8,1/8]);
 const sample=(n,fill)=>{
  if(![1000,10000,100000].includes(n))throw RangeError('Unsupported sample size');
@@ -209,5 +221,5 @@ const sample=(n,fill)=>{
   for(const x of chunk)out[(x&1)+((x>>1)&1)+((x>>2)&1)]++;count+=chunk.length;}
  return out;
 };
-globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,transitions,routeLens,localDial,cardBits,cardProb,theory,sample};
+globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,transitions,routeLens,localDial,cardBits,cardProb,theory,sample,xor,shells,factorial,orderedRoute};
 })();
