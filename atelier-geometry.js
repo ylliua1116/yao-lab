@@ -5,11 +5,8 @@ const flip=(s,i)=>s.slice(0,i)+(s[i]==='1'?'0':'1')+s.slice(i+1);
 const neighbors=s=>Array.from({length:6},(_,i)=>flip(s,i));
 const edges=Object.freeze(states.flatMap(s=>neighbors(s).flatMap((t,i)=>s<t?[Object.freeze([s,t,i])]:[])));
 const dot=(a,b)=>a.reduce((v,x,i)=>v+x*b[i],0);
-const basis=[];
-for(let v of [[2,.22,.11,1,.10,-.31],[-.16,2,.24,.40,1,.05],[.25,-.25,2,-.06,.40,1]]){
- for(const b of basis){const d=dot(v,b);v=v.map((x,i)=>x-d*b[i]);}
- const d=Math.hypot(...v);basis.push(Object.freeze(v.map(x=>x/d)));
-}
+const unit=1/Math.sqrt(5);
+const basis=[[2*unit,0,0,unit,0,0],[0,2*unit,0,0,unit,0],[0,0,2*unit,0,0,unit]].map(Object.freeze);
 Object.freeze(basis);
 const vector=s=>basis.map(b=>dot(b,[...s].map(x=>x==='1'?1:-1)));
 const vectors=Object.fromEntries(states.map(s=>[s,vector(s)]));
@@ -70,17 +67,17 @@ function hero(yaw,pitch,time=0){
   const u=(time*.21+i/3)%1,x=379+155*u,y=cy+Math.sin(u*2*Math.PI)*13+4;
   return '<circle data-flow-dot="'+i+'" cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(i===0?3.7:2.4)+'" opacity="'+fmt(Math.sin(u*Math.PI)*.9+.08)+'"/>';
  }).join('');
- return '<defs><radialGradient id="silk"><stop offset="0" stop-color="#adc2ab" stop-opacity=".27"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#256a56"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
+ return '<defs><radialGradient id="silk"><stop offset="0" stop-color="#adc2ab" stop-opacity=".27"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
  '<ellipse cx="458" cy="251" rx="420" ry="210" fill="url(#silk)"/>'+
  '<path d="M374 256 C434 224 484 289 537 258" fill="none" stroke="#789180" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>'+
  '<g fill="none" stroke-linecap="round">'+band(jb,'#5f9f8d',4,.26)+band(gb,'#bd963e',4.5,.36)+
- band(far,'#597d6d',.85,.16)+band(near,'#557663',1.17,.58)+
- '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#385c4e" stroke-width="1.3" opacity=".69"/>'+
- band(cubef,'#7d9d89',.65,.16)+band(cuben,'#5c8b73',.90,.34)+band(edgeb,'#6e9380',1.08,.34)+band(edgef,'#3d6a54',1.45,.88)+
- band(jf,'url(#jade-ink)',4.5,.97)+band(gf,'url(#gold-ink)',4,.98)+'</g><g fill="#a55343">'+flow+'</g>';
+ band(far,'#78a795',.85,.16)+band(near,'#77b7a3',1.17,.58)+
+ '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#a0c9b8" stroke-width="1.3" opacity=".69"/>'+
+ band(cubef,'#80a490',.65,.16)+band(cuben,'#78af9b',.90,.34)+band(edgeb,'#88baa6',1.08,.34)+band(edgef,'#8cd0b7',1.45,.88)+
+ band(jf,'url(#jade-ink)',4.5,.97)+band(gf,'url(#gold-ink)',4,.98)+'</g><g fill="#e98162">'+flow+'</g>';
 }
 function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',label=()=>'',nodes=true,interactive=false,mode='focus'}={}){
- const sc=Math.min(w,h)*(small?.172:.196);
+ const sc=Math.min(w,h)*(small?.214:.220);
  const p=Object.fromEntries(states.map(s=>[s,project(vectors[s],yaw,pitch,sc,w/2,h/2)]));
  const local=new Set([selected,...(selected?neighbors(selected):[])]);
  const distance=s=>[...s].reduce((n,v,i)=>n+(v!==selected?.[i]),0);
@@ -94,21 +91,26 @@ function graph(yaw,pitch,selected,peer,{w=720,h=500,small=false,names=()=>'',lab
   else if ((focus(a)&&distance(b)===2)||(focus(b)&&distance(a)===2))middle+=d;
   else if(mode==='all'){if(p[a][2]+p[b][2]>0)ambient+=d;else ghost+=d;}
  }
+ const frame=[];
+ for(let axis=0;axis<3;axis++)for(const a of [-1,1])for(const b of [-1,1]){
+  const end=t=>{const v=[];v[axis]=t*3*unit;v[(axis+1)%3]=a*3*unit;v[(axis+2)%3]=b*3*unit;return project(v,yaw,pitch,sc,w/2,h/2)};
+  frame.push(path(end(-1),end(1)));
+ }
  const line=(d,c,w,o,k)=>'<path data-layer="'+k+'" d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>';
  const ordered=[...states].sort((a,b)=>p[a][2]-p[b][2]);
  const point=s=>{
   const [x,y,z]=p[s],chosen=s===selected,near=s===peer,hi=active(s),one=focus(s);
-  const show=hi||one||mode==='all'; const ink=chosen?'#a14939':near?'#266953':one?'#497a66':z>0?'#678c7c':'#859c90';
+  const show=hi||one||mode==='all'; const ink=chosen?'#f1bd73':near?'#9de5c4':one?'#80cbb0':z>0?'#83ae9f':'#6f968a';
   const r=hi?(small?4.1:6.6):one?(small?2.45:4.1):1.9;
   return '<g'+(interactive?' class="atlas-node" data-bits="'+s+'"'+(!show?' style="display:none"':''):'')+'>'+
-    (show?((interactive?'<title>'+label(s)+'</title>':'')+(hi?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(r+4)+'" fill="#f9f8f0" stroke="'+ink+'" stroke-opacity=".46"/>':'')+
+    (show?((interactive?'<title>'+label(s)+'</title>':'')+(hi?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(r+4)+'" fill="#193833" stroke="'+ink+'" stroke-opacity=".46"/>':'')+
    '<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+r+'" fill="'+ink+'" opacity="'+(hi||one?1:z>0?.50:.28)+'"/>'+
    (interactive?'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(hi?11:8)+'" fill="transparent" class="node-hit"/>':'')+
    (hi&&!small?'<text class="node-text" x="'+fmt(x+14)+'" y="'+fmt(y-9)+'" fill="'+ink+'">'+names(s)+'</text>':'')):'')+'</g>';
  };
- return '<g fill="none" stroke-linecap="round">'+line(ghost,'#869c90',.65,.16,'rear')+
- line(ambient,'#719487',.8,.29,'front')+line(middle,'#739786',small?.65:.9,.24,'context')+
- line(spokes,'#4d836e',small?1.18:1.53,.86,'neighbors')+line(route,'#a14939',small?1.9:2.3,1,'active')+'</g>'+
+ return '<g fill="none" stroke-linecap="round">'+'<path data-cube-frame="true" d="'+frame.join('')+'" stroke="#80bdaa" stroke-width="'+(small?1.2:1.35)+'" opacity=".72"/>'+line(ghost,'#88b7aa',.75,.23,'rear')+
+ line(ambient,'#a0cabc',.92,.43,'front')+line(middle,'#8cbcae',small?.7:1,.38,'context')+
+ line(spokes,'#75ceab',small?1.18:1.53,.86,'neighbors')+line(route,'#f5c87c',small?1.9:2.3,1,'active')+'</g>'+
  (nodes?ordered.filter(s=>!active(s)).map(point).join('')+ordered.filter(active).map(point).join(''):'');
 }
 function cardBits(yaw){
@@ -135,6 +137,15 @@ function cardProb(yaw){
    '<text x="'+(x+w/2)+'" y="'+(y-13)+'" class="model-number" text-anchor="middle">'+(v*100).toFixed(1)+'%</text><text x="'+(x+w/2)+'" y="148" class="axis-type" text-anchor="middle">'+(i+6)+'</text>';
  }).join('');
 }
+function localDial(yaw,pitch,current,makeLabel){
+ const layout=[[1,0,0],[0,1,0],[0,0,1],[-1,0,0],[0,-1,0],[0,0,-1]];
+ const center=[160,103], points=layout.map((v,i)=>{const [x,y,z]=project(v,yaw,pitch,76,...center);
+  return {i,x,y,z,r:14+z*3};}).sort((a,b)=>a.z-b.z);
+ const c=(a)=>a.z<0?'#709e91':'#9ad8be';
+ return '<g fill="none">'+points.map(o=>'<path d="'+path(center,[o.x,o.y])+'" stroke="'+c(o)+'" opacity="'+(o.z<0?.55:.97)+'" stroke-width="'+(o.z<0?1:1.8)+'"/>').join('')+'</g>'+
+ '<circle cx="160" cy="103" r="18" fill="#edc382"/><text class="dial-center" x="160" y="104" text-anchor="middle" dominant-baseline="middle">'+current+'</text>'+
+ points.map(o=>'<g class="dial-node" data-dial="'+o.i+'"><circle cx="'+fmt(o.x)+'" cy="'+fmt(o.y)+'" r="'+fmt(o.r)+'" fill="#244b41" stroke="'+c(o)+'"/><text x="'+fmt(o.x)+'" y="'+fmt(o.y)+'" text-anchor="middle" dominant-baseline="middle">'+(o.i+1)+'</text><title>'+makeLabel(o.i)+'</title></g>').join('');
+}
 const theory=Object.freeze([1/8,3/8,3/8,1/8]);
 const sample=(n,fill)=>{
  if(![1000,10000,100000].includes(n))throw RangeError('Unsupported sample size');
@@ -144,5 +155,5 @@ const sample=(n,fill)=>{
   for(const x of chunk)out[(x&1)+((x>>1)&1)+((x>>2)&1)]++;count+=chunk.length;}
  return out;
 };
-globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,cardBits,cardProb,theory,sample};
+globalThis.YaoGeometry={states,edges,neighbors,flip,basis,vector,rotate,project,hero,graph,localDial,cardBits,cardProb,theory,sample};
 })();

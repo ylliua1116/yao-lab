@@ -39,11 +39,24 @@ with sync_playwright() as p:
  q.wait_for_function("(x)=>document.querySelectorAll('[data-flow-dot]')[0].getAttribute('cx')!==x",arg=x)
  click('#hero-motion')
  snap('01-intro')
+ content=track('#hero-viz');q.locator('#hero-viz').focus();q.keyboard.press('ArrowRight')
+ assert track('#hero-viz')!=content
+ click('#hero-zoom [data-zoom-step="1.19"]');expect(q.locator('#hero-viz')).to_have_attribute('data-zoom','1.19')
+ click('#hero-zoom [data-zoom-step=reset]')
+ hb=q.locator('#hero-viz').bounding_box()
+ content=track('#hero-viz');q.mouse.move(hb['x']+hb['width']*.45,hb['y']+hb['height']*.5);q.mouse.down();q.mouse.move(hb['x']+hb['width']*.45+34,hb['y']+hb['height']*.5+21,steps=5);q.mouse.up()
+ assert track('#hero-viz')!=content
+ q.mouse.wheel(0,-140)
+ q.wait_for_function("document.getElementById('hero-viz').dataset.zoom!=='1.00'")
+ click('#hero-zoom [data-zoom-step=reset]')
  click('#book-next');room('divination');expect(q.locator('#book-leaf')).to_have_text('演卦 · 二 / 五');expect(q.locator('#reading-wait')).to_be_visible();expect(q.locator('#result-shell')).to_be_hidden();click('.question-examples summary');click('[data-sample="0"]')
  expect(q.locator('#question')).to_have_value('一场合作卡住了，我该先谈清哪件事？');snap('02-cast')
  click('.manual-mode summary');q.locator('#manual-lines').fill('7 9 8 8 8 6');click('#apply-manual')
  room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('临');assert q.locator('#result-body').inner_text().find('娱乐')<0
- click('[data-tab=classical]');expect(q.locator('#result-body')).to_contain_text('咸臨');assert q.locator('#result-body blockquote').first.evaluate('n=>getComputedStyle(n).writingMode')=='vertical-rl'
+ click('[data-tab=classical]');expect(q.locator('#result-body')).to_contain_text('咸臨');assert q.locator('#result-body .ink-main').evaluate('n=>getComputedStyle(n).writingMode')=='vertical-rl'
+ assert q.locator('#result-body .ink-moving').count()==2
+ expect(q.locator('.ink-scroll')).to_contain_text('咸臨')
+ assert q.locator('.ink-column').count()==7
  q.locator('#result-body').evaluate("n=>n.scrollIntoView({block:'center'})")
  snap('03-reading')
  click('#book-reading-mode')
@@ -52,13 +65,16 @@ with sync_playwright() as p:
  click('.gallery-nav [data-room=atlas]');room('atlas');expect(q.locator('#map-selected-title')).to_contain_text('临')
  assert q.locator('#atlas-canvas [data-bits]').count()==64
  assert q.locator('[data-next]').count()==6
+ assert q.locator('#atlas-canvas [data-bits]:visible').count()==64
+ click('#atlas-layers')
  assert q.locator('#atlas-canvas [data-bits]:visible').count() in (7,8)
  assert q.locator('#atlas-canvas [data-layer=rear]').get_attribute('d')==''
  click('#atlas-layers');assert q.locator('#atlas-canvas [data-bits]:visible').count()==64
  assert q.locator('#atlas-canvas [data-layer=rear]').get_attribute('d')
  assert sum((n.get_attribute('d') or '').count('M') for n in q.locator('#atlas-canvas [data-layer]').all())==192
- click('#atlas-layers')
-
+ assert q.locator('#atlas-canvas [data-cube-frame]').get_attribute('d').count('M')==12
+ dial=q.locator('#neighbor-dial');assert dial.locator('[data-dial]').count()==6
+ case=track('#neighbor-dial');dial.focus();q.keyboard.press('ArrowDown');assert track('#neighbor-dial')!=case
  snap('04-atlas')
  click('[data-geom=matrix]');assert q.locator('[data-matrix]').count()==64;assert q.locator('.is-neighbor').count()==6
  snap('05-matrix')
@@ -76,7 +92,7 @@ with sync_playwright() as p:
  q.wait_for_function('([ids,old])=>ids.every((k,i)=>document.getElementById(k).innerHTML!==old[i])',arg=[ids,before])
  click('#models-motion')
  snap('07-models')
- click('[data-lab=bits]');click('[data-bit="0"]');expect(q.locator('#math-readout')).to_contain_text('汉明距离 1')
+ click('[data-lab=bits]');click('[data-bit="0"]');expect(q.locator('#math-readout')).to_contain_text('汉明距离 1');assert q.locator('#math-canvas [data-cube-frame]').count()==1;snap('13-bits')
  click('[data-lab=simulation]');q.locator('#sim-size').select_option('100000');click('#run-sim');expect(q.locator('#sim-result')).to_contain_text('100,000')
  assert sum(int(q.locator('#sim-table tbody tr').nth(i).locator('td').nth(2).inner_text().replace(',','')) for i in range(4))==100000
  snap('08-simulation');click('.gallery-nav [data-room=methods]');room('methods');assert q.locator('#book-next').is_hidden();snap('09-sources')
@@ -99,5 +115,15 @@ with sync_playwright() as p:
  q.wait_for_url('**/#reading')
  folio()
  assert not errors,errors
+ default=b.new_page(viewport={'width':1440,'height':900},reduced_motion='no-preference')
+ default.goto(os.environ['YAOURL']+'#science',wait_until='domcontentloaded')
+ expect(default.locator('#models-motion')).to_have_text('暂停转动')
+ for art in ['art-bits','art-graph','art-prob']:
+  first=default.locator('#'+art).evaluate('n=>n.innerHTML')
+  default.wait_for_function("([id,svg])=>document.getElementById(id).innerHTML!==svg",arg=[art,first])
+ assert default.locator('#science').evaluate('n=>n.scrollHeight<=n.clientHeight')
+ default.screenshot(path=str(path/'07-models.png'))
+ default.goto(os.environ['YAOURL']+'#divination',wait_until='domcontentloaded')
+ assert default.locator('#divination').evaluate('n=>n.scrollHeight<=n.clientHeight')
  print('PASS subpath assets, exclusive rooms, browser Back, Chinese/English, exact cast, text, 64 states/6 neighbors, restores original cast, AI fixture, bit flip, 100k simulation, desktop/mobile no document overflow.')
  b.close()

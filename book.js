@@ -19,10 +19,32 @@ function showFolio(){
  end.textContent=E?'Next leaf →':'下一叶 →';
 }
 function reading(){
- tools.hidden=english()||shell.dataset.readingTab!=='classical'||!$('#result-body .classics-list .line-classic p')||!$('#result-body blockquote.verse');
- shell.classList.toggle('book-vertical',!tools.hidden&&vertical);
- mode.textContent=vertical?'切换横读':'切换竖读';
+ const body=$('#result-body'), raw=body.querySelector('blockquote.verse');
+ const lines=[...body.querySelectorAll('.classics-list .line-classic')].filter(n=>n.querySelector('p'));
+ tools.hidden=english()||shell.dataset.readingTab!=='classical'||lines.length!==6||!raw;
+ shell.classList.remove('book-vertical');
+ const on=!tools.hidden&&vertical;
+ body.dataset.ink=String(on);
+ mode.textContent=vertical?'横排校读':'展读墨迹';
  mode.setAttribute('aria-pressed',String(vertical));
+ $('#scroll-hint').textContent=on?'自右而左 · 朱点为动爻':'《周易》· 卦辞与爻辞';
+ body.querySelector('.ink-scroll')?.remove();
+ if(!on)return;
+ const scroll=document.createElement('figure');scroll.className='ink-scroll';
+ const sheet=document.createElement('div');sheet.className='ink-sheet';sheet.setAttribute('aria-label','经文，从右向左');
+ const cap=document.createElement('div');cap.className='ink-title';
+ const h=document.createElement('h4');h.textContent=$('#result-name').textContent;
+ const t=document.createElement('span');t.textContent='周易';
+ cap.append(h,t);sheet.append(cap);
+ const add=(text,kind)=>{
+  const p=document.createElement('p');p.className='ink-column '+kind;p.textContent=text;sheet.append(p);
+ };
+ add(raw.textContent.trim(),'ink-main');
+ for(const line of lines)add(line.querySelector('p').textContent.trim(),line.classList.contains('active')?'ink-moving':'');
+ const seal=document.createElement('span');seal.className='ink-seal';seal.textContent='爻間';seal.setAttribute('aria-hidden','true');sheet.append(seal);
+ const footer=document.createElement('figcaption');
+ const source=body.querySelector('.source-note');if(source)footer.append(...[...source.childNodes].map(n=>n.cloneNode(true)));
+ scroll.append(sheet,footer);body.append(scroll);
 }
 mode.addEventListener('click',()=>{
  vertical=!vertical;

@@ -16,8 +16,8 @@ const rooms=$$('.gallery-room'), main=$('#gallery-main');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let room='', heroRunning=!reduce.matches, atlasRunning=false, geom='projection', lab='models';
 let selected=C.getCurrent().primary.bits, castKey='', hover='', previous='111000', current=previous, counts=null;
-let graphMode='focus',modelRunning=!reduce.matches,modelAngles=[.66,.48,.55], modelPitch=.30,heroTime=.45;
-let ay=.52, ap=.28, hy=-.11, hp=.19, dragging=null, suppressClick=false;
+let graphMode='all',modelRunning=!reduce.matches,modelAngles=[.66,.48,.55], modelPitch=.30,heroTime=.45;
+let ay=.52, ap=.28, hy=-.11, hp=.19, ny=.66,np=.47,my=.52,mp=.38;
 const hero=$('#hero-viz'), atlas=$('#atlas-canvas'), chart=$('#sim-chart');
 const labels=['top','divination','reading','insight','atlas','science','methods'];
 const aliases={lab:'science',about:'methods',home:'top'};
@@ -123,9 +123,9 @@ function select(s,focusSelector){
 function renderAtlas(){
  if(room!=='atlas')return;
  atlas.hidden=geom!=='projection';$('#atlas-matrix').hidden=geom!=='matrix';
- $('#atlas-caption').textContent=geom==='projection'?(graphMode==='focus'?T('六条实线连向六邻；淡线标出下一步。拖动可以转动视角。','Solid lines show the six neighbors; faint lines trace the next step. Drag to rotate.'):T('64 个顶点 · 192 条单爻连边 · 拖动旋转，点选卦象','64 vertices · 192 single-line edges · Drag to rotate; select a state')):T('上卦为行，下卦为列。朱底是当前卦，细框是它的六邻。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
+ $('#atlas-caption').textContent=geom==='projection'?(graphMode==='focus'?T('亮线通往六邻；外框标示晶格。拖动旋转，滚轮缩放。','Solid lines show the six neighbors; faint lines trace the next step. Drag to rotate.'):T('4 × 4 × 4 晶格投影 · 64 个顶点 / 192 条单爻边 · 拖动旋转，滚轮缩放','4 × 4 × 4 projection · 64 vertices / 192 one-bit edges · Drag to rotate, scroll to zoom')):T('上卦为行，下卦为列。朱底是当前卦，细框是它的六邻。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
  for(const b of $$('[data-geom]'))b.setAttribute('aria-pressed',String(b.dataset.geom===geom));
- const layers=$('#atlas-layers');layers.hidden=geom!=='projection';layers.setAttribute('aria-pressed',String(graphMode==='all'));layers.textContent=graphMode==='all'?T('只看六邻','Show six neighbors'):T('展开全图','Show all edges');
+ const layers=$('#atlas-layers');$('#atlas-zoom').hidden=geom!=='projection';layers.hidden=geom!=='projection';layers.setAttribute('aria-pressed',String(graphMode==='all'));layers.textContent=graphMode==='all'?T('只看六邻','Show six neighbors'):T('展开全图','Show all edges');
  motionLabels();
  if(geom==='projection')paintGraph();else paintMatrix();
 }
@@ -145,11 +145,13 @@ function renderNeighbors(){
  if(room!=='atlas')return;
  $('#map-selected-title').textContent=tag(selected);
  $('#map-selected-info').textContent=selected;
- const positions=[[160,20],[252,56],[252,147],[160,185],[68,147],[68,56]], next=G.neighbors(selected);
- $('#neighbor-dial').innerHTML='<g fill="none" stroke="#7b9888">'+positions.map(([x,y])=>'<path d="M160 103L'+x+' '+y+'"/>').join('')+'</g>'+
- '<circle cx="160" cy="103" r="27" fill="#eadbd2" stroke="#a25849"/><text x="160" y="104" class="dial-center" text-anchor="middle" dominant-baseline="middle">'+esc(shortName(selected))+'</text>'+
- positions.map(([x,y],i)=>'<g data-dial="'+i+'" class="dial-node"><circle cx="'+x+'" cy="'+y+'" r="18" fill="#edf0e6" stroke="#719386"/><text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle">'+(i+1)+'</text><title>'+esc(tag(next[i]))+'</title></g>').join('');
+ paintNeighbors();
+ const next=G.neighbors(selected);
  $('#neighbor-list').innerHTML=next.map((s,i)=>'<button type="button" data-neighbor="'+i+'" data-next="'+s+'"><span>'+T(lineNames[i],'Line '+(i+1))+'</span><strong>'+esc(tag(s))+'</strong></button>').join('');
+}
+function paintNeighbors(){
+ const next=G.neighbors(selected);
+ $('#neighbor-dial').innerHTML=G.localDial(ny,np,esc(shortName(selected)),i=>esc(tag(next[i])));
 }
 $('#atlas-layers').addEventListener('click',()=>{graphMode=graphMode==='all'?'focus':'all';renderAtlas();});
 $$('[data-geom]').forEach(b=>b.addEventListener('click',()=>{geom=b.dataset.geom;renderAtlas();requestFrame();}));
@@ -158,16 +160,54 @@ $('#neighbor-list').addEventListener('click',e=>{const b=e.target.closest('[data
 $('#neighbor-dial').addEventListener('click',e=>{const n=e.target.closest('[data-dial]');if(n)select(G.neighbors(selected)[Number(n.dataset.dial)]);});
 $('#neighbor-list').addEventListener('focusin',e=>{const b=e.target.closest('[data-next]');if(b&&geom==='projection'){hover=b.dataset.next;paintGraph();}});
 $('#neighbor-list').addEventListener('focusout',e=>{if(hover&&geom==='projection'){hover='';paintGraph();}});
-atlas.addEventListener('pointerdown',e=>{if(e.button!==0)return;dragging={x:e.clientX,y:e.clientY,moved:false};suppressClick=false;});
-atlas.addEventListener('pointermove',e=>{
- if(!dragging)return;
- const x=e.clientX-dragging.x,y=e.clientY-dragging.y;
- if(!dragging.moved&&Math.hypot(x,y)<4)return;
- if(!dragging.moved){atlas.setPointerCapture(e.pointerId);dragging.moved=true;}
- atlasRunning=false;motionLabels();ay+=x*.008;ap=Math.max(-1.3,Math.min(1.3,ap+y*.008));dragging.x=e.clientX;dragging.y=e.clientY;paintGraph();
-});
-for(const ev of ['pointerup','pointercancel','pointerleave'])atlas.addEventListener(ev,()=>{if(dragging){suppressClick=dragging.moved;dragging=null;}});
-atlas.addEventListener('click',e=>{if(suppressClick){suppressClick=false;return;}const n=e.target.closest('[data-bits]');if(n)select(n.dataset.bits);});
+function interactiveScene(svg,w,h,rotate,onPause){
+ const starts=new Map();let travelled=false, zoom=1, priorDistance=0;
+ function apply(){const x=w/zoom,y=h/zoom;svg.setAttribute('viewBox',[(w-x)/2,(h-y)/2,x,y].join(' '));svg.dataset.zoom=zoom.toFixed(2);}
+ function change(f){zoom=Math.max(.68,Math.min(2.75,zoom*f));apply();}
+ let lastGrab=null;
+ svg.setAttribute('tabindex','0');
+ svg.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;if(!starts.size){travelled=false;lastGrab=[e.clientX,e.clientY];}
+  starts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(starts.size===2){const [a,b]=[...starts.values()];priorDistance=Math.hypot(a[0]-b[0],a[1]-b[1]);travelled=true;}
+ });
+ svg.addEventListener('pointermove',e=>{
+  if(!starts.has(e.pointerId))return;
+  starts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(starts.size>1){
+   const [a,b]=[...starts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+   if(priorDistance>7)change(d/priorDistance);
+   priorDistance=d;return;
+  }
+  if(!lastGrab){lastGrab=[e.clientX,e.clientY];return;}
+  const dx=e.clientX-lastGrab[0],dy=e.clientY-lastGrab[1];
+  if(!travelled&&Math.hypot(dx,dy)<4)return;
+  if(!travelled)svg.setPointerCapture(e.pointerId);
+  travelled=true;onPause?.();rotate(dx*.011,dy*.011);lastGrab=[e.clientX,e.clientY];
+ });
+ for(const event of ['pointerup','pointercancel','pointerleave','lostpointercapture'])svg.addEventListener(event,e=>{
+  if(event==='pointerleave'&&svg.hasPointerCapture(e.pointerId))return;
+  starts.delete(e.pointerId);lastGrab=[...starts.values()][0]||null;priorDistance=0;
+ });
+ svg.addEventListener('click',e=>{if(travelled){e.stopImmediatePropagation();travelled=false;}},true);
+ svg.addEventListener('wheel',e=>{e.preventDefault();change(Math.exp(-Math.max(-140,Math.min(140,e.deltaY))*.003));},{passive:false});
+ svg.addEventListener('keydown',e=>{
+  if(['+','=','-','0'].includes(e.key)){e.preventDefault();if(e.key==='0'){zoom=1;apply();}else change(e.key==='-'?.84:1.19);return;}
+  const angle={ArrowLeft:[-.14,0],ArrowRight:[.14,0],ArrowUp:[0,-.14],ArrowDown:[0,.14]}[e.key];
+  if(angle){e.preventDefault();onPause?.();rotate(...angle);}
+ });
+ document.querySelectorAll('[data-zoom-for="'+svg.id+'"]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.zoomStep==='reset'){zoom=1;apply();return;}
+  change(Number(b.dataset.zoomStep));
+ }));
+ apply();
+}
+const pitch=(a)=>Math.max(-1.35,Math.min(1.35,a));
+interactiveScene(hero,920,510,(x,y)=>{hy+=x;hp=pitch(hp+y);paintHero();},()=>{heroRunning=false;motionLabels();});
+interactiveScene(atlas,720,500,(x,y)=>{ay+=x;ap=pitch(ap+y);paintGraph();},()=>{atlasRunning=false;motionLabels();});
+interactiveScene($('#neighbor-dial'),320,205,(x,y)=>{ny+=x;np=pitch(np+y);paintNeighbors();});
+interactiveScene($('#math-canvas'),720,500,(x,y)=>{my+=x;mp=pitch(mp+y);paintBits();});
+atlas.addEventListener('click',e=>{const n=e.target.closest('[data-bits]');if(n)select(n.dataset.bits);});
 function renderLab(){
  for(const b of $$('[data-lab]'))b.setAttribute('aria-pressed',String(b.dataset.lab===lab));
  for(const id of ['models','bits','simulation'])$('#lab-'+id).hidden=id!==lab;
@@ -179,25 +219,26 @@ function renderLab(){
 $$('[data-lab]').forEach(b=>b.addEventListener('click',()=>{lab=b.dataset.lab;renderLab();}));
 function renderModels(){
  $('#art-bits').innerHTML=G.cardBits(.84*Math.sin(modelAngles[0]));
- $('#art-graph').innerHTML=G.graph(modelAngles[1],modelPitch,'111000','110000',{w:300,h:160,small:true});
+ $('#art-graph').innerHTML=G.graph(modelAngles[1],modelPitch,'111000','110000',{w:300,h:160,small:true,mode:'all'});
  $('#art-prob').innerHTML=G.cardProb(modelAngles[2]);
 }
 function renderBits(){
  $('#math-bits').innerHTML=[...current].map((v,i)=>'<button type="button" data-bit="'+i+'" aria-label="'+esc(T('翻转第 '+(i+1)+' 爻，当前 '+v,'Flip line '+(i+1)+', now '+v))+'">'+v+'<small>'+(i+1)+'</small></button>').join('');
  $('#math-readout').textContent=tag(previous)+' → '+tag(current)+' · '+T('汉明距离 ','Hamming distance ')+C.dist(previous,current);
- $('#math-canvas').innerHTML=G.graph(.48,.28,current,previous,{names:s=>esc(shortName(s))});
+ paintBits();
 }
+function paintBits(){ $('#math-canvas').innerHTML=G.graph(my,mp,current,previous,{mode:'all',names:s=>esc(shortName(s))}); }
 $('#math-bits').addEventListener('click',e=>{const b=e.target.closest('[data-bit]');if(!b)return;previous=current;current=G.flip(current,Number(b.dataset.bit));renderBits();$('[data-bit="'+b.dataset.bit+'"]')?.focus({preventScroll:true});});
 $('#math-reset').addEventListener('click',()=>{previous=current='111000';renderBits();});
 const nfmt=n=>new Intl.NumberFormat(en()?'en':'zh-CN').format(n);
 const pct=n=>(100*n).toFixed(2)+'%';
 function renderSim(){
  const total=counts?.reduce((a,b)=>a+b,0), Y=f=>216-f*405;
- chart.innerHTML=[0,.1,.2,.3,.4,.5].map(f=>'<path d="M46 '+Y(f)+'H560" stroke="#c1ccc2" stroke-width="1"/><text x="39" y="'+(Y(f)+4)+'" text-anchor="end" class="chart-label">'+(f*100)+'%</text>').join('')+
+ chart.innerHTML=[0,.1,.2,.3,.4,.5].map(f=>'<path d="M46 '+Y(f)+'H560" stroke="#4b665d" stroke-width="1"/><text x="39" y="'+(Y(f)+4)+'" text-anchor="end" class="chart-label">'+(f*100)+'%</text>').join('')+
  G.theory.map((t,i)=>{
   const x=86+i*124,o=counts?counts[i]/total:0;
-  return '<rect x="'+x+'" y="'+Y(t)+'" width="31" height="'+(216-Y(t))+'" fill="none" stroke="#4b7361" stroke-width="1.7"/>'+
-   (counts?'<rect x="'+(x+37)+'" y="'+Y(o)+'" width="31" height="'+(216-Y(o))+'" fill="#a66857"/><text x="'+(x+53)+'" y="'+(Y(o)-8)+'" text-anchor="middle" class="chart-label">'+pct(o)+'</text>':'')+
+  return '<rect x="'+x+'" y="'+Y(t)+'" width="31" height="'+(216-Y(t))+'" fill="none" stroke="#b1cdb7" stroke-width="1.7"/>'+
+   (counts?'<rect x="'+(x+37)+'" y="'+Y(o)+'" width="31" height="'+(216-Y(o))+'" fill="#d19b62"/><text x="'+(x+53)+'" y="'+(Y(o)-8)+'" text-anchor="middle" class="chart-label">'+pct(o)+'</text>':'')+
    '<text x="'+(x+(counts?33:15))+'" y="238" text-anchor="middle" class="chart-label">'+(i+6)+'</text>';
  }).join('');
  $('#sim-table tbody').innerHTML=G.theory.map((t,i)=>{
