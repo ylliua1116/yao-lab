@@ -53,14 +53,25 @@ function wire(points,yaw,pitch,scale,cx,cy){
 }
 function hero(yaw,pitch,time=0){
  const cx=243,rx=688,cy=252,R=141;
- let near='',far='',equator='',cubef='',cuben='',edgef='',edgeb='';
+ let near='',far='',equator='',axis='',surface='',specular='',cubef='',cuben='',edgef='',edgeb='';
  for(const [i,poly] of sphere.entries()){
   if(i<11&&i!==5&&i%2===0)continue;
   if(i>=11&&(i-11)%2!==0)continue;
   const [a,b]=wire(poly,yaw,pitch,R,cx,cy);
-  if(i===5)equator+=a;else near+=a;
+  if(i===5)equator+=a;else if(i>=11&&(i-11)%4===0)axis+=a;else near+=a;
   far+=b;
  }
+ const segment=(r,t,y)=>[r*Math.cos(t),y,r*Math.sin(t)];
+ for(let i=0;i<15;i++)for(let j=0;j<32;j++){
+  const a=Math.PI*i/15,b=Math.PI*(i+1)/15,c=j*Math.PI/16,d=(j+1)*Math.PI/16;
+  const p=[segment(Math.sin(a),c,Math.cos(a)),segment(Math.sin(b),c,Math.cos(b)),segment(Math.sin(b),d,Math.cos(b)),segment(Math.sin(a),d,Math.cos(a))].map(v=>project(v,yaw,pitch,R,cx,cy));
+  const z=p.reduce((s,v)=>s+v[2],0)/4;if(z<.02)continue;
+  const x=(p.reduce((s,v)=>s+v[0],0)/4-cx)/R,y=(p.reduce((s,v)=>s+v[1],0)/4-cy)/R;
+  const l=Math.max(0,-.42*x-.46*y+.78*z),k=Math.pow(l,4)*.22;
+  if(k>.014)surface+='<polygon points="'+p.map(pt).join(' ')+'" fill="#bde7cf" opacity="'+fmt(k)+'"/>';
+ }
+ const trace=circle(1,112,(a,r)=>[r*Math.cos(a),.55*r*Math.sin(a),.835*r*Math.sin(a)]);
+ specular=wire(trace,yaw+.44,pitch+.15,R,cx,cy)[0];
  for(const l of lattice){
   const [a,b]=l.points.map(p=>project(p,yaw+.29,pitch+.21,104,rx,cy));
   if(l.outer){if(a[2]+b[2]>0)edgef+=path(a,b);else edgeb+=path(a,b);}
@@ -83,13 +94,13 @@ function hero(yaw,pitch,time=0){
   const u=(time*.21+i/3)%1,x=379+155*u,y=cy+Math.sin(u*2*Math.PI)*13+4;
   return '<circle data-flow-dot="'+i+'" cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(i===0?3.7:2.4)+'" opacity="'+fmt(Math.sin(u*Math.PI)*.9+.08)+'"/>';
  }).join('');
- return '<defs><radialGradient id="jade-volume" cx="37%" cy="28%" r="72%"><stop stop-color="#d1eee0" stop-opacity=".30"/><stop offset=".45" stop-color="#69a894" stop-opacity=".13"/><stop offset=".82" stop-color="#225042" stop-opacity=".09"/><stop offset="1" stop-color="#87c2af" stop-opacity=".20"/></radialGradient><radialGradient id="silk"><stop offset="0" stop-color="#87b29b" stop-opacity=".18"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
+ return '<defs><radialGradient id="jade-volume" cx="37%" cy="28%" r="72%"><stop stop-color="#d1eee0" stop-opacity=".30"/><stop offset=".45" stop-color="#69a894" stop-opacity=".13"/><stop offset=".82" stop-color="#225042" stop-opacity=".09"/><stop offset="1" stop-color="#87c2af" stop-opacity=".20"/></radialGradient><linearGradient id="engraving" x1="0%" x2="100%" y1="100%" y2="0%"><stop stop-color="#6cae9a"/><stop offset=".5" stop-color="#a2d8c1"/><stop offset=".78" stop-color="#e0ecd4"/><stop offset="1" stop-color="#82b9a5"/></linearGradient><radialGradient id="silk"><stop offset="0" stop-color="#87b29b" stop-opacity=".18"/><stop offset="1" stop-color="#faf8f1" stop-opacity="0"/></radialGradient><linearGradient id="jade-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#5ac0a0"/><stop offset=".6" stop-color="#55a28a"/><stop offset="1" stop-color="#9cbdac"/></linearGradient><linearGradient id="gold-ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#98702b"/><stop offset=".55" stop-color="#c79540"/><stop offset="1" stop-color="#e6c77d"/></linearGradient></defs>'+
  '<ellipse cx="458" cy="251" rx="420" ry="210" fill="url(#silk)"/>'+
  '<path d="M374 256 C434 224 484 289 537 258" fill="none" stroke="#789180" stroke-width="1" stroke-dasharray="2 7" opacity=".5"/>'+
  '<g fill="none" stroke-linecap="round">'+band(jb,'#519981',2.9,.30)+band(gb,'#c9a360',2.5,.41)+
  '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#jade-volume)" stroke="none"/>'+
- band(far,'#76aa9c',.66,.12)+band(near,'#a5d9c8',.95,.79)+band(equator,'#b7d9c6',1.2,.83)+
- '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="#a0c9b8" stroke-width="1.3" opacity=".69"/>'+
+ surface+band(far,'#82bbab',.64,.24)+band(near,'url(#engraving)',.73,.51)+band(axis,'url(#engraving)',1.19,.79)+band(equator,'#cfdfc2',1.08,.86)+band(specular,'#ecd3a0',.55,.6)+
+ '<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" stroke="url(#engraving)" stroke-width="1.45" opacity=".83"/>'+
  band(cubef,'#80a490',.65,.16)+band(cuben,'#78af9b',.90,.34)+band(edgeb,'#88baa6',1.08,.34)+band(edgef,'#8cd0b7',1.45,.88)+
  band(jf,'#1c5446',5.3,.91)+band(jf,'url(#jade-ink)',3.4,.99)+band(jf,'#a7e5cb',.65,.63)+band(gf,'#58482e',5.3,.96)+band(gf,'url(#gold-ink)',3.55,1)+band(gf,'#f9d79a',.62,.76)+band(gradations,'#e4bd7a',.65,.76)+'</g><g fill="#e98162">'+flow+'</g>';
 }

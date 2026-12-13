@@ -45,13 +45,25 @@ function reading(){
  const footer=document.createElement('figcaption');
  const source=body.querySelector('.source-note');if(source)footer.append(...[...source.childNodes].map(n=>n.cloneNode(true)));
  const roll=document.createElement('button');roll.type='button';roll.className='ink-roll';roll.setAttribute('aria-controls','yao-ink-sheet');sheet.id='yao-ink-sheet';sheet.tabIndex=0;
- const fold=()=>{scroll.classList.toggle('rolled',rolled);roll.textContent=rolled?'展卷 ↴':'收卷 ⌃';roll.setAttribute('aria-expanded',String(!rolled));};
+ const cradle=document.createElement('div');cradle.className='scroll-cradle';cradle.append(sheet);
+ for(const side of ['left','right']){
+  const rod=document.createElement('span');rod.className='scroll-rod '+side;rod.setAttribute('aria-hidden','true');cradle.append(rod);
+  let drag;
+  rod.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,width:cradle.clientWidth,from:rolled ? .08 : 1};rod.setPointerCapture(e.pointerId);cradle.classList.add('is-dragging');});
+  rod.addEventListener('pointermove',e=>{if(!drag)return;const dir=side==='right'?1:-1;const open=Math.max(.08,Math.min(1,drag.from+2*dir*(e.clientX-drag.x)/drag.width));cradle.style.setProperty('--open',open);});
+  const release=e=>{if(!drag)return;if(e.type==='pointerup'&&Math.abs(e.clientX-drag.x)>6)rolled=Number(cradle.style.getPropertyValue('--open')||drag.from)<.48;drag=null;cradle.classList.remove('is-dragging');fold();};
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])rod.addEventListener(ev,release);
+ }
+ function fold(){
+  scroll.classList.toggle('rolled',rolled);cradle.style.setProperty('--open',rolled ? .08 : 1);
+  sheet.inert=rolled;roll.textContent=rolled?'展卷 ↔':'收卷 ↔';roll.setAttribute('aria-expanded',String(!rolled));
+ }
  roll.onclick=()=>{rolled=!rolled;fold();};fold();
  let drag=null;
  sheet.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,start:sheet.scrollLeft};});
  sheet.addEventListener('pointermove',e=>{if(drag&&e.buttons===1&&Math.abs(e.clientX-drag.x)>3){sheet.setPointerCapture(e.pointerId);sheet.scrollLeft=drag.start+drag.x-e.clientX;}});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,()=>drag=null);
- scroll.append(roll,sheet,footer);body.append(scroll);
+ scroll.append(cradle,roll,footer);body.append(scroll);
 
 }
 mode.addEventListener('click',()=>{

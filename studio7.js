@@ -25,7 +25,7 @@ function paint(){
  for(const n of [0,1])views[n].innerHTML=G.routeLens(a,b,yaw,pitch,step);
  $('#result-step-caption').textContent=explain(tr,step);
  prev.disabled=step===0;next.disabled=step===m;play.disabled=m===0;
- play.textContent=timer?T('暂停','Pause'):T('播放','Play');
+ play.textContent=timer?T('暂停走爻','Pause steps'):T('播放走爻','Play steps');
  const pane=$('#result-shell').dataset.readingTab||'interpret';
  $('#deep-diagram').hidden=pane==='classical';
  $('#deep-legend').textContent=pane==='math'?T('六位坐标与汉明距离','Six coordinates and Hamming distance'):
@@ -54,8 +54,8 @@ prev.onclick=()=>{stop();bump(-1);};
 next.onclick=()=>{stop();bump(1);};
 play.onclick=begin;
 $('#deep-next').onclick=()=>{stop();bump(1,true);};
-A.interactiveScene(views[0],320,172,(x,y)=>{yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));paint();},stop);
-A.interactiveScene(views[1],320,172,(x,y)=>{yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));paint();},stop);
+A.interactiveScene(views[0],320,172,(x,y)=>{yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));paint();});
+A.interactiveScene(views[1],320,172,(x,y)=>{yaw+=x;pitch=Math.max(-1.35,Math.min(1.35,pitch+y));paint();});
 function readStudy(){
  const s=examine(),tr=G.transitions(s.baseline,s.current),m=tr.dims.length;
  const last=[...s.previous].findIndex((v,i)=>v!==s.current[i]);
@@ -98,5 +98,31 @@ const print=$('#source-lens');
 function printGraph(){print.innerHTML=G.graph(sy,sp,'111000','111001',{w:320,h:172,mode:'all',small:true});}
 A.interactiveScene(print,320,172,(x,y)=>{sy+=x;sp=Math.max(-1.35,Math.min(1.35,sp+y));printGraph();});
 printGraph();
-deep.addEventListener('toggle',paint);update();readStudy();
+let motion=[!reduce.matches,!reduce.matches], rf=0, lastFrame=0;
+const sw=['#route-motion','#study-motion-toggle'].map($);
+function switchText(){
+ sw.forEach((b,i)=>{b.textContent=motion[i]?T('暂停转动','Pause rotation'):T('继续转动','Resume rotation');b.setAttribute('aria-pressed',String(!motion[i]));});
+}
+function active(i){return !document.hidden&&motion[i]&&!!views[i===0?0:2].getClientRects().length;}
+function requestRot(){if(!rf&&(active(0)||active(1)))rf=requestAnimationFrame(rotateFrame);}
+function rotateFrame(t){
+ rf=0;
+ if(t-lastFrame>55){
+  const dt=Math.min(70,t-lastFrame);lastFrame=t;
+  if(active(0)&&!views.slice(0,2).some(v=>v.dataset.holding==='true')){
+   const c=C.getCurrent();
+   if(c.moving.length){yaw+=dt*.00030;for(const i of [0,1])if(views[i].getClientRects().length)views[i].innerHTML=G.routeLens(c.primary.bits,c.transformed.bits,yaw,pitch,step);}
+  }
+  if(active(1)&&views[2].dataset.holding!=='true'){
+   const s=examine();if(s.current!==s.baseline){studyYaw+=dt*.00030;views[2].innerHTML=G.routeLens(s.baseline,s.current,studyYaw,studyPitch,studyStep);}
+  }
+ }
+ requestRot();
+}
+sw.forEach((b,i)=>b.onclick=()=>{motion[i]=!motion[i];switchText();requestRot();});
+reduce.addEventListener('change',()=>{if(reduce.matches){motion=[false,false];switchText();}});
+for(const event of ['yao-folio-change','yao-cast-updated','yao-math-updated'])window.addEventListener(event,requestRot);
+window.addEventListener('yao-language-change',switchText);
+document.addEventListener('visibilitychange',requestRot);
+deep.addEventListener('toggle',paint);update();readStudy();switchText();requestRot();
 })();

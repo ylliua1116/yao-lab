@@ -67,7 +67,7 @@ function getCurrent(){
 let toastTimer=0;
 function notify(msg){const node=$('#toast');node.textContent=EN() ? (window.YaoDynamic?.message(msg)||msg) : msg;node.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove('on'),3000)}
 function drawYaoline(v,idx,mini=false){let yang=v===7||v===9;
-return `<div class="yao-row ${isMoving(v)?'moving':''}">${mini?'':`<span>${EN()?(['First','Second','Third','Fourth','Fifth','Top'][idx]):labels[idx]}</span>`}<div class="yao-line">${yang?'<div class="yao-bar"></div>':'<div class="yao-break"><span></span><span></span></div>'}</div>${mini?'':`<span>${EN()?({6:'Changing yin',7:'Yang',8:'Yin',9:'Changing yang'})[v]:({6:'老阴 · 动',7:'少阳',8:'少阴',9:'老阳 · 动'})[v]}</span>`}</div>`;
+return `<div class="yao-row ${isMoving(v)?'moving':''}">${mini?'':`<span>${EN()?(['First','Second','Third','Fourth','Fifth','Top'][idx]):labels[idx]}</span>`}<div class="yao-line">${yang?'<div class="yao-bar"></div>':'<div class="yao-break"><span></span><span></span></div>'}</div>${mini?'':`<span>${EN()?({6:'Yin · moving',7:'Yang',8:'Yin',9:'Yang · moving'})[v]:({6:'老阴 · 动',7:'少阳',8:'少阴',9:'老阳 · 动'})[v]}</span>`}</div>`;
 }
 function updateLines(){
  const target=$('#line-record');$('#cast-progress').textContent=state.lines.length+' / 6';

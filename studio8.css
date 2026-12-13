@@ -1,0 +1,100 @@
+/* Copyright (c) 2026 Yuli Liu — YAO LAB. See LICENSE and NOTICE. */
+.reading-header-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.bound-book .reading-ai-link{display:inline-flex;align-items:center;gap:8px;border-color:#977e4c;background:#c6ad7020;color:#f5d499;padding:5px 11px;white-space:nowrap}
+.reading-ai-link span{font:400 19px/1.2 var(--book-brush)}
+.reading-ai-link small{font-size:10px;letter-spacing:.04em;color:var(--jade-muted)}
+.reading-ai-link:hover{background:#c6ad7045}
+.bound-book #divination .room-heading{align-items:center}
+.bound-book #cast-input .line-record{gap:3px 14px}
+.bound-book #cast-input .line-record .yao-row{display:grid;grid-template-columns:minmax(2ch,max-content) minmax(10px,1fr) max-content;gap:5px;white-space:nowrap;align-items:center}
+.bound-book #cast-input .line-record .yao-row>span:last-child{text-align:right}
+.bound-book #cast-input .line-record .yao-row>span:first-child{text-align:left}
+@media (min-width:761px){
+ .bound-book #divination:not([hidden]){display:flex;flex-direction:column;padding-bottom:clamp(12px,2vh,23px)}
+ .bound-book #cast-desk:not([hidden]){flex:1 0 auto;align-items:stretch;gap:clamp(7px,1.55vh,18px);grid-template-rows:auto minmax(min-content,1fr)}
+ .bound-book #reading{display:flex;flex-direction:column}
+ .bound-book #reading .result-shell:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto}
+ .bound-book #reading .result-cover{flex:1 0 auto;min-height:clamp(102px,18vh,200px)}
+ .bound-book #reading .result-cover-right{display:grid;place-items:center}
+ .bound-book #reading .result-cover-right .transition-view{width:100%}
+ .bound-book .deep-reading>summary{padding:7px 12px}
+}
+@media (min-width:761px) and (max-height:710px){
+ .bound-book #cast-desk:not([hidden]){gap:5px}
+ .bound-book #reading .result-cover{min-height:104px}
+ .bound-book .deep-reading>summary{padding-block:4px}
+}
+@media (max-width:760px){
+ .reading-header-tools>p{display:none}
+ .bound-book .reading-ai-link{padding:5px 7px;gap:5px}
+ .reading-ai-link span{font-size:16px}
+ .reading-ai-link small{font-size:9px}
+}
+@media (max-width:400px){
+ html[lang=en] .bound-book #cast-input .line-record .yao-row{font-size:9px}
+ html[lang=en] .bound-book .reading-header-tools .reading-ai-link small{display:none}
+}
+.bound-book #result-body :is(.scroll-cradle,.ink-roll){--rod:15px}
+.scroll-cradle{position:relative;isolation:isolate;margin:5px var(--rod) 9px;--open:1}
+.ink-scroll .scroll-cradle .ink-sheet{
+ clip-path:inset(0 calc((1 - var(--open)) * 50%) 0 calc((1 - var(--open)) * 50%));
+ transition:clip-path .65s cubic-bezier(.21,.77,.27,1);
+ min-height:clamp(205px,35vh,295px);height:auto;visibility:visible;padding-block:22px;
+ background:repeating-linear-gradient(90deg,#87683c13 0 1px,transparent 1px 35px),radial-gradient(ellipse at 46% 40%,#ebe1bf,#c9b480);
+}
+.scroll-rod{
+ position:absolute;width:var(--rod);top:-7px;bottom:-7px;z-index:3;cursor:ew-resize;touch-action:none;
+ border:1px solid #594326;border-radius:6px;
+ background:linear-gradient(90deg,#322b22,#776147 23%,#b28d59 46%,#6d5031 78%,#36291f);
+ box-shadow:0 3px 7px #161e19aa;transition:left .65s cubic-bezier(.21,.77,.27,1),right .65s cubic-bezier(.21,.77,.27,1);
+}
+.scroll-rod.left{left:calc((1 - var(--open)) * 50% - var(--rod))}
+.scroll-rod.right{right:calc((1 - var(--open)) * 50% - var(--rod))}
+.scroll-rod::before,.scroll-rod::after{
+ content:"";position:absolute;inset-inline:-2px;height:9px;border-radius:4px;border:1px solid #524238;background:linear-gradient(90deg,#322c22,#bf9c62,#56422b);
+}
+.scroll-rod::before{top:-1px}.scroll-rod::after{bottom:-1px}
+.scroll-cradle.is-dragging :is(.scroll-rod,.ink-sheet){transition:none}
+.ink-scroll .ink-roll{display:block;margin:0 auto;padding:4px 15px;width:auto;min-width:88px;color:#edcf93;border:1px solid #7e744c;border-radius:2px;background:#243f34}
+.ink-scroll .ink-roll::before,.ink-scroll .ink-roll::after{content:none}
+@media(prefers-reduced-motion:reduce){.scroll-cradle :is(.scroll-rod,.ink-sheet){transition:none!important}}
+.bound-book #science .lab-spread:not([hidden]){margin-bottom:2px}
+.bound-book #science:not([hidden]){padding-bottom:clamp(11px,1.7vh,19px)}
+.prob-object{margin:8px 0 0;padding:5px 1px 0;border-top:1px solid #587b6b;min-width:0}
+.prob-object figcaption{display:flex;align-items:center;justify-content:space-between;color:var(--jade-gold);font-size:12px}
+.small-motion{font-size:11px!important;min-height:27px!important;padding:2px 7px!important}
+#neighbor-motion{align-self:flex-end}
+#math-motion{position:absolute;right:10px;bottom:10px;z-index:2}
+#prob-cube{display:block;width:100%;height:clamp(74px,15vh,145px);touch-action:none;cursor:grab;background:radial-gradient(ellipse,#487a5c55,transparent 70%)}
+#prob-cube circle{cursor:pointer}
+.prob-picker{display:flex;gap:5px;justify-content:center}
+.prob-picker button{border:1px solid #608173;background:#23473a;color:#e6ebd5;border-radius:2px;padding:2px 12px;min-height:23px;cursor:pointer}
+.prob-picker button[aria-pressed=true]{border-color:#c7a262;color:#f8d595;background:#423c28}
+.bound-book #prob-caption{text-align:center;font-size:11px;margin:3px 0;min-height:1.4em}
+@media (min-width:761px) and (max-height:800px){
+ .bound-book #lab-simulation .lab-control h3{font-size:clamp(24px,4.3vh,40px);margin:5px 0}
+ .bound-book #lab-simulation .lab-control p{margin-block:4px;line-height:1.35}
+ .bound-book #lab-simulation .lab-control{padding-block:6px}
+ .bound-book #sim-chart{max-height:34vh}
+}
+html[lang=en] body.bound-book,html[lang=en] .bound-book{--book-brush:"Yao Cormorant",Georgia,serif}
+html[lang=en] .bound-book :is(.room-heading h2,.book-cover h1,.lab-control h3,.folio-wait h3,.model-cell h3,.source-spread h3,.result-block h4,.studio-workbench h3,.brand-copy b,.reading-ai-link span,#lab-simulation .lab-control h3){
+ font-family:"Yao Cormorant",Georgia,serif;font-weight:550;letter-spacing:-.022em;
+}
+html[lang=en] .bound-book :is(.room-heading h2,.lab-control h3,.studio-workbench h3){font-style:italic;text-wrap:balance;line-height:1.05}
+html[lang=en] .bound-book :is(.gallery-nav a,.folio-label,.field-title,.gallery-kicker,.studio-kicker,.result-cover h3,.book-footer a){font-family:"Yao Cormorant",Georgia,serif;letter-spacing:.035em;font-weight:650}
+html:has(body.bound-book){overflow:hidden}
+@media (min-width:761px) and (min-height:740px){
+ .bound-book #science:not([hidden]):has(#lab-simulation:not([hidden])){display:flex;flex-direction:column}
+ .bound-book #lab-simulation:not([hidden]){flex:1 0 auto;align-items:stretch}
+ .bound-book #lab-simulation .lab-control{display:grid;grid-template-columns:max-content 1fr;align-content:start;grid-template-rows:repeat(6,auto) minmax(0,1fr)}
+ .bound-book #lab-simulation .lab-control>:not(#sim-size):not(#run-sim){grid-column:1/-1}
+ .bound-book #lab-simulation #run-sim{justify-self:start}
+ .bound-book #lab-simulation #sim-size{justify-self:start}
+ .bound-book #lab-simulation .prob-object{margin-top:6px;align-self:end}
+ .bound-book #prob-cube{height:clamp(97px,18vh,178px)}
+ .bound-book #lab-simulation .simulation-plate{display:grid;grid-template-rows:auto minmax(220px,1fr) auto}
+ .bound-book #lab-simulation #sim-chart{height:100%;max-height:none;align-self:center}
+ .bound-book #reading .transition-view svg{height:clamp(140px,21vh,200px)}
+}
+.bound-book .gallery-room{position:relative}

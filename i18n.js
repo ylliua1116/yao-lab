@@ -239,7 +239,7 @@ const en={
 "每个点只翻一爻。可拖动旋转，点选卦象。":"Each point flips one line. Drag to rotate; select a point.",
 "缩小":"Zoom out","放大":"Zoom in","恢复缩放":"Reset zoom",
 "本次卦象":"Current hexagram",
-"铜钱掷得越多，比例会怎样？":"What happens as we throw more coins?",
+"铜钱掷得越多，比例会怎样？":"How Does Chance Settle?",
 "钱与爻":"Coins & lines","掷三枚铜钱，生成下一爻":"Toss three coins for the next line",
 "查看六条爻线":"Show the six lines","深读此卦":"Explore this reading","读卦札记 · 卦辞 · 变化轨迹 · 形式表达":"Notes · Source text · Path · Coordinates",
 "本卦至变卦的互动立体路径":"Interactive path from the primary to the changed hexagram",
@@ -250,6 +250,12 @@ const en={
 "前一页":"Previous page","后一页":"Next page","关闭":"Close",
 "国立中央图书馆藏 ·":"National Central Library ·","维基共享资源（公版扫描） ↗":"Wikimedia Commons (public-domain scan) ↗",
 };
+Object.assign(en,{
+ '问象笺':'Notes on the Oracle','AI 深读 ↗':'AI Reading ↗','研读本卦 ↗':'Read this cast ↗',
+ '问象笺 · AI 深读':'Notes on the Oracle · AI Reading','爻间 · 一卦一笺':'Yao Lab · Notes on the Oracle',
+ '本机 AI ↗':'On-device AI ↗','八态 · 三枚铜钱':'Eight States · Three Coins','按三钱和值筛选':'Filter by the sum of three coins',
+ '三枚铜钱八种组合的立方体':'Cube of eight possible outcomes from three coins'
+});
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='zh';try{lang=localStorage.getItem('yao-lab-lang')==='en'?'en':'zh'}catch{}
