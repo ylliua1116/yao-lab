@@ -1,0 +1,89 @@
+@font-face{font-family:"Yao Research Serif";src:url("assets/fonts/research-serif.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Yao Inscription";src:url("assets/fonts/research-inscription.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Yao Academic";src:url("assets/fonts/research-latin.woff2") format("woff2");font-weight:400;font-display:swap}
+html[lang^=zh] .bound-book{--research-text:"Yao Research Serif","Noto Serif CJK TC",serif;--research-heading:"Yao Inscription","Yao Ink","Yao Research Serif",serif;--folio-sans:var(--research-text)}
+html[lang=en] .bound-book{--research-text:"Yao Academic",Georgia,serif;--research-heading:"Yao Cormorant","Yao Academic",Georgia,serif}
+.bound-book #atlas,.bound-book #atlas :is(button,small,.forms-intro,.form-study,.form-card .form-notation){font-family:var(--research-text)}
+.bound-book :is(#atlas .room-heading h2,#atlas .form-name,#form-selection,#forms-geometry-stage strong,#reading #route-heading){font-family:var(--research-heading);font-weight:400}
+.bound-book #reading #route-heading{font-family:var(--research-heading);font-size:clamp(16px,1.55vw,26px);line-height:1.22;letter-spacing:.035em;color:#f3dfb0}
+html[lang=en] .bound-book #reading #route-heading{font-size:clamp(15px,1.5vw,22px);letter-spacing:.005em}
+.bound-book #atlas .atlas-folio-switch :is(strong,small),.bound-book #atlas #form-record :is(p,.research-record-title){font-family:var(--research-text)}
+.bound-book #atlas .atlas-folio-switch strong{font-weight:550}
+.bound-book #atlas .forms-intro p{line-height:1.48;font-size:clamp(12px,1.08vw,15px);max-width:75ch}
+.bound-book #atlas #forms-cards[data-lens=text] .form-card{border:1px solid #4d7261;border-radius:2px;background:#18372e;padding:0 0 4px;column-gap:6px}
+.bound-book #atlas #forms-cards[data-lens=text] .form-card[aria-pressed=true]{border-color:#e3b870;box-shadow:0 0 0 1px #c4a87733 inset;background:#2e4130}
+.bound-book #atlas #forms-cards[data-lens=text] .form-plate,.bound-book #atlas .research-plate-fallback{display:block;grid-column:1/-1;width:100%;height:clamp(79px,16.5dvh,209px);object-fit:cover;margin:0 0 4px;border-bottom:1px solid #b69a6255}
+.bound-book #atlas .form-name{font-size:clamp(21px,2.05vw,34px);line-height:1.14}
+.bound-book #atlas .form-notation{font-size:clamp(10px,1.05vw,15px);color:#d9caab;letter-spacing:0}
+.bound-book #atlas .form-notation>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bound-book #atlas .form-glyph{font-family:Georgia,serif;line-height:1.35;color:#a3c8b8}
+.bound-book #atlas #forms-layout[data-lens=geometry]{grid-template-columns:minmax(0,1.7fr) minmax(0,.85fr);gap:9px}
+#forms-geometry-stage{margin:0;grid-template-rows:auto auto minmax(0,1fr) auto;gap:0;border-color:#718572;background:radial-gradient(ellipse at 50% 52%,#244c42 0,#16372f 55%,#0e2622 93%);padding:8px 12px 7px}
+#forms-geometry-stage>div.research-figure-head{align-items:center;gap:8px}
+#forms-geometry-stage strong{font-size:clamp(20px,2vw,30px);line-height:1.16}
+#forms-geometry-stage .research-switch{display:flex;border-color:#6a806a;flex:none}
+#forms-geometry-stage .research-switch button{font-size:clamp(11px,.9vw,14px);min-height:28px;padding-inline:8px}
+#forms-geometry-stage .research-stage-labels{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-top:4px;color:#cbdbcc;font-size:clamp(11px,1.12vw,15px);line-height:1.2}
+#forms-geometry-stage[data-view=product] .research-stage-labels{visibility:hidden}
+#forms-cube{height:clamp(162px,31dvh,365px);min-height:0;touch-action:pan-y}
+#forms-axes{font-family:var(--research-text);font-size:12px;color:#b9d0be;line-height:1.35}
+.bound-book #atlas #forms-cards[data-lens=geometry] .form-card{grid-template-columns:auto minmax(0,1fr) auto;padding:3px 6px;background:#1b3a32}
+.bound-book #atlas #forms-cards[data-lens=geometry] .form-card[aria-pressed=true]{background:#3e4834;border-color:#cbb375}
+.bound-book #atlas #form-record{display:grid;gap:4px;line-height:1.45}
+.bound-book #atlas #form-record .research-record-title{font-size:clamp(13px,1.24vw,17px);line-height:1.3;font-weight:400;color:#e5d7b9}
+.research-moves{display:flex;flex-wrap:wrap;gap:3px 7px}
+.bound-book #atlas .research-move{border:1px solid #566e60;background:#254437;color:#d6e8d9;border-left:2px solid var(--axis);border-radius:2px;font-size:12px;line-height:1.23;padding:3px 6px}
+.bound-book #atlas .research-move:focus-visible{outline:2px solid #e6c486;outline-offset:2px}
+.research-proof{display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap}
+.research-proof .research-equation{font-family:"Yao Academic",Georgia,serif;font-size:clamp(17px,1.4vw,22px);letter-spacing:.025em;color:#efcf8e;white-space:nowrap;font-variant-numeric:lining-nums}
+.research-proof p{max-width:64ch;margin:0;font-size:clamp(12px,1.04vw,14px)}
+@media(min-width:961px) and (max-height:820px){.bound-book #atlas #forms-cards[data-lens=text] .form-plate,.bound-book #atlas .research-plate-fallback{height:clamp(61px,13.05dvh,105px)}#forms-cube{height:clamp(148px,25dvh,217px)}}
+@media(max-width:760px){
+ .bound-book #atlas #forms-layout[data-lens=geometry]{grid-template-columns:1fr}
+ .bound-book #atlas #forms-cards[data-lens=text] .form-plate,.bound-book #atlas .research-plate-fallback{height:clamp(63px,23vw,160px)}
+ #forms-geometry-stage{padding-inline:6px}
+ #forms-geometry-stage strong{font-size:clamp(16px,4.7vw,22px)}
+ .bound-book #atlas #forms-cards[data-lens=geometry] .form-card{min-height:40px}
+ .bound-book #atlas .form-notation{min-width:0;max-width:100%}
+ html[lang=en] .bound-book #atlas #forms-cards[data-lens=text] .form-notation>span{display:none}
+}
+#forms-geometry-stage{--research-canvas:clamp(170px,33dvh,390px)}
+#forms-cube{height:var(--research-canvas)}
+#forms-geometry-stage .research-stage-labels{width:min(100%,calc(var(--research-canvas) * 1.83));justify-self:center}
+.bound-book #atlas .research-proof{min-width:0}
+.bound-book #atlas .form-study>div{min-width:0}
+@media(min-width:961px) and (min-height:711px) and (max-height:820px){#forms-geometry-stage{--research-canvas:30dvh}}
+@media(min-width:961px) and (max-height:710px){#forms-geometry-stage{--research-canvas:clamp(148px,25dvh,200px)}}
+@media(max-width:760px){
+ .bound-book #atlas{overflow-x:hidden}
+ #forms-geometry-stage{--research-canvas:clamp(147px,43vw,255px)}
+ #forms-geometry-stage>.research-figure-head{flex-wrap:wrap}
+ .bound-book #atlas .forms-tools{min-width:0;width:100%;justify-content:space-between;gap:4px}
+ .bound-book #atlas .forms-tools :is(button,.quiet-btn){min-width:0;padding-inline:6px;font-size:12px}
+ .bound-book #atlas .form-pair{min-width:0;max-width:100%}
+ .bound-book #atlas :is(.form-study,.form-pair,.forms-intro)>*{min-width:0;max-width:100%}
+ .bound-book #atlas .atlas-folio-switch button>small{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:380px){
+ html[lang=en] .bound-book #atlas .room-heading h2{white-space:normal;font-size:25px;line-height:1.05}
+ html[lang=en] .bound-book #atlas .forms-tools .seg{min-width:0}
+ html[lang=en] .bound-book #atlas .forms-tools button{white-space:normal}
+}
+html[lang^=zh] .bound-book :is(.gallery-nav a,.gallery-room .gallery-kicker,.cast-form .field-title,#reading #result-number,.route-legend #route-fact,#reading .cast-lines-detail summary){font-family:var(--research-text);font-weight:400}
+html[lang^=zh] .bound-book #reading #result-name,
+html[lang^=zh] .bound-book #reading .result-changing>b,
+html[lang^=zh] .bound-book .gallery-room .room-heading h2{font-family:var(--research-heading)}
+html[lang=en] .bound-book :is(.gallery-nav a,.route-legend #route-fact,#reading .cast-lines-detail summary){font-family:var(--research-text)}
+@media(min-width:961px) and (max-height:710px){
+ .bound-book #atlas:has(#eight-forms:not([hidden])){padding-block:7px}
+ .bound-book #atlas:has(#eight-forms:not([hidden])) .room-heading h2{font-size:clamp(30px,5.9dvh,43px)}
+ .bound-book #atlas .forms-intro :is(.quiet-btn,.seg button){min-height:29px;padding-block:3px}
+ .bound-book #atlas .atlas-folio-switch button{padding-block:2px}
+ .bound-book #atlas #forms-cards[data-lens=text] .form-plate,.bound-book #atlas .research-plate-fallback{height:clamp(56px,11.3dvh,78px);margin-bottom:1px}
+ .bound-book #atlas #forms-cards[data-lens=text] .form-name{font-size:23px;line-height:1.08}
+ .bound-book #atlas #forms-cards[data-lens=text] .form-card{row-gap:0;padding-bottom:3px}
+ .bound-book #atlas .form-study{gap:5px}
+ .bound-book #atlas .form-study :is(a,button){min-height:28px;padding-block:3px}
+ .bound-book #atlas .form-study p{margin-block:1px}
+ .bound-book #atlas #form-record{gap:2px}
+}

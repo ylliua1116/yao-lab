@@ -16,17 +16,8 @@ const classicName=h=>T(names[h.num-1],window.YaoEnReading.hex(h.num));
 const han=n=>n<10?'〇一二三四五六七八九'[n]:(n>=20?'〇一二三四五六七八九'[Math.floor(n/10)]:'')+'十'+(n%10?'〇一二三四五六七八九'[n%10]:'');
 window.YaoForms=Object.freeze({ordinal:han,name:classicName});
 const obj=bits=>terms.find(t=>t[0]===bits);
-const paths=[
- ['M23 105Q32 48 91 28Q150 48 159 105','M36 105Q46 61 91 43Q136 61 146 105','M52 104Q65 73 91 59Q116 72 130 104','M18 106H165','M91 23v4','M67 47l-8 -9','M116 47l8 -9'],
- ['M20 75Q44 62 69 75T118 75T162 75','M26 89Q49 76 72 89T118 89T157 89','M35 101Q55 90 77 101T120 101T151 101','M112 62Q121 50 132 61','M132 61Q139 52 150 61'],
- ['M74 105Q45 88 76 63Q89 50 90 30Q114 50 109 70Q125 65 126 53Q151 94 111 105Z','M86 103Q75 88 99 75Q95 88 110 99','M64 45Q62 34 68 26'],
- ['M115 27L63 71H91L69 110L125 61H99Z','M35 48l20 11','M131 90l18 10','M131 42l21-12','M34 94l16-8'],
- ['M19 60H117Q143 60 141 42Q140 30 129 31','M28 75H152Q170 75 165 87Q161 96 150 95','M37 91H107Q125 91 121 103','M54 46H104','M54 103H88'],
- ['M19 66Q34 38 54 66T91 66T128 66T165 66','M22 83Q38 56 55 83T92 83T129 83T163 83','M32 101Q47 76 62 101T93 101T124 101T154 101'],
- ['M18 102L61 53L79 69L112 29L166 102Z','M42 103L80 70L113 103','M98 48L112 29L128 50L117 46L111 53L105 46Z','M29 112H154'],
- ['M21 70L91 40L164 70L91 103Z','M36 77L106 47M51 84L121 54M66 91L136 61M81 98L151 68','M37 63L106 96M52 56L121 89M67 49L136 82M82 43L151 76']
-];
-const picture=(i,show)=>'<svg viewBox="0 0 184 132" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">'+(show?'<path d="M56 50h56v56H56z M56 50l16-16h56v56l-16 16m0-56 16-16m-16 72h16v-16"/>':paths[i].map(d=>'<path d="'+d+'"/>').join(''))+'</g></svg>';
+const plateTitles=[['天光','Celestial Light'],['澤映','Still Waters'],['火勢','Rising Flame'],['雷雲','Thunderhead'],['風過','Wind Passage'],['水脈','Watercourse'],['山骨','Mountain Ridges'],['地紋','Relief Contours']];
+const picture=(i)=>'<img class="research-plate-fallback" src="assets/plates/plate-'+i+'.webp" alt="" loading="lazy">';
 let lens='text', part='upper', upper='000', lower='011', folio='graph', initialized='', castKey='', spatial=false;
 function folioUI(){
  $('#eight-forms').hidden=folio!=='forms';$('.atlas-grid').hidden=folio==='forms';
@@ -41,14 +32,39 @@ function formsUI(){
  for(const b of $$('[data-form-lens]')){b.setAttribute('aria-pressed',String(b.dataset.formLens===lens));b.textContent=b.dataset.formLens==='text'?T('經典物象','Classical Images'):T('三爻立體','Trigram Cube');}
  $('#forms-layout').dataset.lens=lens;
  $('#forms-geometry-stage').hidden=!geo;
- $('#forms-geometry-stage strong').textContent=T('三爻 · 八頂點','Three lines · Eight vertices');
- $('#forms-axes').innerHTML=['#f3cb81','#96d9c0','#e49a7f'].map((k,i)=>'<span><i style="--axis:'+k+'"></i>'+T(['初爻','二爻','三爻'][i],'Line '+(i+1))+'</span>').join('');
+ const stage=$('#forms-geometry-stage');
+ Object.assign(stage.dataset,{part,upper,lower});
+ stage.querySelector('strong').textContent=T('三爻 · 八頂點','Three Lines · Eight Vertices');
+ const [left,right]=stage.querySelectorAll('.research-stage-labels span');
+ left.textContent=T('下卦 · '+lowerForm[1], 'Lower · '+lowerForm[5]);
+ right.textContent=T('上卦 · '+upperForm[1], 'Upper · '+upperForm[5]);
+ stage.querySelector('[role=group]').setAttribute('aria-label',T('幾何視圖','Geometry view'));
+ for(const b of stage.querySelectorAll('[data-projection]')){
+  b.textContent=b.dataset.projection==='factors'?T('上下卦','Two factors'):T('六爻投影','Six-line projection');
+  b.setAttribute('aria-pressed',String(b.dataset.projection===stage.dataset.view));
+ }
+ const axis=['#eac787','#90d5bc','#d8947b'].map((k,i)=>'<span><i style="--axis:'+k+'"></i>'+T(['初爻','二爻','三爻'][i],'Line '+(i+1))+'</span>').join('');
+ $('#forms-axes').innerHTML=stage.dataset.view==='product'?T('六十四個狀態 · 一百九十二條單爻邊 · 淡線為背景，彩線連向六鄰','64 states · 192 one-line edges · Color highlights the six neighbors'):axis;
  $('#forms-cards').dataset.lens=lens;
- $('#forms-cards').innerHTML=terms.map((t,i)=>'<button class="form-card" type="button" data-trigram="'+t[0]+'" aria-pressed="'+(t[0]===current)+'">'+(geo?'':picture(i,false))+'<span class="form-glyph">'+t[2]+'</span><span class="form-name">'+T(t[1],t[5])+'</span><span class="form-notation">'+(geo?'':'<span>'+T(t[3],t[4])+' · </span>')+'<code class="plate-bits">'+t[0]+'</code></span></button>').join('');
+ $('#forms-cards').innerHTML=terms.map((t,i)=>'<button class="form-card" type="button" data-trigram="'+t[0]+'" aria-pressed="'+(t[0]===current)+'">'+(geo?'':picture(i))+'<span class="form-glyph">'+t[2]+'</span><span class="form-name">'+T(t[1],t[5])+'</span><span class="form-notation">'+(geo?'':'<span>'+T(plateTitles[i][0],plateTitles[i][1])+' · </span>')+'<code class="plate-bits">'+t[0]+'</code></span></button>').join('');
  $('#form-selection').textContent=T('上卦 · '+upperForm[1]+'／下卦 · '+lowerForm[1],upperForm[5]+' above / '+lowerForm[5]+' below');
  window.dispatchEvent(new CustomEvent('yao-forms-render'));
- const info=geo?[T('從「'+focus[1]+'」翻一爻','One flip from '+focus[5]),T('三爻由下往上：','Read the lines from bottom to top:')+' '+focus[0]+' · '+[0,1,2].map((k)=>{const b=focus[0].split('');b[k]=b[k]==='1'?'0':'1';return T(['初爻','二爻','三爻'][k],'Line '+(k+1))+' → '+T(obj(b.join(''))[1],obj(b.join(''))[5]);}).join('　'),T('兩個三爻立方體的笛卡兒積 Q₃ □ Q₃ = Q₆。變一爻只走一條邊，另一半保持不變。','Q₃ □ Q₃ = Q₆: a one-line flip follows one edge in one cube, keeping the other cube fixed.')]:[T(focus[1]+'為'+focus[3],focus[5]+' depicts '+focus[4]),T('三位記法 '+focus[0]+'，自初爻往上讀；陰為 0，陽為 1。','Read '+focus[0]+' from bottom to top: yin is 0 and yang is 1.')];
- $('#form-record').replaceChildren(...info.map((s,i)=>{const n=document.createElement(i?'p':'strong');n.textContent=s;return n;}));
+ const record=$('#form-record'), el=(tag,cls,val)=>{const n=document.createElement(tag);n.className=cls;n.textContent=val;return n;};
+ const title=el('strong','research-record-title',geo?T('從「'+focus[1]+'」翻一爻','One flip from '+focus[5]):T(focus[1]+'為'+focus[3],focus[5]+' depicts '+focus[4]));
+ const state=el('code','plate-bits research-state',focus[0]);title.append(' ',state);
+ record.replaceChildren(title);
+ if(geo){
+  const moves=el('div','research-moves','');
+  [0,1,2].forEach(k=>{const s=focus[0].split('');s[k]=s[k]==='1'?'0':'1';const t=obj(s.join(''));
+   const button=el('button','research-move',T(['初爻','二爻','三爻'][k],'Line '+(k+1))+' → '+T(t[1],t[5]));
+   button.type='button';button.style.setProperty('--axis',['#eac787','#90d5bc','#d8947b'][k]);
+   button.onclick=()=>{pick(part,t[0]);record.querySelectorAll('.research-move')[k]?.focus({preventScroll:true});};
+   moves.append(button);
+  });
+  const equation=el('div','research-proof','');
+  equation.append(el('span','research-equation','Q₃ □ Q₃ = Q₆'),el('p','',T('六爻圖是上下卦立方體圖的笛卡兒積。沿一條邊走，只改其中一爻；另一個立方體上的位置不動。','The six-line graph is the Cartesian product of the two trigram cubes. Along each edge, one line flips and the vertex in the other cube stays fixed.')));
+  record.append(moves,equation);
+ }else{record.append(el('p','',T('三位由初爻向上讀；陰為 0，陽為 1。','Read from the bottom line up: yin is 0; yang is 1.')));}
  $('#form-sources').innerHTML=geo?'<a href="#atlas" data-open-full-graph>'+T('看六爻空間 ↗','Explore Q₆ ↗')+'</a>':'<a target="_blank" rel="noopener" href="'+classics+'">'+T('核對《說卦》 ↗','Read the Shuo Gua ↗')+'</a><a target="_blank" rel="noopener" href="'+text+'">'+T('查通行本卦序 ↗','Check the received sequence ↗')+'</a>';
  $('#form-preview').textContent=T('讀第'+han(hex.num)+'卦 · '+classicName(hex)+' ↗','Read hexagram '+hex.num+' · '+classicName(hex)+' ↗');
  for(const k of ['upper','lower']){const n=$('#form-'+k);n.setAttribute('aria-pressed',String(k===part));n.textContent=k==='upper'?T('選上卦','Choose upper'):T('選下卦','Choose lower');}
@@ -57,7 +73,10 @@ $('#form-sources').addEventListener('click',e=>{if(!e.target.closest('[data-open
 for(const b of $$('[data-atlas-folio]'))b.onclick=()=>{folio=b.dataset.atlasFolio;folioUI();};
 for(const b of $$('[data-form-lens]'))b.onclick=()=>{lens=b.dataset.formLens;formsUI();};
 for(const k of ['upper','lower'])$('#form-'+k).onclick=()=>{part=k;formsUI();};
-$('#forms-cards').onclick=e=>{const pick=e.target.closest('[data-trigram]');if(!pick)return;const bits=pick.dataset.trigram;if(part==='upper')upper=bits;else lower=bits;formsUI();$('#forms-cards [data-trigram="'+bits+'"]').focus({preventScroll:true});};
+function pick(group,value){part=group;if(group==='upper')upper=value;else lower=value;formsUI();}
+$('#forms-cards').onclick=e=>{const card=e.target.closest('[data-trigram]');if(!card)return;const value=card.dataset.trigram;pick(part,value);$('#forms-cards [data-trigram="'+value+'"]').focus({preventScroll:true});};
+for(const button of $$('[data-projection]'))button.onclick=()=>{$('#forms-geometry-stage').dataset.view=button.dataset.projection;formsUI();};
+addEventListener('yao-pick-figure',e=>{pick(e.detail.group,e.detail.bits);});
 $('#form-preview').onclick=e=>{e.preventDefault();e.stopPropagation();C.preview(C.byBits.get(lower+upper).num);A.go('reading');};
 const panel=$('.transition-view'), route=$('#route-strip'), toggle=$('#route-view-toggle');
 function routeLabel(){panel.dataset.lens=spatial?'spatial':'score';toggle.setAttribute('aria-pressed',String(spatial));toggle.textContent=spatial?T('看爻線對讀','Read the lines'):T('看立體路徑','Show 3D path');$('#route-heading').textContent=T('從本卦到變卦','From cast to changed hexagram');}
