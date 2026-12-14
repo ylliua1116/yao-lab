@@ -21,15 +21,15 @@ const picture=(i)=>'<img class="research-plate-fallback" src="assets/plates/plat
 let lens='text', part='upper', upper='000', lower='011', folio='graph', initialized='', castKey='', spatial=false;
 function folioUI(){
  $('#eight-forms').hidden=folio!=='forms';$('.atlas-grid').hidden=folio==='forms';
- $$('[data-atlas-folio]').forEach(n=>{n.setAttribute('aria-pressed',String(n.dataset.atlasFolio===folio));const forms=n.dataset.atlasFolio==='forms';n.querySelector('strong').textContent=forms?T('八卦圖式','Eight Trigrams'):T('六十四卦','Sixty-four Hexagrams');n.querySelector('small').textContent=forms?T('看物象 · 拼上下卦','Read the images · pair trigrams'):T('查卦 · 觀六爻空間','Look up a hexagram · explore Q₆');});
+ $$('[data-atlas-folio]').forEach(n=>{n.setAttribute('aria-pressed',String(n.dataset.atlasFolio===folio));const forms=n.dataset.atlasFolio==='forms';n.querySelector('strong').textContent=forms?T('八卦圖式','Eight Trigrams'):T('六十四卦','Sixty-four Hexagrams');n.querySelector('small').textContent=forms?T('看物象 · 拼上下卦','Read the images · pair trigrams'):T('查卦 · 观六爻空间','Look up a hexagram · explore Q₆');});
  if(folio==='forms'){const h=C.getCurrent().primary; if(initialized!==h.bits){initialized=h.bits;lower=h.bits.slice(0,3);upper=h.bits.slice(3);} formsUI();}
  if(!$('#atlas').hidden)dispatchEvent(new CustomEvent('yao-atlas-folio'));
 }
 function formsUI(){
  const geo=lens==='geometry', current=part==='upper'?upper:lower;
  const upperForm=obj(upper), lowerForm=obj(lower), hex=C.byBits.get(lower+upper), focus=obj(current);
- $('#forms-explainer').textContent=geo?T('先在兩座立方體選上下卦。點「合成六爻」，看兩組三位坐標如何組成一個六爻狀態。','Choose a vertex in each cube. Compose the hexagram to see how the two three-bit coordinates form one six-line state.'):T('依《說卦》觀天、澤、火、雷、風、水、山、地。上下各取一卦，便成一個六爻卦。','Read the eight images in the Shuo Gua. Choose a lower and an upper trigram to make a hexagram.');
- for(const b of $$('[data-form-lens]')){b.setAttribute('aria-pressed',String(b.dataset.formLens===lens));b.textContent=b.dataset.formLens==='text'?T('經典物象','Classical Images'):T('三爻立體','Trigram Cube');}
+ $('#forms-explainer').textContent=geo?T('先在两座立方体选上下卦。点「合成六爻」，看两组三位坐标如何组成一个六爻状态。','Choose a vertex in each cube. Compose the hexagram to see how the two three-bit coordinates form one six-line state.'):T('依《说卦》观天、泽、火、雷、风、水、山、地。上下各取一卦，便成一个六爻卦。','Read the eight images in the Shuo Gua. Choose a lower and an upper trigram to make a hexagram.');
+ for(const b of $$('[data-form-lens]')){b.setAttribute('aria-pressed',String(b.dataset.formLens===lens));b.textContent=b.dataset.formLens==='text'?T('经典物象','Classical Images'):T('三爻立体','Trigram Cube');}
  $('#forms-layout').dataset.lens=lens;
  $('#forms-geometry-stage').hidden=!geo;
  const stage=$('#forms-geometry-stage');
@@ -38,13 +38,13 @@ function formsUI(){
  const [left,right]=stage.querySelectorAll('.research-stage-labels span');
  left.textContent=T('下卦 · '+lowerForm[1], 'Lower · '+lowerForm[5]);
  right.textContent=T('上卦 · '+upperForm[1], 'Upper · '+upperForm[5]);
- stage.querySelector('[role=group]').setAttribute('aria-label',T('幾何視圖','Geometry view'));
+ stage.querySelector('[role=group]').setAttribute('aria-label',T('几何视图','Geometry view'));
  for(const b of stage.querySelectorAll('[data-projection]')){
-  b.textContent=b.dataset.projection==='factors'?T('展開上下卦','Separate the trigrams'):T('合成六爻','Compose the hexagram');
+  b.textContent=b.dataset.projection==='factors'?T('展开上下卦','Separate the trigrams'):T('合成六爻','Compose the hexagram');
   b.setAttribute('aria-pressed',String(b.dataset.projection===stage.dataset.view));
  }
  const axis=['#eac787','#90d5bc','#d8947b'].map((k,i)=>'<span><i style="--axis:'+k+'"></i>'+T(['初爻','二爻','三爻'][i],'Line '+(i+1))+'</span>').join('');
- $('#forms-axes').innerHTML=stage.dataset.view==='product'?T('六十四個狀態 · 一百九十二條單爻邊 · 淡線為背景，彩線連向六鄰','64 states · 192 one-line edges · Color highlights the six neighbors'):axis;
+ $('#forms-axes').innerHTML=stage.dataset.view==='product'?T('六十四个状态 · 一百九十二条单爻边 · 淡线为背景，彩线连向六邻','64 states · 192 one-line edges · Color highlights the six neighbors'):axis;
  $('#forms-cards').dataset.lens=lens;
  $('#forms-cards').innerHTML=terms.map((t,i)=>'<button class="form-card" type="button" data-trigram="'+t[0]+'" aria-pressed="'+(t[0]===current)+'">'+(geo?'':picture(i))+'<span class="form-glyph">'+t[2]+'</span><span class="form-name">'+T(t[1],t[5])+'</span><span class="form-notation">'+(geo?'':'<span>'+T(plateTitles[i][0],plateTitles[i][1])+' · </span>')+'<code class="plate-bits">'+t[0]+'</code></span></button>').join('');
  $('#form-selection').textContent=T('上卦 · '+upperForm[1]+'／下卦 · '+lowerForm[1],upperForm[5]+' above / '+lowerForm[5]+' below');
@@ -62,12 +62,12 @@ function formsUI(){
    moves.append(button);
   });
   const equation=el('div','research-proof','');
-  equation.append(el('span','research-equation','Q₃ □ Q₃ = Q₆'),el('p','',T('六爻圖是上下卦立方體圖的笛卡兒積。沿一條邊走，只改其中一爻；另一個立方體上的位置不動。','The six-line graph is the Cartesian product of the two trigram cubes. Along each edge, one line flips and the vertex in the other cube stays fixed.')));
+  equation.append(el('span','research-equation','Q₃ □ Q₃ = Q₆'),el('p','',T('六爻图是上下卦立方体图的笛卡儿积。沿一条边走，只改其中一爻；另一个立方体上的位置不动。','The six-line graph is the Cartesian product of the two trigram cubes. Along each edge, one line flips and the vertex in the other cube stays fixed.')));
   record.append(moves,equation);
- }else{record.append(el('p','',T('三位由初爻向上讀；陰為 0，陽為 1。','Read from the bottom line up: yin is 0; yang is 1.')));}
- $('#form-sources').innerHTML=geo?'<a href="#atlas" data-open-full-graph>'+T('看六爻空間 ↗','Explore Q₆ ↗')+'</a>':'<a target="_blank" rel="noopener" href="'+classics+'">'+T('核對《說卦》 ↗','Read the Shuo Gua ↗')+'</a><a target="_blank" rel="noopener" href="'+text+'">'+T('查通行本卦序 ↗','Check the received sequence ↗')+'</a>';
- $('#form-preview').textContent=T('讀第'+han(hex.num)+'卦 · '+classicName(hex)+' ↗','Read hexagram '+hex.num+' · '+classicName(hex)+' ↗');
- for(const k of ['upper','lower']){const n=$('#form-'+k);n.setAttribute('aria-pressed',String(k===part));n.textContent=k==='upper'?T('選上卦','Choose upper'):T('選下卦','Choose lower');}
+ }else{record.append(el('p','',T('三位由初爻向上读；阴为 0，阳为 1。','Read from the bottom line up: yin is 0; yang is 1.')));}
+ $('#form-sources').innerHTML=geo?'<a href="#atlas" data-open-full-graph>'+T('看六爻空间 ↗','Explore Q₆ ↗')+'</a>':'<a target="_blank" rel="noopener" href="'+classics+'">'+T('核对《说卦》 ↗','Read the Shuo Gua ↗')+'</a><a target="_blank" rel="noopener" href="'+text+'">'+T('查通行本卦序 ↗','Check the received sequence ↗')+'</a>';
+ $('#form-preview').textContent=T('读第'+han(hex.num)+'卦 · '+classicName(hex)+' ↗','Read hexagram '+hex.num+' · '+classicName(hex)+' ↗');
+ for(const k of ['upper','lower']){const n=$('#form-'+k);n.setAttribute('aria-pressed',String(k===part));n.textContent=k==='upper'?T('选上卦','Choose upper'):T('选下卦','Choose lower');}
 }
 $('#form-sources').addEventListener('click',e=>{if(!e.target.closest('[data-open-full-graph]'))return;e.preventDefault();folio='graph';folioUI();$('[data-geom="projection"]').click();$('[data-atlas-folio="graph"]').focus({preventScroll:true});});
 for(const b of $$('[data-atlas-folio]'))b.onclick=()=>{folio=b.dataset.atlasFolio;folioUI();};
@@ -79,13 +79,13 @@ for(const button of $$('[data-projection]'))button.onclick=()=>{$('#forms-geomet
 addEventListener('yao-pick-figure',e=>{pick(e.detail.group,e.detail.bits);});
 $('#form-preview').onclick=e=>{e.preventDefault();e.stopPropagation();C.preview(C.byBits.get(lower+upper).num);A.go('reading');};
 const panel=$('.transition-view'), route=$('#route-strip'), toggle=$('#route-view-toggle');
-function routeLabel(){panel.dataset.lens=spatial?'spatial':'score';toggle.setAttribute('aria-pressed',String(spatial));toggle.textContent=spatial?T('看爻線對讀','Read the lines'):T('看立體路徑','Show 3D path');$('#route-heading').textContent=T('從本卦到變卦','From cast to changed hexagram');}
+function routeLabel(){panel.dataset.lens=spatial?'spatial':'score';toggle.setAttribute('aria-pressed',String(spatial));toggle.textContent=spatial?T('看爻线对读','Read the lines'):T('看立体路径','Show 3D path');$('#route-heading').textContent=T('從本卦到變卦','From cast to changed hexagram');}
 function routeScore(){
  const c=C.getCurrent(), h=c.primary, changed=c.transformed, n=b=>String(b);
  const tr=G.transitions(h.bits,changed.bits);
  const at=tr.route[Number($('#result-motion').dataset.step)||0]||h.bits;
  const ends=[h.bits,changed.bits];
- const lhs=T('本卦','Cast'), rhs=T('變卦','Changed');
+ const lhs=T('本卦','Cast'), rhs=T('变卦','Changed');
  let out='<text class="route-static-title" x="80" y="16" text-anchor="middle">'+lhs+'</text><text class="route-static-title" x="200" y="16" text-anchor="middle">'+rhs+'</text>';
  for(let i=5;i>=0;i--){const y=33+(5-i)*17,d=h.bits[i]!==changed.bits[i];out+='<text class="route-static-n" x="26" y="'+(y+4)+'">'+n(i+1)+'</text>';if(d)out+='<path d="M118 '+y+' H162" stroke="'+(at[i]!==h.bits[i]?'#f3d095':'#ab8060')+'" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="140" cy="'+y+'" r="3" fill="'+(at[i]!==h.bits[i]?'#f3d095':'#bc674f')+'"/>';ends.forEach((s,j)=>{const start=j?168:47;out+= '<path d="M'+start+' '+y+' h'+(s[i]==='1'?'64':'26 m12 0 h26')+'" fill="none" stroke="'+(d?'#e8b97f':'#92baab')+'" stroke-width="4" stroke-linecap="round"/>';});}
  if(route.innerHTML!==out)route.innerHTML=out;
@@ -93,13 +93,13 @@ function routeScore(){
 function readingUI(){
  const c=C.getCurrent(),h=c.primary,t=c.transformed,key=h.bits+'|'+t.bits;
  if(key!==castKey){castKey=key;spatial=false;}
- const number=$('#result-number');number.textContent=T('第'+han(h.num)+'卦'+(c.preview?' · 試讀':''),'HEXAGRAM '+h.num+(c.preview?' · SAMPLE':' · YOUR CAST'));
+ const number=$('#result-number');number.textContent=T('第'+han(h.num)+'卦'+(c.preview?' · 试读':''),'HEXAGRAM '+h.num+(c.preview?' · SAMPLE':' · YOUR CAST'));
  $('#result-name').textContent=classicName(h);
  $('#result-pair').textContent=(en()?T('',obj(h.bits.slice(3))[5]+' above · '+obj(h.bits.slice(0,3))[5]+' below'):obj(h.bits.slice(3))[3]+obj(h.bits.slice(0,3))[3]+classicName(h));
  const change=$('#result-changing'), label=document.createElement('span'), name=document.createElement('b');
- label.textContent=h.num===t.num?T('六爻皆靜','Still lines'):T('變卦','Changed');name.textContent=h.num===t.num?'—':classicName(t);change.replaceChildren(label,name);
+ label.textContent=h.num===t.num?T('六爻皆静','Still lines'):T('变卦','Changed');name.textContent=h.num===t.num?'—':classicName(t);change.replaceChildren(label,name);
  $('#open-folio-notes .result-ai-title').textContent=T('問象箋','The Reading Desk');
- $('#open-folio-notes .result-ai-label').textContent=T('AI 深讀 ↗','AI reading');
+ $('#open-folio-notes .result-ai-label').textContent=T('AI 深读 ↗','AI reading');
  routeLabel();routeScore();
 }
 toggle.onclick=()=>{spatial=!spatial;routeLabel();};

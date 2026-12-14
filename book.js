@@ -26,7 +26,7 @@ function reading(){
  shell.classList.remove('book-vertical');
  const on=!tools.hidden&&vertical;
  body.dataset.ink=String(on);
- mode.textContent=vertical?'橫排校讀':'展讀墨跡';
+ mode.textContent=vertical?'横排校读':'展开卷轴';
  mode.setAttribute('aria-pressed',String(vertical));
  $('#scroll-hint').textContent=on?'自右而左 · 朱點為動爻':'《周易》· 卦辭與爻辭';
  body.querySelector('.ink-scroll')?.remove();
@@ -44,7 +44,7 @@ function reading(){
  for(const line of lines)add(line.querySelector('p').textContent.trim(),line.classList.contains('active')?'ink-moving':'');
  const seal=document.createElement('span');seal.className='ink-seal';seal.textContent='爻間';seal.setAttribute('aria-hidden','true');sheet.append(seal);
  const footer=document.createElement('figcaption');
- const source=body.querySelector('.source-note');if(source){const a=source.querySelector('a');if(a){const link=a.cloneNode();link.textContent='查原字與底本 ↗';footer.append(link,' · 卷軸統一字形，橫排保留原轉錄。');}}
+ const source=body.querySelector('.source-note');if(source){const a=source.querySelector('a');if(a){const link=a.cloneNode();link.textContent='查原字与底本 ↗';footer.append(link,' · 卷轴统一为繁体，切换到校读可查看原转录。');}}
  const roll=document.createElement('button');roll.type='button';roll.className='ink-roll';roll.setAttribute('aria-controls','yao-ink-sheet');sheet.id='yao-ink-sheet';sheet.tabIndex=0;
  const cradle=document.createElement('div');cradle.className='scroll-cradle';cradle.append(sheet);
  for(const side of ['left','right']){
@@ -67,7 +67,7 @@ function reading(){
  const transcript=document.createElement('section');transcript.className='ink-transcript';
  transcript.setAttribute('aria-label','卷下原文');
  const heading=document.createElement('h4');heading.className='ink-transcript-title';heading.textContent='原文';
- const subtitle=document.createElement('span');subtitle.className='ink-transcript-note';subtitle.textContent='《周易》· 繁體橫排';
+ const subtitle=document.createElement('span');subtitle.className='ink-transcript-note';subtitle.textContent='《周易》· 繁体横排';
  const head=document.createElement('header');head.append(heading,subtitle);
  const group=document.createElement('dl');group.className='ink-transcript-lines';
  const write=(label,value,changed=false,judgment=false)=>{

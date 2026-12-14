@@ -100,7 +100,7 @@ function printGraph(){print.innerHTML=G.graph(sy,sp,'111000','111001',{w:320,h:1
 A.interactiveScene(print,320,172,(x,y)=>{sy+=x;sp=Math.max(-1.35,Math.min(1.35,sp+y));printGraph();});
 printGraph();
 const sourceMotion=$('#source-motion');let sourceA=0,sourceT=0,sourceRuns=!reduce.matches;
-function sourceLabels(){sourceMotion.setAttribute('aria-pressed',String(!sourceRuns));sourceMotion.textContent=sourceRuns?T('暫停轉動','Pause rotation'):T('繼續轉動','Resume rotation');}
+function sourceLabels(){sourceMotion.setAttribute('aria-pressed',String(!sourceRuns));sourceMotion.textContent=sourceRuns?T('暂停转动','Pause rotation'):T('继续转动','Resume rotation');}
 function wakeSource(){if(!sourceA&&sourceRuns&&!document.hidden&&!$('#methods').hidden)sourceA=requestAnimationFrame(spinSource);}
 function spinSource(t){sourceA=0;if(!sourceRuns||document.hidden||$('#methods').hidden){sourceT=0;return;}
  if(!sourceT||t-sourceT>50){const dt=sourceT?Math.min(70,t-sourceT):16;sourceT=t;if(print.dataset.holding!=='true'){sy+=dt*.00034;printGraph();}}

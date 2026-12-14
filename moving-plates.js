@@ -173,7 +173,7 @@ function tick(now){
 function schedule(){if(!raf&&live&&visible())raf=requestAnimationFrame(tick);}
 function labels(){
  control.setAttribute('aria-pressed',String(!live));
- control.textContent=live?T('暫停圖景','Pause scenes'):T('播放圖景','Play scenes');
+ control.textContent=live?T('暂停图景','Pause scenes'):T('播放图景','Play scenes');
 }
 function mount(){
  const geom=root.dataset.lens==='geometry';

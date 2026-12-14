@@ -9,7 +9,7 @@ with sync_playwright() as p:
   errors=[];q.on('pageerror',lambda e:errors.append(str(e)))
   q.goto(url);q.evaluate('document.fonts.ready')
   figures=q.locator('.home-numbers dt'); expect(figures).to_have_text(['64','192','6'])
-  expect(q.locator('.home-numbers dd')).to_have_text(['卦象','單爻連邊','每卦的鄰卦'])
+  expect(q.locator('.home-numbers dd')).to_have_text(['卦象','单爻连边','每卦的邻卦'])
   s=q.context.new_cdp_session(q);s.send('DOM.enable');s.send('CSS.enable')
   def check(sel,face,chinese=False):
    root=s.send('DOM.getDocument')['root']['nodeId']
@@ -40,17 +40,17 @@ with sync_playwright() as p:
   q.evaluate('document.fonts.ready');check(sel,'Yao Inscription',True)
   q.evaluate("YaoAtelier.go('methods')")
   sel='#methods .source-spread article:nth-child(2) p:nth-of-type(2)'
-  expect(q.locator(sel)).to_contain_text('矩陣對照')
+  expect(q.locator(sel)).to_contain_text('矩阵对照')
   q.evaluate('document.fonts.ready');check(sel,'Yao Margin',True)
   sel='#methods .source-spread article:nth-child(3) a'
-  expect(q.locator(sel)).to_contain_text('查看製作記錄')
+  expect(q.locator(sel)).to_contain_text('查看制作记录')
   check(sel,'Yao Margin',True)
   q.locator('[data-lang=en]').click()
   expect(q.locator(sel)).to_contain_text('View project credits')
   expect(q.locator('.home-numbers dd')).to_have_text(['hexagrams','single-line edges','neighbors each'])
   expect(figures).to_have_text(['64','192','6'])
   q.locator('[data-lang=zh]').click()
-  expect(q.locator(sel)).to_contain_text('查看製作記錄')
+  expect(q.locator(sel)).to_contain_text('查看制作记录')
   assert not errors,errors
   q.close()
  print('PASS: actual rendered face for all named labels and custom numbers, zh/EN switch, 3 viewport widths')

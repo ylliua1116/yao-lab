@@ -39,3 +39,8 @@ html[lang^=zh] .bound-book :is(#result-body .result-block p,#result-body .result
 @media(max-width:640px){
  html[lang^=zh] .bound-book #top .book-cover .home-numbers dt{font-size:clamp(26px,7vw,39px)}
 }
+
+/* The chapter inscription is all brush, including traditional 見. */
+html[lang^=zh] .bound-book #reading-wait h3{
+ font-family:var(--yao-title);font-weight:400;font-synthesis:none;
+}

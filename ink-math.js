@@ -9,7 +9,7 @@ const created=(tag,text)=>{const n=document.createElement(tag);n.textContent=tex
 let k=2, origin='', target='', currentKey='', yaw=.54,pitch=.31,on=!reduce.matches,rf=0,last=0,all=[],route=[];
 function routeFacts(){
  const c=Core.getCurrent(),dist=G.transitions(c.primary.bits,c.transformed.bits).dims.length;
- $('#route-fact').textContent=T('相差 '+dist+' 爻 · '+G.factorial(dist)+' 條最短路','H = '+dist+' · '+G.factorial(dist)+(dist===1?' shortest path':' shortest paths'));
+ $('#route-fact').textContent=T('相差 '+dist+' 爻 · '+G.factorial(dist)+' 条最短路','H = '+dist+' · '+G.factorial(dist)+(dist===1?' shortest path':' shortest paths'));
 }
 function fromCast(){
  const c=Core.getCurrent(),a=c.primary.bits,b=c.transformed.bits,key=a+'|'+b+'|'+c.preview;
@@ -35,7 +35,7 @@ function updateTarget(){
 function feedback(){
  route=G.orderedRoute(origin,target,order.value==='desc');
  $('#distance-caption').textContent=hex(origin)+' '+origin+' → '+hex(target)+' '+target;
- $('#distance-count').textContent=T('此層 '+all[k].length+' 卦 · 最短 '+k+' 步 · '+G.factorial(k)+' 種走法','Shell: '+all[k].length+' hexagrams · '+k+' steps · '+G.factorial(k)+' shortest paths');
+ $('#distance-count').textContent=T('此层 '+all[k].length+' 卦 · 最短 '+k+' 步 · '+G.factorial(k)+' 种走法','Shell: '+all[k].length+' hexagrams · '+k+' steps · '+G.factorial(k)+' shortest paths');
  const path=$('#distance-path');path.replaceChildren();
  route.forEach((bits,i)=>{
   if(i){
@@ -53,7 +53,7 @@ function frame(t){
  if(t-last>=50){if(scene.dataset.holding!=='true'){yaw+=Math.min(t-last,70)*.00024;draw();}last=t;}
  request();
 }
-function motionLabel(){motion.textContent=on?T('暫停轉動','Pause rotation'):T('繼續轉動','Resume rotation');motion.setAttribute('aria-pressed',String(!on));}
+function motionLabel(){motion.textContent=on?T('暂停转动','Pause rotation'):T('继续转动','Resume rotation');motion.setAttribute('aria-pressed',String(!on));}
 motion.onclick=()=>{on=!on;if(!on&&rf){cancelAnimationFrame(rf);rf=0;}motionLabel();request();};
 reduce.addEventListener('change',()=>{if(reduce.matches&&on)motion.click();});
 picker.addEventListener('click',e=>{const n=e.target.closest('[data-shell]');if(!n)return;k=Number(n.dataset.shell);target=all[k][0];updateTarget();});
