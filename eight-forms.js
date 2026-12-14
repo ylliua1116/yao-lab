@@ -100,7 +100,6 @@ function readingUI(){
  label.textContent=h.num===t.num?T('六爻皆靜','Still lines'):T('變卦','Changed');name.textContent=h.num===t.num?'—':classicName(t);change.replaceChildren(label,name);
  $('#open-folio-notes .result-ai-title').textContent=T('問象箋','The Reading Desk');
  $('#open-folio-notes .result-ai-label').textContent=T('AI 深讀 ↗','AI reading');
- ['六十四','一百九十二','六'].forEach((n,i)=>$$('.home-numbers dt')[i].textContent=T(n,['64','192','6'][i]));
  routeLabel();routeScore();
 }
 toggle.onclick=()=>{spatial=!spatial;routeLabel();};

@@ -138,7 +138,7 @@ function select(s,focusSelector){
 function renderAtlas(){
  if(room!=='atlas')return;
  atlas.toggleAttribute('hidden',geom!=='projection');$('#atlas-matrix').hidden=geom!=='matrix';
- $('#atlas-caption').textContent=geom==='projection'?(graphMode==='focus'?T('亮線指向六鄰 · 拖動旋轉 · ＋／− 縮放','Bright edges lead to six neighbors · drag to rotate · +/− to zoom'):T('六十四個狀態 · 一百九十二條單爻邊 · ＋／− 縮放','64 states · 192 one-bit edges · +/− to zoom')):T('上卦为行，下卦为列。朱底是当前卦，细框是它的六邻。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
+ $('#atlas-caption').textContent=geom==='projection'?(graphMode==='focus'?T('亮線指向六鄰 · 拖動旋轉 · ＋／− 縮放','Bright edges lead to six neighbors · drag to rotate · +/− to zoom'):T('六十四個狀態 · 一百九十二條單爻邊 · ＋／− 縮放','64 states · 192 one-bit edges · +/− to zoom')):T('上卦為行，下卦為列。朱底是當前卦，細框是它的六鄰。','Rows: upper trigram. Columns: lower. The six neighbors are outlined.');
  for(const b of $$('[data-geom]')){
   b.setAttribute('aria-pressed',String(b.dataset.geom===geom));
   b.textContent=b.dataset.geom==='projection'?T('立體投影','3D projection'):T('查六十四卦','Browse the 64 hexagrams');

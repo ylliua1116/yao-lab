@@ -25,5 +25,17 @@ html[lang^=zh] .bound-book .ink-sheet :is(.ink-column,.ink-title,.ink-title h4){
 .bound-book .ink-transcript-marker{color:#f2c19a;font-size:.7em;border:1px solid #b77660;border-radius:2px;padding:0 2px}
 @media(max-width:760px){html[lang^=zh] .bound-book .gallery-nav a{font-size:clamp(16px,4.1vw,21px)}}
 @media(max-width:620px){.bound-book .ink-transcript-lines{grid-template-columns:minmax(0,1fr)}.bound-book .ink-transcript .ink-transcript-lines>div{gap:7px}}
-/* Supply the traditional character dropped from the earlier title subset. */
-@font-face{font-family:"Yao Inscription";src:url("assets/fonts/ink-title-extra.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+6578}
+/* Extended coverage from the same faces. */
+@font-face{font-family:"Yao Inscription";src:url("assets/fonts/ink-title-extra.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+50B3,U+53C3,U+5EA7,U+63DB,U+6578,U+6703,U+6A19,U+6A5F,U+6A6B,U+6B0A,U+700F,U+7515,U+7570,U+7576,U+78BC,U+7D30,U+7D44,U+7D66,U+7D71,U+8449,U+88E1,U+88FD,U+898F,U+89BD,U+8A2D,U+8DE1,U+8ECC,U+8EF8,U+9084,U+9285,U+9663}
+@font-face{font-family:"Yao Margin";src:url("assets/fonts/ink-pen-extra.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+50B3,U+53C3,U+5EA7,U+63DB,U+6578,U+6703,U+6A19,U+6B0A,U+700F,U+7570,U+7576,U+78BC,U+7D30,U+7D44,U+7D66,U+8449,U+88E1,U+88FD,U+898F,U+89BD,U+8A2D,U+8ECC,U+9084,U+9285,U+9663}
+@font-face{font-family:"Yao Ink Figures";src:url("assets/fonts/ink-figures.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0031-0032,U+0034,U+0036,U+0039}
+html[lang^=zh] .bound-book #top .book-cover .home-numbers dt{
+ font-family:"Yao Ink Figures",var(--yao-title);font-variant-numeric:normal;
+ font-size:clamp(31px,3.6vw,56px);font-weight:400;letter-spacing:.045em;line-height:1.04;
+}
+.bound-book #top .book-cover .home-numbers{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[lang^=zh] .bound-book #top .book-cover .home-numbers dd{white-space:normal}
+html[lang^=zh] .bound-book :is(#result-body .result-block p,#result-body .result-highlight,.source-spread .inline-link,#atlas .atlas-caption){font-family:var(--yao-pen);font-synthesis:none}
+@media(max-width:640px){
+ html[lang^=zh] .bound-book #top .book-cover .home-numbers dt{font-size:clamp(26px,7vw,39px)}
+}
