@@ -19,7 +19,7 @@ with sync_playwright() as p:
  info.click();expect(info).to_have_attribute('aria-pressed','true')
  start=sampled(plate);q.wait_for_timeout(250);assert sampled(plate)==start,'pause did not hold'
  q.locator('[data-form-lens=geometry]').click()
- plate=cards.nth(2); start=sampled(plate)
+ plate=q.locator("#forms-cube"); start=sampled(plate)
  box=plate.bounding_box();x=box['x']+box['width']/2;y=box['y']+box['height']/2
  selected=q.locator('.form-card[aria-pressed=true]').get_attribute('data-trigram')
  q.mouse.move(x-18,y);q.mouse.down();q.mouse.move(x+68,y+19,steps=8);q.mouse.up()
