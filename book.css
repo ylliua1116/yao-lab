@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 Yuli Liu — YAO LAB. See LICENSE and NOTICE. */
-@font-face{font-family:"Yao Brush";src:url("assets/fonts/yao-brush.ttf?v=6") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Yao Brush";src:url("assets/fonts/yao-brush.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 .bound-book{
  --book-desk:#ded9cc;--book-paper:#f4efe1;--book-rim:#c7b99e;--book-ink:#2c3d33;
  --book-red:#9b4836;--book-cloth:#263b35;--book-brush:"Yao Brush",var(--scroll-kai);

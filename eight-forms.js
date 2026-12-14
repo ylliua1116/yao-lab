@@ -12,7 +12,7 @@ const terms=[
  ['001','艮','☶','山','Mountain','Gen'],['000','坤','☷','地','Earth','Kun']
 ];
 const names=[...('乾 坤 屯 蒙 需 訟 師 比 小畜 履 泰 否 同人 大有 謙 豫 隨 蠱 臨 觀 噬嗑 賁 剝 復 无妄 大畜 頤 大過 坎 離 咸 恆 遯 大壯 晉 明夷 家人 睽 蹇 解 損 益 夬 姤 萃 升 困 井 革 鼎 震 艮 漸 歸妹 豐 旅 巽 兌 渙 節 中孚 小過 既濟 未濟'.split(' '))];
-const classicName=h=>T(names[h.num-1],window.YaoEnReading.hex(h.num));
+const classicName=h=>T(names[h.num-1],window.YaoEnReading.r(h.num).name);
 const han=n=>n<10?'〇一二三四五六七八九'[n]:(n>=20?'〇一二三四五六七八九'[Math.floor(n/10)]:'')+'十'+(n%10?'〇一二三四五六七八九'[n%10]:'');
 window.YaoForms=Object.freeze({ordinal:han,name:classicName});
 const obj=bits=>terms.find(t=>t[0]===bits);
@@ -28,7 +28,7 @@ function folioUI(){
 function formsUI(){
  const geo=lens==='geometry', current=part==='upper'?upper:lower;
  const upperForm=obj(upper), lowerForm=obj(lower), hex=C.byBits.get(lower+upper), focus=obj(current);
- $('#forms-explainer').textContent=geo?T('三爻落在立方體的八個頂點。每條邊翻一爻；上下兩個立方體的頂點配對，構成六爻狀態。','Three lines give eight vertices of a cube. Each edge flips one line. Pair a vertex from each of two cubes to form a hexagram.'):T('依《說卦》觀天、澤、火、雷、風、水、山、地。上下各取一卦，便成一個六爻卦。','Read the eight images in the Shuo Gua. Choose a lower and an upper trigram to make a hexagram.');
+ $('#forms-explainer').textContent=geo?T('先在兩座立方體選上下卦。點「合成六爻」，看兩組三位坐標如何組成一個六爻狀態。','Choose a vertex in each cube. Compose the hexagram to see how the two three-bit coordinates form one six-line state.'):T('依《說卦》觀天、澤、火、雷、風、水、山、地。上下各取一卦，便成一個六爻卦。','Read the eight images in the Shuo Gua. Choose a lower and an upper trigram to make a hexagram.');
  for(const b of $$('[data-form-lens]')){b.setAttribute('aria-pressed',String(b.dataset.formLens===lens));b.textContent=b.dataset.formLens==='text'?T('經典物象','Classical Images'):T('三爻立體','Trigram Cube');}
  $('#forms-layout').dataset.lens=lens;
  $('#forms-geometry-stage').hidden=!geo;
@@ -40,7 +40,7 @@ function formsUI(){
  right.textContent=T('上卦 · '+upperForm[1], 'Upper · '+upperForm[5]);
  stage.querySelector('[role=group]').setAttribute('aria-label',T('幾何視圖','Geometry view'));
  for(const b of stage.querySelectorAll('[data-projection]')){
-  b.textContent=b.dataset.projection==='factors'?T('上下卦','Two factors'):T('六爻投影','Six-line projection');
+  b.textContent=b.dataset.projection==='factors'?T('展開上下卦','Separate the trigrams'):T('合成六爻','Compose the hexagram');
   b.setAttribute('aria-pressed',String(b.dataset.projection===stage.dataset.view));
  }
  const axis=['#eac787','#90d5bc','#d8947b'].map((k,i)=>'<span><i style="--axis:'+k+'"></i>'+T(['初爻','二爻','三爻'][i],'Line '+(i+1))+'</span>').join('');
@@ -99,7 +99,7 @@ function readingUI(){
  const change=$('#result-changing'), label=document.createElement('span'), name=document.createElement('b');
  label.textContent=h.num===t.num?T('六爻皆靜','Still lines'):T('變卦','Changed');name.textContent=h.num===t.num?'—':classicName(t);change.replaceChildren(label,name);
  $('#open-folio-notes .result-ai-title').textContent=T('問象箋','The Reading Desk');
- $('#open-folio-notes .result-ai-label').textContent=T('AI 深讀 ↗','AI reading ↗');
+ $('#open-folio-notes .result-ai-label').textContent=T('AI 深讀 ↗','AI reading');
  ['六十四','一百九十二','六'].forEach((n,i)=>$$('.home-numbers dt')[i].textContent=T(n,['64','192','6'][i]));
  routeLabel();routeScore();
 }

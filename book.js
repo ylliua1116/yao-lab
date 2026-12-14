@@ -19,31 +19,32 @@ function showFolio(){
  end.textContent=E?'Next leaf →':'下一叶 →';
 }
 function reading(){
+ const trad=s=>window.YaoScrollTraditional?.[s]||s;
  const body=$('#result-body'), raw=body.querySelector('blockquote.verse');
  const lines=[...body.querySelectorAll('.classics-list .line-classic')].filter(n=>n.querySelector('p'));
  tools.hidden=english()||shell.dataset.readingTab!=='classical'||lines.length!==6||!raw;
  shell.classList.remove('book-vertical');
  const on=!tools.hidden&&vertical;
  body.dataset.ink=String(on);
- mode.textContent=vertical?'横排校读':'展读墨迹';
+ mode.textContent=vertical?'橫排校讀':'展讀墨跡';
  mode.setAttribute('aria-pressed',String(vertical));
- $('#scroll-hint').textContent=on?'自右而左 · 朱点为动爻':'《周易》· 卦辞与爻辞';
+ $('#scroll-hint').textContent=on?'自右而左 · 朱點為動爻':'《周易》· 卦辭與爻辭';
  body.querySelector('.ink-scroll')?.remove();
  if(!on)return;
  const scroll=document.createElement('figure');scroll.className='ink-scroll';
- const sheet=document.createElement('div');sheet.className='ink-sheet';sheet.setAttribute('aria-label','经文，从右向左');
+ const sheet=document.createElement('div');sheet.className='ink-sheet';sheet.setAttribute('aria-label','經文，從右向左');
  const cap=document.createElement('div');cap.className='ink-title';
- const h=document.createElement('h4');h.textContent=$('#result-name').textContent;
+ const h=document.createElement('h4');h.textContent=trad($('#result-name').textContent);
  const t=document.createElement('span');t.textContent='周易';
  cap.append(h,t);sheet.append(cap);
  const add=(text,kind)=>{
-  const p=document.createElement('p');p.className='ink-column '+kind;p.textContent=text;sheet.append(p);
+  const p=document.createElement('p');p.className='ink-column '+kind;p.textContent=trad(text);sheet.append(p);
  };
  add(raw.textContent.trim(),'ink-main');
  for(const line of lines)add(line.querySelector('p').textContent.trim(),line.classList.contains('active')?'ink-moving':'');
  const seal=document.createElement('span');seal.className='ink-seal';seal.textContent='爻間';seal.setAttribute('aria-hidden','true');sheet.append(seal);
  const footer=document.createElement('figcaption');
- const source=body.querySelector('.source-note');if(source)footer.append(...[...source.childNodes].map(n=>n.cloneNode(true)));
+ const source=body.querySelector('.source-note');if(source){const a=source.querySelector('a');if(a){const link=a.cloneNode();link.textContent='查原字與底本 ↗';footer.append(link,' · 卷軸統一字形，橫排保留原轉錄。');}}
  const roll=document.createElement('button');roll.type='button';roll.className='ink-roll';roll.setAttribute('aria-controls','yao-ink-sheet');sheet.id='yao-ink-sheet';sheet.tabIndex=0;
  const cradle=document.createElement('div');cradle.className='scroll-cradle';cradle.append(sheet);
  for(const side of ['left','right']){

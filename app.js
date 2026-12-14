@@ -104,7 +104,7 @@ function render(){const cur=getCurrent(),{primary:h,transformed:t,moving,preview
  $('#result-symbol').textContent=symbolFor(h.num);$('#result-number').textContent='HEXAGRAM '+String(h.num).padStart(2,'0')+(EN()?(demo?' · SAMPLE':' · YOUR CAST'):(demo?' · 试读':' · 本次起卦'));$('#result-name').textContent=HNAME(h);
  $('#result-pair').textContent=EN()?`${window.YaoEnReading.trigrams[h.upper]} above · ${window.YaoEnReading.trigrams[h.lower]} below · ${h.bits}`:`${trigramByBits[bitByTrigram[h.upper]].nature}${trigramByBits[bitByTrigram[h.lower]].nature}${h.name}`;
  const own=$('#read-own');if(own)own.hidden=!(demo&&state.lines.length===6);
- $('#result-summary').textContent=EN()?(demo?'Sample reading. Your cast stays separate.':(moving.length?HNAME(h)+' → '+HNAME(t):'Six still lines.')):demo?'先读此卦的卦辞与爻辞。':(moving.length?'由「'+h.name+'」至「'+t.name+'」，动爻在第 '+moving.join('、')+' 爻。':'六爻皆静，读本卦。');
+ $('#result-summary').textContent=EN()?(demo?'Sample reading. Your cast stays separate.':(moving.length?(moving.length===1?'Changing line: ':'Changing lines: ')+moving.join(', ')+'.':'Six still lines.')):demo?'先读此卦的卦辞与爻辞。':(moving.length?'由「'+h.name+'」至「'+t.name+'」，动爻在第 '+moving.join('、')+' 爻。':'六爻皆静，读本卦。');
  $('#result-line-svg').innerHTML=lines.map((v,i)=>drawYaoline(v,i,true)).reverse().join('');
  $('#result-binary').textContent=h.bits===t.bits?h.bits:h.bits+' → '+t.bits;
  const renderers={interpret:renderInterpret,classical:renderClassical,change:renderChange,math:renderMath};

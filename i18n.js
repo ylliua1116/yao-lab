@@ -270,6 +270,8 @@ Object.assign(en,{
  '本机 AI ↗':'On-device AI ↗','八态 · 三枚铜钱':'Eight States · Three Coins','按三钱和值筛选':'Filter by the sum of three coins',
  '三枚铜钱八种组合的立方体':'Cube of eight possible outcomes from three coins'
 });
+Object.assign(en,{'經文與源流':'Texts & Sources','從初爻到上爻':'From the first line to the sixth','拖動看六十四卦晶格':'Drag to turn the lattice'});
+Object.assign(en,{"書目與製作": "Bibliography & Credits", "循原文、爻序與三枚銅錢回讀。": "Follow the text, the lines, and the three coins.", "原文與札記": "Text & Reading Notes", "貳 / 圖譜": "II / Atlas", "參 / 讀法": "III / Reading", "卦辭與爻辭據維基文庫數位本轉錄，異文另記。": "The judgments and line texts follow the Wikisource transcription; variants are recorded separately.", "查維基文庫 ↗": "Open Wikisource ↗", "圖譜中陰為 0、陽為 1，每步只翻一爻。矩陣的行是上卦，列是下卦。": "Yin is 0 and yang is 1. Each move flips one line. Rows are upper trigrams; columns are lower trigrams.", "立體圖可換視角，上下卦可在矩陣對照。": "Rotate the projection, or compare the trigrams in the matrix.", "回到圖譜 ↗": "Return to the atlas ↗", "讀卦頁收錄卦辭、爻辭與本站札記。提問與起卦留在瀏覽器；經同意才會傳送給雲端解讀。": "Read the judgments, line texts, and notes. Questions and casts stay in the browser unless you consent to send them for cloud analysis.", "查看製作記錄 ↗": "View project credits ↗", "原始碼授權": "Code license", "經文授權": "Text attribution"});
 const zhStorage=new WeakMap(), attrStorage=new WeakMap();
 const escapeText=val=>String(val??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='zh';try{lang=localStorage.getItem('yao-lab-lang')==='en'?'en':'zh'}catch{}

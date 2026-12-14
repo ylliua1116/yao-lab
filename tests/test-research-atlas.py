@@ -39,7 +39,7 @@ with sync_playwright() as p:
   if w==390:d.screenshot(path=str(out/'phone.png'))
   assert d.locator('#atlas').evaluate('n=>n.scrollWidth<=n.clientWidth+1'),(w, h, d.locator('#atlas').evaluate('n=>[n.scrollWidth,n.clientWidth]'))
   d.locator('[data-lang=en]').click()
-  expect(d.locator('[data-projection=product]')).to_have_text('Six-line projection')
+  expect(d.locator('[data-projection=product]')).to_have_text('Compose the hexagram')
   assert 'Yao Academic' in d.locator('.research-proof p').evaluate('e=>getComputedStyle(e).fontFamily')
   assert d.locator('#atlas').evaluate('n=>n.scrollWidth<=n.clientWidth+1'),(w, h, d.locator('#atlas').evaluate('n=>[n.scrollWidth,n.clientWidth]'))
   d.locator('[data-lang=zh]').click()

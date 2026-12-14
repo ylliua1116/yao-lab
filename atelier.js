@@ -181,7 +181,7 @@ $('#neighbor-dial').addEventListener('click',e=>{const n=e.target.closest('[data
 $('#neighbor-list').addEventListener('focusin',e=>{const b=e.target.closest('[data-next]');if(b){hover=b.dataset.next;$('#neighbor-math').textContent=selected+' → '+hover+' · '+T('第 '+(Number(b.dataset.neighbor)+1)+' 爻翻转','Flip line '+(Number(b.dataset.neighbor)+1));if(geom==='projection')paintGraph();}});
 $('#neighbor-list').addEventListener('focusout',e=>{if(hover){hover='';const line=$('#neighbor-math');if(line.dataset.last)line.textContent=line.dataset.last; if(geom==='projection')paintGraph();}});
 function interactiveScene(svg,w,h,rotate){
- const freeScroll=svg===atlas||svg.id==='neighbor-dial';
+ const freeScroll=svg===atlas||svg.id==='neighbor-dial'||svg.id==='source-lens';
  const starts=new Map();let travelled=false, zoom=1, priorDistance=0;
  function apply(){const x=w/zoom,y=h/zoom;svg.setAttribute('viewBox',[(w-x)/2,(h-y)/2,x,y].join(' '));svg.dataset.zoom=zoom.toFixed(2);}
  function change(f){zoom=Math.max(.68,Math.min(2.75,zoom*f));apply();}

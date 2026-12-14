@@ -1,0 +1,53 @@
+@font-face{font-family:"Yao Margin";src:url("assets/fonts/yao-margin.woff2") format("woff2");font-weight:400;font-display:swap}
+.bound-book #atlas{--folio-columns:minmax(0,1.23fr) minmax(0,.87fr);--folio-gap:10px}
+.bound-book #atlas :is(.atlas-folio-switch,.atlas-grid,#forms-layout[data-lens=geometry]){grid-template-columns:var(--folio-columns);gap:var(--folio-gap)}
+html[lang=zh-CN] .bound-book :is(#cast-input .field-title,#cast-input textarea,#cast-input .cast-actions button,#cast-input summary,#cast-input .topic-row,#cast-input select,#cast-input .sample-list button,#source-motion){font-family:"Yao Margin","Yao Research Serif",serif;font-weight:400;font-synthesis:none}
+.bound-book #cast-input .cast-form{display:grid;align-content:start;row-gap:5px;min-width:0}
+.bound-book #cast-input .field-title{margin:0;font-size:clamp(17px,1.28vw,22px);line-height:1.25;color:#e0e5d4}
+.bound-book #cast-input .cast-form textarea{display:block;box-sizing:border-box;width:100%;font-size:clamp(14px,1.08vw,17px);line-height:1.43;padding:7px 9px}
+.bound-book #cast-input .cast-aux{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;column-gap:10px;row-gap:5px}
+.bound-book #cast-input .cast-aux .topic-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.bound-book #cast-input .cast-aux .topic-row>span{color:#c2d1c1;opacity:1}
+.bound-book #cast-input .cast-aux :is(summary,select),.bound-book #cast-input .manual-mode>summary{font-size:clamp(12px,1.04vw,16px);line-height:1.3}
+.bound-book #cast-input .cast-actions{display:flex;flex-wrap:wrap;gap:6px 9px;margin:2px 0}
+.bound-book #cast-input .cast-actions button{font-size:clamp(13px,1.1vw,17px)}
+.bound-book #cast-input .manual-mode{margin:0}
+.bound-book #cast-input .manual-mode>summary{padding-block:5px}
+html[lang=zh-CN] .bound-book #methods :is(.room-heading h2,.source-spread h3){font-family:"Yao Ink","Yao Research Serif",serif}
+html[lang=zh-CN] .bound-book #methods :is(.source-spread p,.source-preview>span,.inline-link){font-family:"Yao Margin","Yao Research Serif",serif}
+.bound-book #methods #source-lens{touch-action:pan-y;min-height:0}
+.bound-book #source-motion{min-height:29px;padding:4px 8px;margin-top:4px;font-size:12px}
+html[lang=en] .bound-book{--eng-display:"Yao Cormorant","Yao Academic",Georgia,serif;--eng-text:"Yao Academic",Georgia,serif;--eng-label:system-ui,sans-serif}
+html[lang=en] .bound-book :is(.result-block p,.result-block blockquote,.source-spread p,.cast-note,.manual-content p,.folio-reading .result-summary,.gallery-room .opening-verse){font-family:var(--eng-text)}
+html[lang=en] .bound-book #reading :is(#result-name,.result-changing>b,.result-ai-title){font-family:var(--eng-display);font-variant-numeric:lining-nums;font-weight:600}
+html[lang=en] .bound-book :is(.cast-actions button,.topic-row, #question,.cast-aux summary,.manual-mode summary,.results-switch .tab,.result-pair,.result-ai-label,.result-changing>span,.result-cover .small-caption){font-family:var(--eng-label);letter-spacing:.01em}
+html[lang=en] .bound-book :is(#result-summary,.result-pair,#result-number){overflow-wrap:anywhere}
+html[lang=en] .bound-book #reading .result-lockup{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+html[lang=en] .bound-book #reading .result-heading{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;min-width:0;margin:0}
+html[lang=en] .bound-book #reading #result-name{font-size:clamp(23px,2.1vw,37px);line-height:1.03;margin:4px 0 3px;white-space:normal;overflow-wrap:anywhere}
+html[lang=en] .bound-book #reading #result-pair{font-size:clamp(11px,.96vw,14px);line-height:1.25}
+html[lang=en] .bound-book #reading #result-number{font-size:10px;letter-spacing:.08em;line-height:1.25}
+html[lang=en] .bound-book #reading .result-changing{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;text-align:left;border:0;border-top:1px solid #657968;padding:4px 0 1px;min-width:0}
+html[lang=en] .bound-book #reading .result-changing>span{font-size:11px}
+html[lang=en] .bound-book #reading .result-changing>b{font-size:clamp(17px,1.45vw,24px);line-height:1.08;overflow-wrap:anywhere}
+html[lang=en] .bound-book #reading #open-folio-notes{display:inline-flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;max-width:100%;justify-self:start}
+html[lang=en] .bound-book #reading .result-ai-label{font-size:11px;letter-spacing:.03em;font-weight:500}
+html[lang=en] .bound-book #cast-input textarea,
+html[lang=en] .bound-book #cast-input .cast-actions button{font-size:clamp(12px,.98vw,16px)}
+html[lang=en] .bound-book #reading .results-switch{display:flex;flex-wrap:wrap;gap:3px}
+html[lang=en] .bound-book #reading .results-switch button{white-space:normal;line-height:1.2}
+html[lang=en] .bound-book #reading .deep-reading summary>span{white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+html[lang=en] .bound-book #divination .room-heading h2{white-space:normal;line-height:1.08;overflow-wrap:anywhere}
+.bound-book .ink-sheet{font-variant-east-asian:traditional}
+@media(max-width:760px){
+ .bound-book #atlas :is(.atlas-grid,#forms-layout[data-lens=geometry]){grid-template-columns:minmax(0,1fr)}
+ .bound-book #atlas .atlas-folio-switch{grid-template-columns:1fr 1fr}
+ .bound-book #cast-input .cast-form{row-gap:6px}
+ html[lang=en] .bound-book #reading #result-name{font-size:clamp(27px,7vw,35px)}
+}
+@media(min-width:961px) and (max-height:710px){
+ .bound-book #cast-input .cast-form{row-gap:3px}
+ .bound-book #cast-input .cast-form textarea{padding-block:5px}
+}
+html[lang=zh-CN] .bound-book #methods :is(.room-heading h2,.source-spread h3){font-family:"Yao Margin","Yao Research Serif",serif;letter-spacing:.055em;font-weight:400}
+html[lang=zh-CN] .bound-book .ink-sheet :is(.ink-column,.ink-title,.ink-title h4){font-family:"Yao Inscription","Yao Ink","Yao Margin","Yao Research Serif",serif}

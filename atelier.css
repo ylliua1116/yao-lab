@@ -205,7 +205,7 @@ html[lang=en] .home-copy h1{font-size:clamp(48px,6.2vw,99px);letter-spacing:-.06
 .atelier .result-cover .result-cover-left,.atelier .result-cover .result-cover-right{min-height:0!important;padding-block:17px}
 .atelier .result-cover .result-eyebrow,.atelier .result-cover .small-caption,.atelier .result-block .line-classic b{color:#5b6249}
 .home-copy p{text-wrap:pretty;max-width:28ch}
-@font-face{font-family:"Yao Reading Serif";src:url("assets/fonts/reading-serif-sc.ttf?v=4.1") format("truetype");font-style:normal;font-weight:200 900;font-display:swap}
+@font-face{font-family:"Yao Reading Serif";src:url("assets/fonts/reading-serif-sc.ttf") format("truetype");font-style:normal;font-weight:200 900;font-display:swap}
 :root{--folio-serif:"Yao Reading Serif","Noto Serif CJK SC","Songti SC","STSong","SimSun",Georgia,serif}
 .atelier #atlas-canvas{min-height:0;aspect-ratio:auto;max-height:none}
 .atelier #math-canvas{height:auto}
@@ -326,7 +326,7 @@ body.atelier{color-scheme:light}
 .atelier .cast-panel .moving .yao-line :is(.yao-bar,.yao-break span){background:var(--scroll-seal)!important}
 
 /* Ink, jade, and gilt: reserve warm metallic color for the two orbits. */
-@font-face{font-family:"Yao WenKai";src:url("assets/fonts/yao-wenkai.ttf?v=4.2") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Yao WenKai";src:url("assets/fonts/yao-wenkai.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
 :root{--scroll-kai:"Yao WenKai","Kaiti SC",KaiTi,var(--folio-serif)}
 .atelier .home-copy h1,.atelier .room-heading h2,.atelier .model-cell h3,.atelier .folio-wait h3,.atelier .studio-workbench h3,.atelier .source-spread h3,.atelier .result-cover h3,.atelier .result-block h4,.atelier .result-block .verse,.atelier .result-block .line-classic p{
  font-family:var(--scroll-kai);font-weight:400;font-synthesis:none

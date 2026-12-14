@@ -80,28 +80,56 @@ function block(c, m, sel, group, t, focus){
  return p[sel];
 }
 function floor(c,x,y,s){for(let j=0;j<6;j++)ellipse(c,x,y,17+s*j,3+(s*j)*.28,'rgba(144,187,157,'+(.25-.025*j)+')',.55);}
+function silhouette(points){
+ const sorted=[...points].sort((a,b)=>a[0]-b[0]||a[1]-b[1]), cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+ function half(v){const h=[];for(const p of v){while(h.length>1&&cross(h.at(-2),h.at(-1),p)<=0)h.pop();h.push(p);}h.pop();return h;}
+ return [...half(sorted),...half(sorted.reverse())];
+}
+let composeAmount=0,composeFrame=-1;
+function projected(c,yaw,pitch,key,t,fraction){
+ const G=window.YaoGeometry;
+ const k=.81+fraction*.19, vectors=G.states.map(s=>G.rotate(G.vector(s),yaw,pitch));
+ const scale=Math.min(41,60/Math.max(.4,...vectors.map(v=>Math.abs(v[1])/(1-v[2]*.058))));
+ const left=pointMap(yaw,pitch,77,74,36), right=pointMap(yaw+.14,pitch-.04,223,74,36);
+ const map=new Map(G.states.map((s,index)=>{
+  const l=left(digits[bits.indexOf(s.slice(0,3))]), u=right(digits[bits.indexOf(s.slice(3))]);
+  const start=[mix(l[0],u[0],.48),mix(l[1],u[1],.48),mix(l[2],u[2],.48)];
+  const q=vectors[index], perspective=scale/(1-q[2]*.058);
+  return [s,[mix(start[0],150+q[0]*perspective*k,fraction),mix(start[1],78-q[1]*perspective*k,fraction),mix(start[2],q[2],fraction)]];
+ }));
+ c.save();c.globalAlpha=fraction;
+ floor(c,150,144,12);
+ const outer=silhouette([...map.values()]);
+ if(outer.length>2){path3(c,outer);const fill=c.createLinearGradient(93,30,197,129);fill.addColorStop(0,'rgba(113,184,157,.19)');fill.addColorStop(1,'rgba(44,110,91,.05)');c.fillStyle=fill;c.fill();c.strokeStyle='#7dac96';c.lineWidth=.66;c.stroke();}
+ const hi=new Set(G.neighbors(key));
+ const back=[],front=[];
+ for(const [a,b,j] of G.edges){const l=map.get(a),r=map.get(b), selected=a===key||b===key;(selected?front:back).push({l,r,j,de:(l[2]+r[2])/2, origin:safeOrigin(a,b,key,l,r)});}
+ for(const e of back.sort((a,b)=>a.de-b.de)){const {l,r,j,de}=e;stroke(c,[p2(l),p2(r)],j<3?(de<0?'#446d5d':'#709b85'):(de<0?'#4b6860':'#b39c6d'),de<0?.36:.5);}
+ front.forEach(({l,r,j,origin},i)=>{
+  c.save();c.shadowBlur=3.6;c.shadowColor=axis[j%3];stroke(c,[p2(l),p2(r)],axis[j%3],1.6);c.restore();
+  const next=origin===l?r:l,u=(t*.34+i*.19)%1;
+  dot(c,mix(origin[0],next[0],u),mix(origin[1],next[1],u),1.2,'#fff1c7');
+ });
+ for(const [s,[x,y,z]] of map){
+  const active=s===key;if(active){glow(c,x,y,13,'rgba(234,193,110,.54)');ellipse(c,x,y,6.1,6.1,'#edc986',.85);}
+  dot(c,x,y,active?3.9:hi.has(s)?2.31:1.03,active?'#ffdf9d':hi.has(s)?'#d0e9cc':z<0?'#557e6b':'#9dc7af');
+ }
+ c.restore();
+}
+const safeOrigin=(a,b,key,l,r)=>a===key?l:r;
 function geometric(c,i,yaw,pitch,selected,t){
  const upper=stateStage.dataset.upper,lower=stateStage.dataset.lower,key=lower+upper;
  const a=bits.indexOf(lower),b=bits.indexOf(upper);
  if(a<0||b<0)return;
  hits=[];
- if(stateStage.dataset.view==='product'){
-  const G=window.YaoGeometry, rot=G.states.map(s=>({s,p:G.rotate(G.vector(s),yaw,pitch)}));
-  const mx=Math.max(...rot.map(o=>Math.max(Math.abs(o.p[0])*.7,Math.abs(o.p[1]))));
-  const scale=59/Math.max(mx,.8), map=new Map(rot.map(({s,p})=>[s,[L/2+p[0]*scale,80+p[1]*scale,p[2]]]));
-  const hi=new Set(G.neighbors(key));
-  floor(c,L/2,146,10);
-  for(const [l,r] of G.edges){
-   const h=l===key||r===key,j=[...l].findIndex((x,k)=>x!==r[k]);
-   stroke(c,[p2(map.get(l)),p2(map.get(r))],h?axis[j%3]:j<3?'rgba(119,177,157,.25)':'rgba(212,180,111,.2)',h?1.62:.61);
-  }
-  for(const [s,[x,y,z]] of map){
-   const active=s===key;
-   if(active){glow(c,x,y,14,'rgba(234,193,110,.58)');ellipse(c,x,y,6.4,6.4,'#edc986',.65);}
-   dot(c,x,y,active?3.8:hi.has(s)?2.45:1.17,active?'#ffdf9d':hi.has(s)?'#c4e6cb':z<0?'#52796a':'#9cc3ad');
-  }
-  return;
- }
+ const target=stateStage.dataset.view==='product'?1:0;
+ const now=performance.now(),dt=composeFrame<0?16:Math.min(55,now-composeFrame);composeFrame=now;
+ if(!live||reduced.matches)composeAmount=target;
+ else if(target!==composeAmount)composeAmount=Math.max(0,Math.min(1,composeAmount+(target?1:-1)*dt/650));
+ const u=composeAmount**2*(3-2*composeAmount);
+ if(u>.002)projected(c,yaw,pitch,key,t,u);
+ if(u>.997){cube.dataset.morph='1.000';return;}
+ cube.dataset.morph=u.toFixed(3);c.save();c.globalAlpha=1-u;
  const y=74,k=36, cx=[77,223];cx.forEach(x=>floor(c,x,137,6.7));
  const frontA=block(c,pointMap(yaw,pitch,cx[0],y,k),a,'lower',t,stateStage.dataset.part==='lower');
  const frontB=block(c,pointMap(yaw+.14,pitch-.04,cx[1],y,k),b,'upper',t,stateStage.dataset.part==='upper');
@@ -112,6 +140,7 @@ function geometric(c,i,yaw,pitch,selected,t){
   stroke(c,[[base-45,y1-6],[base-29,y1-6]],'#607e6c',.7);stroke(c,[[base+29,y1-6],[base+45,y1-6]],'#607e6c',.7);
   c.font='10px "Yao Coordinate", monospace';c.fillStyle='#ead7ab';c.fillText(j?upper:lower,x,y1-3);
  }
+ c.restore();
 }
 const states=Array.from({length:8},(_,i)=>({yaw:.47+i*.16,pitch:.31+i%2*.08,offset:0}));
 let canvases=[], raf=0,last=0,phase=2,live=!reduced.matches,drag=null,dragTime=-1000;

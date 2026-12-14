@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="moving-plates.css">
 <link rel="stylesheet" href="atlas-journal.css">
 <link rel="stylesheet" href="research-atlas.css">
+<link rel="stylesheet" href="composed-atlas.css">
 </head>
 <body class="atelier bound-book">
 <a href="#gallery-main" class="skip">跳到当前展区</a>
@@ -172,19 +173,20 @@
   </div>
  </section>
  <section id="methods" class="gallery-room paper-room" hidden>
-  <header class="room-heading"><div><span class="gallery-kicker">书目与制作</span><h2>经文与源流</h2></div><p>跟着原文、爻序和三枚铜钱往回读。</p></header>
+  <header class="room-heading"><div><span class="gallery-kicker">書目與製作</span><h2>經文與源流</h2></div><p>循原文、爻序與三枚銅錢回讀。</p></header>
   <div class="source-spread">
-   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><button class="source-preview" type="button" data-archive="0"><img class="source-image" src="assets/archive/wuying-13.jpg" alt="清乾隆四十八年武英殿仿宋本《周易》乾卦內頁"><span>武英殿刊本 · 展讀書影 ↗</span></button><p>卦辞和爻辞据维基文库数字本转录。异文另记，方便把不同用字放在一起读。</p><p>書影選自清乾隆四十八年武英殿刊本，與線上轉錄分開呈現。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">打开维基文库 ↗</a></article>
-   <article><span class="gallery-kicker">贰 / 图谱</span><h3>从初爻到上爻</h3><div class="source-preview"><svg id="source-lens" viewBox="0 0 320 172" tabindex="0" role="img" aria-label="可拖动的图谱试读"></svg><span>拖动看六十四卦晶格</span></div><p>在图谱中，阴记作 0，阳记作 1。每一步翻一位，因此一卦有六个邻居。矩阵的行是上卦，列是下卦。</p><p>立体图只改变观看角度；要对照上下卦，可切换到矩阵。</p><a class="inline-link" href="#atlas">回到图谱 ↗</a></article>
-   <article><span class="gallery-kicker">叁 / 读法</span><h3>原文与札记</h3><button class="source-preview journal-preview" type="button" id="source-journal" aria-label="試讀泰卦札記"><span class="journal-plate"><span class="journal-seal" aria-hidden="true">泰</span><span class="journal-original">小往大來，吉亨。</span><span class="journal-note">卦辭｜取泰卦一節</span></span><span class="journal-open">試讀泰卦札記 ↗</span></button><p>读卦页收录卦辞、爻辞和本站札记。提问与起卦留在浏览器里；选择云端解读并同意后才发送本次内容。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看项目与制作记录 ↗</a></article>
+   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><button class="source-preview" type="button" data-archive="0"><img class="source-image" src="assets/archive/wuying-13.jpg" alt="清乾隆四十八年武英殿仿宋本《周易》乾卦內頁"><span>武英殿刊本 · 展讀書影 ↗</span></button><p>卦辭與爻辭據維基文庫數位本轉錄，異文另記。</p><p>書影選自清乾隆四十八年武英殿刊本，與線上轉錄分開呈現。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">查維基文庫 ↗</a></article>
+   <article><span class="gallery-kicker">貳 / 圖譜</span><h3>從初爻到上爻</h3><div class="source-preview"><svg id="source-lens" viewBox="0 0 320 172" tabindex="0" role="img" aria-label="可拖动的图谱试读"></svg><span>拖動看六十四卦晶格</span></div><button type="button" id="source-motion" class="quiet-btn" aria-pressed="false">暫停轉動</button><p>圖譜中陰為 0、陽為 1，每步只翻一爻。矩陣的行是上卦，列是下卦。</p><p>立體圖可換視角，上下卦可在矩陣對照。</p><a class="inline-link" href="#atlas">回到圖譜 ↗</a></article>
+   <article><span class="gallery-kicker">參 / 讀法</span><h3>原文與札記</h3><button class="source-preview journal-preview" type="button" id="source-journal" aria-label="試讀泰卦札記"><span class="journal-plate"><span class="journal-seal" aria-hidden="true">泰</span><span class="journal-original">小往大來，吉亨。</span><span class="journal-note">卦辭｜取泰卦一節</span></span><span class="journal-open">試讀泰卦札記 ↗</span></button><p>讀卦頁收錄卦辭、爻辭與本站札記。提問與起卦留在瀏覽器；經同意才會傳送給雲端解讀。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看製作記錄 ↗</a></article>
   </div>
-  <footer class="gallery-credit">© 2026 Yuli Liu · <a href="LICENSE">源码授权</a> · <a href="LICENSE_CLASSICS.md">经文授权</a></footer>
+  <footer class="gallery-credit">© 2026 Yuli Liu · <a href="LICENSE">原始碼授權</a> · <a href="LICENSE_CLASSICS.md">經文授權</a></footer>
  </section>
 </main>
 <dialog id="archive-modal"><div class="archive-tools"><button id="archive-prev" class="quiet-btn" type="button">前一页</button><button id="archive-next" class="quiet-btn" type="button">后一页</button><button id="archive-zoom" class="quiet-btn" type="button">放大</button><span id="archive-label" aria-live="polite"></span><form method="dialog" id="archive-close"><button class="quiet-btn">关闭</button></form></div><div id="archive-plate" tabindex="0"><img id="archive-picture" alt="清乾隆四十八年武英殿仿宋本《周易》整幅書影"></div><p class="archive-credit">哈佛燕京圖書館藏 · <a href="https://commons.wikimedia.org/wiki/File:Harvard_drs_17209687_%E4%BB%BF%E5%AE%8B%E7%9B%B8%E8%87%BA%E4%BA%94%E7%B6%93_v.1.pdf" target="_blank" rel="noopener noreferrer">维基共享资源（公版扫描） ↗</a></p></dialog>
 <footer class="gallery-foot book-foot"><a href="#top" id="book-prev" aria-label="上一叶">← 上一叶</a><span id="book-leaf" aria-live="polite">卷首 · 一 / 五</span><a href="#divination" id="book-next" aria-label="下一叶">下一叶 →</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="i18n.js"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js"></script><script src="app.js"></script><script src="insight.js"></script><script src="cloud-ai.js"></script><script src="atelier-geometry.js"></script><script src="atelier.js"></script>
+<script src="scroll-traditional.js"></script>
 <script src="book.js"></script>
 <script src="reading-interactions.js"></script>
 <script src="simulation-interactions.js"></script>
