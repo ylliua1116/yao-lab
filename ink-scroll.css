@@ -1,0 +1,29 @@
+/* Chinese title and reading typography. Numeric and English faces keep their own metrics. */
+html[lang^=zh] .bound-book{
+ --yao-pen:"Yao Margin","Yao WenKai","Yao Inscription","Yao Ink",sans-serif;
+ --yao-title:"Yao Inscription","Yao Ink","Yao Margin",sans-serif;
+ --folio-sans:var(--yao-pen);--research-text:var(--yao-pen);--research-heading:var(--yao-title);--book-brush:var(--yao-title);--scroll-kai:var(--yao-pen);--scroll-text:var(--yao-pen);
+}
+html[lang^=zh] .bound-book :is(button,textarea,input,select,summary,p,dt,dd,figcaption,ol,ul,label,.form-notation,.neighbor-math,.folio-label,.result-pair,.result-summary,.source-preview>span,.source-note,.book-foot,.atlas-caption,.line-classic,.gallery-kicker,.action-note){font-family:var(--yao-pen);font-synthesis:none}
+html[lang^=zh] .bound-book :is(#atlas button,#atlas .form-study p,#cast-input .field-title,#cast-input textarea,#cast-input .cast-actions button,#cast-input summary,#cast-input .topic-row,#cast-input select,#reading .result-summary,#reading .cast-lines-detail summary,#reading #result-number,#methods .source-spread p,#methods .source-preview>span,#methods .inline-link){font-family:var(--yao-pen)}
+html[lang^=zh] .bound-book :is(.gallery-nav a,.room-heading h2,.book-cover h1,.source-spread h3,.folio-wait h3,.result-block h4,#reading #result-name,#reading .result-changing>b,#reading #route-heading,.form-name,.book-foot a,.ink-transcript-title){font-family:var(--yao-title);font-weight:400;font-synthesis:none}
+html[lang^=zh] .bound-book #methods :is(.room-heading h2,.source-spread h3){font-family:var(--yao-title);letter-spacing:.025em}
+html[lang^=zh] .bound-book .gallery-nav a{font-family:var(--yao-title);font-size:clamp(16px,1.65vw,25px);line-height:1.06;letter-spacing:.085em;white-space:nowrap}
+html[lang^=zh] .bound-book .ink-sheet :is(.ink-column,.ink-title,.ink-title h4){font-family:var(--yao-title)}
+.bound-book .ink-transcript{
+ direction:ltr;writing-mode:horizontal-tb;display:grid;gap:8px;box-sizing:border-box;width:100%;max-width:none;padding:clamp(12px,1.65vw,24px);
+ margin:12px 0 6px;background:#19382f;border:1px solid #66806c;border-radius:3px;color:#e2e6d3;text-align:start;
+}
+.bound-book .ink-transcript>header{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px}
+.bound-book .ink-transcript-title{color:#ebc68e;margin:0;line-height:1.1;font-size:clamp(23px,2.7vw,34px)}
+.bound-book .ink-transcript-note{color:#b5cdbd;font:400 13px/1.3 var(--yao-pen)}
+.bound-book .ink-transcript-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 17px;margin:0;padding:0}
+.bound-book .ink-transcript-lines>div{min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:9px;padding:7px 0;border-top:1px solid #55736892}
+.bound-book .ink-transcript-lines .is-judgment{grid-column:1/-1}
+.bound-book .ink-transcript-lines dt{display:flex;align-items:baseline;gap:4px;white-space:nowrap;color:#e7c895;font:400 clamp(14px,1.3vw,19px)/1.45 var(--yao-pen)}
+.bound-book .ink-transcript-lines dd{margin:0;color:#e4e8d9;overflow-wrap:anywhere;font:400 clamp(15px,1.38vw,20px)/1.53 var(--yao-pen)}
+.bound-book .ink-transcript-marker{color:#f2c19a;font-size:.7em;border:1px solid #b77660;border-radius:2px;padding:0 2px}
+@media(max-width:760px){html[lang^=zh] .bound-book .gallery-nav a{font-size:clamp(16px,4.1vw,21px)}}
+@media(max-width:620px){.bound-book .ink-transcript-lines{grid-template-columns:minmax(0,1fr)}.bound-book .ink-transcript .ink-transcript-lines>div{gap:7px}}
+/* Supply the traditional character dropped from the earlier title subset. */
+@font-face{font-family:"Yao Inscription";src:url("assets/fonts/ink-title-extra.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+6578}

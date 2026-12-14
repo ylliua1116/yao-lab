@@ -24,12 +24,13 @@
 <link rel="stylesheet" href="atlas-journal.css">
 <link rel="stylesheet" href="research-atlas.css">
 <link rel="stylesheet" href="composed-atlas.css">
+<link rel="stylesheet" href="ink-scroll.css">
 </head>
 <body class="atelier bound-book">
 <a href="#gallery-main" class="skip">跳到当前展区</a>
-<header class="gallery-header"><a class="brand" href="#top" aria-label="爻间首页"><span class="logo" aria-hidden="true"><svg class="logo-glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.25" y="2.25" width="59.5" height="59.5" rx="11" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="4.2" stroke-linecap="square"><path d="M17 17H47M17 24.7H47M17 32.4H47"/><path d="M17 40.1H28.4M35.6 40.1H47M17 47.8H28.4M35.6 47.8H47"/></g><circle cx="32" cy="55" r="2" fill="#C28B5C"/></svg></span><span class="brand-copy"><b>爻间</b><small>YAO <em>/</em> LAB</small></span></a>
+<header class="gallery-header"><a class="brand" href="#top" aria-label="爻间首页"><span class="logo" aria-hidden="true"><svg class="logo-glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2.25" y="2.25" width="59.5" height="59.5" rx="11" stroke="currentColor" stroke-width="2.5"/><g stroke="currentColor" stroke-width="4.2" stroke-linecap="square"><path d="M17 17H47M17 24.7H47M17 32.4H47"/><path d="M17 40.1H28.4M35.6 40.1H47M17 47.8H28.4M35.6 47.8H47"/></g><circle cx="32" cy="55" r="2" fill="#C28B5C"/></svg></span><span class="brand-copy"><b>爻間</b><small>YAO <em>/</em> LAB</small></span></a>
 <nav class="gallery-nav" aria-label="卷目">
- <a href="#top" data-room="top">卷首</a><a href="#divination" data-room="divination">演卦</a><a href="#atlas" data-room="atlas">图谱</a><a href="#science" data-room="science">考数</a><a href="#methods" data-room="methods">书目</a>
+ <a href="#top" data-room="top">卷首</a><a href="#divination" data-room="divination">演卦</a><a href="#atlas" data-room="atlas">圖譜</a><a href="#science" data-room="science">考數</a><a href="#methods" data-room="methods">書目</a>
 </nav>
 <div class="language-switch" role="group" aria-label="Language / 语言"><button type="button" data-lang="zh" class="lang-btn active" aria-pressed="true">中文</button><button type="button" data-lang="en" class="lang-btn" aria-pressed="false">EN</button></div>
 </header>
@@ -118,7 +119,7 @@
   </div>
  </section>
  <section id="atlas" class="gallery-room paper-room atlas-room" hidden>
-  <header class="room-heading"><div><span class="gallery-kicker">图谱 / Q₆</span><h2>一爻既易，卦象隨遷</h2></div></header>
+  <header class="room-heading"><div><span class="gallery-kicker">圖譜 / Q₆</span><h2>一爻既易，卦象隨遷</h2></div></header>
   <nav class="atlas-folio-switch" aria-label="圖譜分頁"><button type="button" data-atlas-folio="graph" aria-pressed="true"><span aria-hidden="true">䷀</span><strong>六十四卦</strong><small>查卦 · 觀六爻空間</small></button><button type="button" data-atlas-folio="forms" aria-pressed="false"><span aria-hidden="true">☷</span><strong>八卦圖式</strong><small>看物象 · 拼上下卦</small></button></nav>
   <div class="atlas-grid">
    <div class="atlas-plate">
@@ -142,7 +143,7 @@
   </div>
  </section>
  <section id="science" class="gallery-room paper-room" hidden>
-  <header class="room-heading"><div><span class="gallery-kicker">考数</span><h2>由象入数</h2></div><div class="heading-actions model-tools"><button id="models-motion" class="quiet-btn" type="button" aria-pressed="false">转动三图</button><div class="seg" role="group" aria-label="实验视图"><button type="button" data-lab="models" aria-pressed="true">三个模型</button><button type="button" data-lab="bits" aria-pressed="false">单爻试验</button><button type="button" data-lab="distance" aria-pressed="false">距離與路徑</button><button type="button" data-lab="simulation" aria-pressed="false">三钱模拟</button></div></div></header>
+  <header class="room-heading"><div><span class="gallery-kicker">考數</span><h2>由象入數</h2></div><div class="heading-actions model-tools"><button id="models-motion" class="quiet-btn" type="button" aria-pressed="false">转动三图</button><div class="seg" role="group" aria-label="实验视图"><button type="button" data-lab="models" aria-pressed="true">三个模型</button><button type="button" data-lab="bits" aria-pressed="false">单爻试验</button><button type="button" data-lab="distance" aria-pressed="false">距離與路徑</button><button type="button" data-lab="simulation" aria-pressed="false">三钱模拟</button></div></div></header>
   <div id="lab-models" class="model-trio">
    <article class="model-cell"><span class="gallery-kicker">壹 / 状态</span><h3>六爻，六位。</h3><svg id="art-bits" viewBox="0 0 300 160" role="img" aria-label="泰卦的阴阳爻与六位二进制对应，自下而上编号"></svg><p>每爻有阴、阳两种状态。自下而上读六位，得到 64 种卦象。</p><div class="formula">2<sup>6</sup> = 64</div></article>
    <article class="model-cell"><span class="gallery-kicker">贰 / 连边</span><h3>一爻，一步。</h3><svg id="art-graph" viewBox="0 0 300 160" role="img" aria-label="六维超立方体的投影"></svg><p>只差一爻的两卦相连。两卦相差几爻，最短就走几步。</p><div class="formula">64 × 6 ÷ 2 = 192</div></article>

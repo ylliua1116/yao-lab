@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
 const index=['top','divination','atlas','science','methods'];
-const zh=['卷首','演卦','图谱','考数','书目'], en=['Frontispiece','Cast & Read','Atlas','Lab','Sources'];
+const zh=['卷首','演卦','圖譜','考數','書目'], en=['Frontispiece','Cast & Read','Atlas','Lab','Sources'];
 const leaf=['一','二','三','四','五'];
 const english=()=>window.YaoI18n.english();
 const start=$('#book-prev'),end=$('#book-next'),folio=$('#book-leaf'),main=$('#gallery-main');
@@ -15,8 +15,8 @@ function showFolio(){
  start.hidden=i===0;end.hidden=i===4;
  if(i>0)start.href='#'+index[i-1];else start.removeAttribute('href');
  if(i<4)end.href='#'+index[i+1];else end.removeAttribute('href');
- start.textContent=E?'← Previous leaf':'← 上一叶';
- end.textContent=E?'Next leaf →':'下一叶 →';
+ start.textContent=E?'← Previous leaf':'← 上一葉';
+ end.textContent=E?'Next leaf →':'下一葉 →';
 }
 function reading(){
  const trad=s=>window.YaoScrollTraditional?.[s]||s;
@@ -64,7 +64,27 @@ function reading(){
  sheet.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,start:sheet.scrollLeft};});
  sheet.addEventListener('pointermove',e=>{if(drag&&e.buttons===1&&Math.abs(e.clientX-drag.x)>3){sheet.setPointerCapture(e.pointerId);sheet.scrollLeft=drag.start+drag.x-e.clientX;}});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])sheet.addEventListener(event,()=>drag=null);
- scroll.append(cradle,roll,footer);body.append(scroll);
+ const transcript=document.createElement('section');transcript.className='ink-transcript';
+ transcript.setAttribute('aria-label','卷下原文');
+ const heading=document.createElement('h4');heading.className='ink-transcript-title';heading.textContent='原文';
+ const subtitle=document.createElement('span');subtitle.className='ink-transcript-note';subtitle.textContent='《周易》· 繁體橫排';
+ const head=document.createElement('header');head.append(heading,subtitle);
+ const group=document.createElement('dl');group.className='ink-transcript-lines';
+ const write=(label,value,changed=false,judgment=false)=>{
+  const row=document.createElement('div');row.className=judgment?'is-judgment':changed?'is-changing':'';
+  const dt=document.createElement('dt');dt.textContent=label;
+  if(changed){const badge=document.createElement('span');badge.className='ink-transcript-marker';badge.textContent='動';dt.append(badge);}
+  const dd=document.createElement('dd');dd.textContent=value;row.append(dt,dd);group.append(row);
+ };
+ write('卦辭',trad(raw.textContent.trim()),false,true);
+ lines.forEach((line,i)=>{
+  const full=trad(line.querySelector('p').textContent.trim()),cut=full.search(/[：:]/u);
+  const names=['初爻','二爻','三爻','四爻','五爻','上爻'],prefix=cut>0&&cut<5?full.slice(0,cut):names[i];
+  write(prefix,cut>0&&cut<5?full.slice(cut+1).trim():full,line.classList.contains('active'));
+ });
+ transcript.append(head,group);
+ // Scroll and horizontal text are kept together; folding never hides the transcription.
+ scroll.append(cradle,roll,transcript,footer);body.append(scroll);
 
 }
 mode.addEventListener('click',()=>{
