@@ -23,6 +23,7 @@ function explain(tr,n){
 function paint(){
  const {primary,transformed}=C.getCurrent(), a=primary.bits,b=transformed.bits,tr=G.transitions(a,b),m=tr.dims.length;
  for(const n of [0,1])views[n].innerHTML=G.routeLens(a,b,yaw,pitch,step);
+ if(views[0].dataset.step!==String(step)) views[0].dataset.step=String(step);
  $('#result-step-caption').textContent=explain(tr,step);
  prev.disabled=step===0;next.disabled=step===m;play.disabled=m===0;
  play.textContent=timer?T('暂停走爻','Pause steps'):T('播放走爻','Play steps');

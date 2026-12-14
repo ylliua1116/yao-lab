@@ -52,7 +52,7 @@ with sync_playwright() as p:
  click('#book-next');room('divination');expect(q.locator('#book-leaf')).to_have_text('演卦 · 二 / 五');expect(q.locator('#reading-wait')).to_be_visible();expect(q.locator('#result-shell')).to_be_hidden();click('.question-examples summary');click('[data-sample="0"]')
  expect(q.locator('#question')).to_have_value('一场合作卡住了，我该先谈清哪件事？');snap('02-cast')
  click('.manual-mode summary');q.locator('#manual-lines').fill('7 9 8 8 8 6');click('#apply-manual')
- room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('临');click('#deep-reading summary');assert q.locator('#result-body').inner_text().find('娱乐')<0
+ room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).to_have_text('臨');click('#deep-reading summary');assert q.locator('#result-body').inner_text().find('娱乐')<0
  click('[data-tab=classical]');expect(q.locator('#result-body')).to_contain_text('咸臨');assert q.locator('#result-body .ink-main').evaluate('n=>getComputedStyle(n).writingMode')=='vertical-rl'
  assert q.locator('#result-body .ink-moving').count()==2
  expect(q.locator('.ink-scroll')).to_contain_text('咸臨')
@@ -62,7 +62,7 @@ with sync_playwright() as p:
  click('#book-reading-mode')
  assert q.locator('#result-body blockquote').first.evaluate('n=>getComputedStyle(n).writingMode')=='horizontal-tb'
  click('#book-reading-mode')
- click('.gallery-nav [data-room=atlas]');room('atlas');expect(q.locator('#map-selected-title')).to_contain_text('临')
+ click('.gallery-nav [data-room=atlas]');room('atlas');expect(q.locator('#map-selected-title')).to_contain_text('臨')
  assert q.locator('#atlas-canvas [data-bits]').count()==64
  assert q.locator('[data-next]').count()==6
  assert q.locator('#atlas-canvas [data-bits]:visible').count()==64
@@ -80,7 +80,7 @@ with sync_playwright() as p:
  snap('05-matrix')
  click('[data-matrix="111111"]');expect(q.locator('#map-selected-title')).to_contain_text('乾')
  click('#neighbor-list [data-neighbor="0"]');expect(q.locator('#map-selected-info')).to_have_text('011111')
- click('#atlas-read');room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).not_to_have_text('临');click('#read-own');expect(q.locator('#result-name')).to_have_text('临')
+ click('#atlas-read');room('divination');expect(q.locator('#result-shell')).to_be_visible();expect(q.locator('#result-name')).not_to_have_text('臨');click('#read-own');expect(q.locator('#result-name')).to_have_text('臨')
  click('#open-folio-notes');room('divination');expect(q.locator('#insight')).to_be_visible();expect(q.locator('#cast-desk')).to_be_hidden();snap('06-insight')
  click('#run-cloud-ai');expect(q.locator('#ai-status')).to_contain_text('解读完成')
  expect(q.locator('#insight-output')).to_contain_text('本地验收示例')

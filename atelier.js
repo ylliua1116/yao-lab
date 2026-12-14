@@ -75,6 +75,7 @@ document.addEventListener('click',e=>{
  e.preventDefault();if(a.id==='atlas-read')C.preview(data(selected).num);if(a.id==='read-own')C.restoreCast();
  go(id);
 });
+window.addEventListener('yao-atlas-folio',()=>{if(room==='atlas'&&!$('.atlas-grid').hidden){renderAtlas();renderNeighbors();requestFrame();}});
 addEventListener('popstate',()=>route(location.hash,true));
 addEventListener('hashchange',()=>route(location.hash,true));
 $$('[data-sample]').forEach(b=>b.addEventListener('click',()=>{
@@ -111,14 +112,14 @@ for(const [i,art] of ['art-bits','art-graph','art-prob'].map(id=>document.getEle
 let frame=0,last=0;
 const dragged=svg=>svg.dataset.holding==='true';
 function requestFrame(){
- if(!frame&&!document.hidden&&((room==='top'&&heroRunning)||(room==='atlas'&&((atlasRunning&&geom==='projection')||neighborRunning))||(room==='science'&&((lab==='models'&&modelRunning)||(lab==='bits'&&mathRunning)))))frame=requestAnimationFrame(tick);
+ if(!frame&&!document.hidden&&((room==='top'&&heroRunning)||(room==='atlas'&&!$('.atlas-grid').hidden&&((atlasRunning&&geom==='projection')||neighborRunning))||(room==='science'&&((lab==='models'&&modelRunning)||(lab==='bits'&&mathRunning)))))frame=requestAnimationFrame(tick);
 }
 function tick(t){
  frame=0;
  if(t-last>=45){const dt=last?Math.min(t-last,75):0;last=t;
   if(room==='top'&&heroRunning&&!dragged(hero)){hy+=dt*.00013;heroTime+=dt*.001;paintHero();}
-  if(room==='atlas'&&atlasRunning&&geom==='projection'&&!dragged(atlas)){ay+=dt*.00012;paintGraph();}
-  if(room==='atlas'&&neighborRunning&&!dragged($('#neighbor-dial'))){ny+=dt*.00028;paintNeighbors();}
+  if(room==='atlas'&&!$('.atlas-grid').hidden&&atlasRunning&&geom==='projection'&&!dragged(atlas)){ay+=dt*.00012;paintGraph();}
+  if(room==='atlas'&&!$('.atlas-grid').hidden&&neighborRunning&&!dragged($('#neighbor-dial'))){ny+=dt*.00028;paintNeighbors();}
   if(room==='science'&&lab==='bits'&&mathRunning&&!dragged($('#math-canvas'))){my+=dt*.00019;paintBits();}
   if(room==='science'&&lab==='models'&&modelRunning){modelAngles=modelAngles.map((a,i)=>a+dt*(.00063-i*.000065));renderModels();}
  }
@@ -157,7 +158,8 @@ function paintMatrix(){
 }
 function renderNeighbors(){
  if(room!=='atlas')return;
- $('#map-selected-title').textContent=tag(selected);
+ const title=$('#map-selected-title'), h=data(selected);
+ const serial=document.createElement('span'), ink=document.createElement('b');serial.textContent=T('第'+(window.YaoForms?.ordinal(h.num)||h.num)+'卦',num(h.num));ink.textContent=window.YaoForms?.name(h)||name(selected);title.replaceChildren(serial,ink);
  $('#map-selected-info').textContent=selected;
  $('#neighbor-math').textContent=T('相差 1 位 · H = 1，点一个邻卦看实际哪一位翻转。','One differing bit · H = 1. Select a neighbor to see the changed coordinate.');
  paintNeighbors();
