@@ -1,0 +1,76 @@
+/* Copyright (c) 2026 Yuli Liu — YAO LAB. See LICENSE and NOTICE. */
+@font-face{font-family:"Yao Coordinate";src:url("assets/fonts/yao-coordinate.woff2") format("woff2");font-display:swap;font-weight:400}
+.bound-book{--coordinate:"Yao Coordinate","SFMono-Regular",Menlo,Consolas,monospace}
+html .bound-book :is(.readable-bits,#result-binary,#map-selected-info,.path-state,.path-row .path-arrow,#distance-path code,.plate-bits,.mono,.formula,#route-strip .route-static-n, #distance-count .path-count){
+ font-family:var(--coordinate)!important;font-variant-numeric:tabular-nums slashed-zero;font-feature-settings:"zero" 1,"liga" 0,"calt" 0;letter-spacing:.025em;font-weight:400;font-synthesis:none
+}
+.bound-book .result-cover-right #result-binary{font-size:clamp(12px,1.05vw,16px);line-height:1.5;color:#e6e5d4}
+.bound-book .plate-bits{background:none;color:#ccdacf;font-size:.86em;padding:0}
+.bound-book .form-notation{letter-spacing:.045em;font-family:"Yao Cormorant",Georgia,serif}
+.forms-tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;align-items:center;flex:none}
+.forms-tools #forms-motion{min-height:31px;border-color:#708a75;padding:3px 8px}
+.bound-book .forms-cards{gap:9px}
+.bound-book .form-card{position:relative;overflow:hidden;isolation:isolate;border-radius:3px;background:radial-gradient(ellipse at 50% 35%,#295044,#15362e 85%);padding:0 0 7px}
+.bound-book .form-card:hover{border-color:#a5b99e}
+.bound-book .form-card[aria-pressed=true]{border-color:#e6bc72;background:radial-gradient(ellipse at 54% 28%,#3e5947,#19372e 86%)}
+.form-card .form-plate{display:block;grid-column:1/-1;width:100%;height:clamp(89px,17.4vh,220px);cursor:grab;touch-action:pan-y}
+.form-card .form-plate:active{cursor:grabbing}
+.form-card .form-glyph{padding-left:11px;color:#afceba}
+.form-card .form-name{font-size:clamp(22px,2.15vw,35px)}
+.form-card .form-notation{padding-right:10px;color:#e1d4ad}
+.form-card[aria-pressed=true] .form-glyph{color:#edca80}
+.bound-book #methods .source-image{object-fit:contain;object-position:center;background:#262b24;height:clamp(112px,21vh,215px)}
+.bound-book .archive-credit{display:block;margin:.5em 0;color:#bcd2c2;font-size:.78rem}
+.bound-book #archive-plate img{background:#282c24}
+@media(min-width:960px) and (max-height:710px){
+ .form-card .form-plate{height:clamp(70px,13.7vh,114px)}
+}
+@media(max-width:760px){
+ .bound-book #top.gallery-room:not([hidden]){display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:14px max(14px,env(safe-area-inset-right)) 18px max(14px,env(safe-area-inset-left));overflow:auto;min-height:0}
+ .bound-book #top .book-cover{box-sizing:border-box;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;align-content:start;min-width:0;margin:0;padding:5px 5px 0 15px;gap:7px;max-width:none}
+ .bound-book #top .book-cover h1{font-size:clamp(40px,11.65vw,76px);line-height:1.15;letter-spacing:.015em;white-space:nowrap;margin:0;writing-mode:horizontal-tb}
+ .bound-book #top .book-cover h1 span{display:inline;white-space:nowrap;margin:0 .13em;writing-mode:horizontal-tb}
+ .bound-book #top .book-cover .book-imprint{position:static;display:flex;align-items:center;gap:6px;margin:0;line-height:1.2}
+ .bound-book #top .book-cover .book-seal{display:grid;place-items:center;width:25px;height:25px;font-size:16px}
+ .bound-book #top .book-cover .cover-subject{font-size:13px;line-height:1.36;margin:0}
+ .bound-book #top .opening-verse{margin:0;font-size:clamp(14px,4.3vw,19px);line-height:1.55!important;letter-spacing:0;max-width:100%}
+ .bound-book #top .gallery-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px 11px;margin:2px 0 0}
+ .bound-book #top .gallery-actions :is(.action-main,.action-plain){font-size:12px;min-height:31px}
+ .bound-book #top .gallery-actions .math-entry:last-child{flex-basis:auto;min-height:27px}
+ .bound-book #top .book-cover .home-numbers{display:grid;grid-template-columns:1fr 1.45fr .92fr;max-width:100%;gap:7px;margin:1px 0 0;padding:6px 0 0}
+ .bound-book #top .book-cover .home-numbers div{min-width:0}
+ html[lang=zh-CN] .bound-book #top .home-numbers dt{font-size:clamp(17px,5.3vw,31px);line-height:1.15}
+ .bound-book #top .home-numbers dd{font-size:11px;line-height:1.3;margin:2px 0 0}
+ .bound-book #top .home-stage{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;position:relative;align-items:center;gap:5px;min-width:0;margin:0;padding:3px 0 0}
+ .bound-book #top .home-stage .folio-plate-index{position:static;grid-column:1/-1;padding:0;margin:0;font-size:11px}
+ .bound-book #top #hero-viz{grid-column:1/-1;display:block;width:100%;height:clamp(115px,35vw,229px);max-height:none;min-height:0;position:static;margin:0}
+ .bound-book #top .home-stage .hero-view-tools{position:static;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start;align-items:center;margin:0;font-size:9px}
+ .bound-book #top .home-stage .home-motion{position:static;margin:0;padding:4px 7px;min-height:27px;font-size:11px}
+ .bound-book #top .home-stage .quiet-btn{min-height:27px}
+ html[lang=en] .bound-book #top .book-cover h1{font-size:clamp(32px,10vw,56px);white-space:normal}
+ .forms-tools{justify-content:flex-start}
+ .form-card .form-plate{height:clamp(94px,28vw,154px)}
+}
+@media(max-width:355px){
+ .bound-book #top .gallery-actions{column-gap:7px}
+ .bound-book #top .gallery-actions .math-entry:last-child{font-size:11px}
+ .bound-book #top .home-stage .hero-view-tools>span:last-child{display:none}
+}
+@media(max-width:760px){
+ .bound-book #top.gallery-room:not([hidden])>.book-cover,
+ .bound-book #top.gallery-room:not([hidden])>.home-stage{flex:0 0 auto;align-self:stretch}
+}
+@media(min-width:960px) and (min-height:711px) and (max-height:820px){
+ .bound-book #atlas:has(#eight-forms:not([hidden])){padding-block:16px}
+ .bound-book #atlas:has(#eight-forms:not([hidden])) .room-heading{padding-bottom:7px;margin-bottom:9px}
+ .form-card .form-plate{height:15.1vh}
+}
+@media(max-width:760px) and (min-height:710px){
+ .bound-book #top #hero-viz{height:clamp(165px, min(55vw,29dvh),260px)}
+}
+@media(min-width:960px) and (max-height:710px){
+ .bound-book .forms-cards{gap:7px}
+ .bound-book .form-card{padding-bottom:5px}
+ .bound-book .form-card .form-plate{height:clamp(61px,12vh,94px)}
+ .bound-book .form-study{margin-top:6px;padding-top:6px}
+}

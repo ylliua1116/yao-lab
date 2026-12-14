@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="simulation-interactions.css">
 <link rel="stylesheet" href="ink-math.css">
 <link rel="stylesheet" href="eight-forms.css">
+<link rel="stylesheet" href="moving-plates.css">
 </head>
 <body class="atelier bound-book">
 <a href="#gallery-main" class="skip">跳到当前展区</a>
@@ -131,7 +132,7 @@
    </aside>
   </div>
   <div id="eight-forms" hidden>
-   <div class="forms-intro"><p id="forms-explainer"></p><div class="seg" role="group" aria-label="圖式讀法"><button type="button" data-form-lens="text" aria-pressed="true">經典物象</button><button type="button" data-form-lens="geometry" aria-pressed="false">幾何譬喻</button></div></div>
+   <div class="forms-intro"><p id="forms-explainer"></p><div class="forms-tools"><button type="button" id="forms-motion" class="quiet-btn" aria-pressed="false">暫停圖景</button><div class="seg" role="group" aria-label="圖式讀法"><button type="button" data-form-lens="text" aria-pressed="true">經典物象</button><button type="button" data-form-lens="geometry" aria-pressed="false">幾何譬喻</button></div></div></div>
    <div id="forms-cards" class="forms-cards"></div>
    <div class="form-study"><div><p id="form-selection" class="folio-label"></p><div id="form-record" aria-live="polite"></div><div id="form-sources"></div></div><div class="form-pair"><div><button type="button" id="form-upper" class="quiet-btn" aria-pressed="true">選上卦</button><button type="button" id="form-lower" class="quiet-btn" aria-pressed="false">選下卦</button></div><a id="form-preview" class="quiet-btn" href="#reading">讀此卦 ↗</a></div></div>
   </div>
@@ -170,14 +171,14 @@
  <section id="methods" class="gallery-room paper-room" hidden>
   <header class="room-heading"><div><span class="gallery-kicker">书目与制作</span><h2>经文与源流</h2></div><p>跟着原文、爻序和三枚铜钱往回读。</p></header>
   <div class="source-spread">
-   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><button class="source-preview" type="button" data-archive="0"><img class="source-image" src="assets/archive/zhouyi-1.jpg" alt="1447 年司礼监刊本《周易》影印"><span>明刊真本 · 展读书影 ↗</span></button><p>卦辞和爻辞据维基文库数字本转录。异文另记，方便把不同用字放在一起读。</p><p>当前用的是一套数字底本；第二底本的校勘留待后续。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">打开维基文库 ↗</a></article>
+   <article><span class="gallery-kicker">壹 / 原典</span><h3>《周易》</h3><button class="source-preview" type="button" data-archive="0"><img class="source-image" src="assets/archive/wuying-13.jpg" alt="清乾隆四十八年武英殿仿宋本《周易》乾卦內頁"><span>武英殿刊本 · 展讀書影 ↗</span></button><p>卦辞和爻辞据维基文库数字本转录。异文另记，方便把不同用字放在一起读。</p><p>書影選自清乾隆四十八年武英殿刊本，與線上轉錄分開呈現。</p><a class="inline-link" href="https://zh.wikisource.org/wiki/周易" rel="noopener noreferrer" target="_blank">打开维基文库 ↗</a></article>
    <article><span class="gallery-kicker">贰 / 图谱</span><h3>从初爻到上爻</h3><div class="source-preview"><svg id="source-lens" viewBox="0 0 320 172" tabindex="0" role="img" aria-label="可拖动的图谱试读"></svg><span>拖动看六十四卦晶格</span></div><p>在图谱中，阴记作 0，阳记作 1。每一步翻一位，因此一卦有六个邻居。矩阵的行是上卦，列是下卦。</p><p>立体图只改变观看角度；要对照上下卦，可切换到矩阵。</p><a class="inline-link" href="#atlas">回到图谱 ↗</a></article>
-   <article><span class="gallery-kicker">叁 / 读法</span><h3>原文与札记</h3><button class="source-preview" type="button" data-archive="2"><img class="source-image" src="assets/archive/zhouyi-25.jpg" alt="明刊《周易》内页原文与夹注"><span>看经文与夹注的版面 ↗</span></button><p>读卦页收录卦辞、爻辞和本站札记。提问与起卦留在浏览器里；选择云端解读并同意后才发送本次内容。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看项目与制作记录 ↗</a></article>
+   <article><span class="gallery-kicker">叁 / 读法</span><h3>原文与札记</h3><button class="source-preview" type="button" data-archive="2"><img class="source-image" src="assets/archive/wuying-23.jpg" alt="武英殿仿宋本《周易》內頁原文與夾注"><span>看经文与夹注的版面 ↗</span></button><p>读卦页收录卦辞、爻辞和本站札记。提问与起卦留在浏览器里；选择云端解读并同意后才发送本次内容。</p><a class="inline-link" href="https://github.com/ylliua1116/yao-lab" target="_blank" rel="noopener noreferrer">查看项目与制作记录 ↗</a></article>
   </div>
   <footer class="gallery-credit">© 2026 Yuli Liu · <a href="LICENSE">源码授权</a> · <a href="LICENSE_CLASSICS.md">经文授权</a></footer>
  </section>
 </main>
-<dialog id="archive-modal"><div class="archive-tools"><button id="archive-prev" class="quiet-btn" type="button">前一页</button><button id="archive-next" class="quiet-btn" type="button">后一页</button><button id="archive-zoom" class="quiet-btn" type="button">放大</button><span id="archive-label" aria-live="polite"></span><form method="dialog" id="archive-close"><button class="quiet-btn">关闭</button></form></div><div id="archive-plate" tabindex="0"><img id="archive-picture" alt="明正统十二年司礼监刊本《周易》内页"></div><p class="archive-credit">国立中央图书馆藏 · <a href="https://commons.wikimedia.org/wiki/File:NCL-00028_%E5%91%A8%E6%98%93.pdf" target="_blank" rel="noopener noreferrer">维基共享资源（公版扫描） ↗</a></p></dialog>
+<dialog id="archive-modal"><div class="archive-tools"><button id="archive-prev" class="quiet-btn" type="button">前一页</button><button id="archive-next" class="quiet-btn" type="button">后一页</button><button id="archive-zoom" class="quiet-btn" type="button">放大</button><span id="archive-label" aria-live="polite"></span><form method="dialog" id="archive-close"><button class="quiet-btn">关闭</button></form></div><div id="archive-plate" tabindex="0"><img id="archive-picture" alt="清乾隆四十八年武英殿仿宋本《周易》整幅書影"></div><p class="archive-credit">哈佛燕京圖書館藏 · <a href="https://commons.wikimedia.org/wiki/File:Harvard_drs_17209687_%E4%BB%BF%E5%AE%8B%E7%9B%B8%E8%87%BA%E4%BA%94%E7%B6%93_v.1.pdf" target="_blank" rel="noopener noreferrer">维基共享资源（公版扫描） ↗</a></p></dialog>
 <footer class="gallery-foot book-foot"><a href="#top" id="book-prev" aria-label="上一叶">← 上一叶</a><span id="book-leaf" aria-live="polite">卷首 · 一 / 五</span><a href="#divination" id="book-next" aria-label="下一叶">下一叶 →</a></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="i18n.js"></script><script src="reading-en.js"></script><script src="reading-en-ui.js"></script><script src="data.js"></script><script src="dynamic-en.js"></script><script src="classics-sourced.js"></script><script src="classics-epub-candidates.js"></script><script src="atelier-notes.js"></script><script src="app.js"></script><script src="insight.js"></script><script src="cloud-ai.js"></script><script src="atelier-geometry.js"></script><script src="atelier.js"></script>
@@ -186,5 +187,6 @@
 <script src="simulation-interactions.js"></script>
 <script src="ink-math.js"></script>
 <script src="eight-forms.js"></script>
+<script src="moving-plates.js"></script>
 </body>
 </html>

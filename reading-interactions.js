@@ -80,10 +80,10 @@ window.addEventListener('yao-folio-change',()=>{if(main.dataset.folio!=='divinat
 window.addEventListener('yao-math-updated',readStudy);
 window.addEventListener('yao-language-change',()=>{update();readStudy();});
 const archive=$('#archive-modal'),plate=$('#archive-plate'),pic=$('#archive-picture');
-const leaves=[1,9,25];
+const leaves=[13,20,23];
 let leaf=0,large=false;
 function photo(){
- pic.src='assets/archive/zhouyi-'+leaves[leaf]+'.jpg';
+ pic.src='assets/archive/wuying-'+leaves[leaf]+'.jpg';
  pic.style.width=large?'145%':'100%';
  $('#archive-label').textContent=T('扫描第 '+leaves[leaf]+' 页','Scan page '+leaves[leaf]);
  $('#archive-zoom').textContent=large?T('缩小','Zoom out'):T('放大','Zoom in');

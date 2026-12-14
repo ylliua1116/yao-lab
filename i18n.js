@@ -245,7 +245,7 @@ const en={
 "本卦至变卦的互动立体路径":"Interactive path from the primary to the changed hexagram",
 "经文旁的互动路径或坐标图":"Interactive path and coordinates",
 "改变爻位形成的局部立体":"The geometry of the changed coordinates",
-"上一步":"Previous step","下一步":"Next step","明刊真本 · 展读书影 ↗":"Open a Ming-era scan ↗",
+"上一步":"Previous step","下一步":"Next step","武英殿刊本 · 展讀書影 ↗":"Open a Wuying Hall scan ↗","哈佛燕京圖書館藏 ·":"Harvard–Yenching Library ·","書影選自清乾隆四十八年武英殿刊本，與線上轉錄分開呈現。":"The image comes from the 1783 Wuying Hall edition. The online transcription is a separate source.",
 "看经文与夹注的版面 ↗":"See the text and marginal notes ↗","拖动看六十四卦晶格":"Drag the 64-hexagram lattice",
 "前一页":"Previous page","后一页":"Next page","关闭":"Close",
 "国立中央图书馆藏 ·":"National Central Library ·","维基共享资源（公版扫描） ↗":"Wikimedia Commons (public-domain scan) ↗",
